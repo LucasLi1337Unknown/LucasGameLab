@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas — Game Lab</title>
+<meta name="description" content="Lucas's game website hub: board-game crossovers, multi-board AI, and chaos experiments.">
+<style>
+:root{--bg:#08090d;--panel:#11131a;--text:#f6f7fb;--muted:#a9afbf;--line:rgba(255,255,255,.10);--yellow:#ffd84a;--pink:#ff4da6;--cyan:#55e7ff;--green:#75ff9d;--violet:#9e78ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 15% 15%,rgba(158,120,255,.18),transparent 26%),radial-gradient(circle at 85% 18%,rgba(85,231,255,.12),transparent 26%),radial-gradient(circle at 70% 75%,rgba(255,77,166,.12),transparent 24%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+a{color:inherit;text-decoration:none}.shell{width:min(1180px,calc(100% - 32px));margin:auto}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(8,9,13,.72);border-bottom:1px solid var(--line)}
+.nav-inner{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.04em;display:flex;align-items:center;gap:10px}.brand-dot{width:12px;height:12px;border-radius:50%;background:var(--yellow);box-shadow:18px 0 0 var(--pink),36px 0 0 var(--cyan);margin-right:36px}.nav-links{display:flex;gap:8px;flex-wrap:wrap}.nav-links a{padding:9px 12px;border-radius:999px;color:var(--muted);font-size:14px}.nav-links a:hover{background:rgba(255,255,255,.07);color:#fff}
+.hero{padding:92px 0 62px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}.kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:#d8dced;background:rgba(255,255,255,.035);font-size:13px}.live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green)}
+h1{font-size:clamp(56px,9vw,118px);line-height:.82;margin:24px 0 22px;letter-spacing:-.07em}.grad{background:linear-gradient(90deg,var(--yellow),var(--pink) 48%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:clamp(18px,2vw,23px);line-height:1.55;color:#c5cada;max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 17px;border-radius:13px;border:1px solid var(--line);background:#fff;color:#090a0d;font-weight:800;transition:.18s ease;cursor:pointer}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:rgba(255,255,255,.045);color:#fff}
+.orbit{min-height:360px;position:relative;display:grid;place-items:center}.core{width:185px;height:185px;border-radius:42px;background:linear-gradient(145deg,#232736,#0e1017);border:1px solid rgba(255,255,255,.14);box-shadow:0 25px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);display:grid;place-items:center;text-align:center;font-weight:900;font-size:28px;transform:rotate(-5deg)}.float{position:absolute;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:34px;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}.f1{top:30px;left:12%;background:rgba(255,216,74,.16)}.f2{top:34px;right:5%;background:rgba(85,231,255,.13);animation-delay:-1.2s}.f3{bottom:18px;left:8%;background:rgba(255,77,166,.14);animation-delay:-2.2s}.f4{bottom:6px;right:15%;background:rgba(117,255,157,.12);animation-delay:-.6s}@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+section{padding:52px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;color:var(--muted);font-size:12px;font-weight:800}h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;margin:6px 0 0}.section-head p{max-width:520px;color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{min-height:360px;border:1px solid var(--line);border-radius:24px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:.22s ease}.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.23)}.card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-60px;filter:blur(4px);opacity:.22}.c1:after{background:var(--yellow)}.c2:after{background:var(--cyan)}.c3:after{background:var(--pink)}.icon{font-size:54px;line-height:1;position:relative;z-index:1}.num{position:absolute;top:18px;right:20px;font-weight:900;color:rgba(255,255,255,.12);font-size:54px}.card h3{font-size:28px;letter-spacing:-.03em;margin:24px 0 9px;position:relative;z-index:1}.card p{color:var(--muted);line-height:1.55;position:relative;z-index:1}.url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#dfe3ed;word-break:break-all}.launch{margin-top:24px;display:flex;align-items:center;justify-content:space-between;font-weight:800}.launch span:last-child{font-size:22px}
+.about{display:grid;grid-template-columns:.82fr 1.18fr;gap:18px}.about-card{border:1px solid var(--line);border-radius:26px;padding:28px;background:rgba(255,255,255,.035)}.avatar{min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,rgba(255,216,74,.22),transparent 26%),radial-gradient(circle at 75% 70%,rgba(85,231,255,.19),transparent 28%),#12141c}.avatar .L{font-size:160px;font-weight:1000;letter-spacing:-.08em}.avatar small{position:absolute;bottom:22px;left:24px;color:var(--muted)}.about-copy h3{font-size:38px;margin:0 0 14px}.about-copy p{color:#c2c7d5;line-height:1.7;font-size:17px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}.chip{padding:8px 11px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px}.profile{margin-top:20px;padding:18px;border-radius:18px;border:1px dashed rgba(255,255,255,.18);display:flex;align-items:center;justify-content:space-between;gap:14px}.profile strong{display:block;margin-bottom:4px}.profile small{color:var(--muted)}footer{padding:48px 0 58px;color:var(--muted);font-size:14px}footer .foot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:22px}#randomBtn{border:none;color:#fff;background:linear-gradient(90deg,#764cff,#ff4da6);box-shadow:0 8px 28px rgba(158,120,255,.22);min-width:230px}#randomBtn.shuffling{animation:shufflePulse .16s linear infinite;pointer-events:none}@keyframes shufflePulse{50%{transform:translateY(-2px) scale(1.035);filter:brightness(1.25)}}
+@media(max-width:900px){.hero,.about{grid-template-columns:1fr}.orbit{min-height:280px}.grid{grid-template-columns:1fr}.card{min-height:300px}}@media(max-width:620px){.nav-links{display:none}.hero{padding-top:58px}h1{font-size:64px}.section-head{align-items:start;flex-direction:column}.orbit{transform:scale(.9)}footer .foot{flex-direction:column}}
+</style>
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/686/686589.png">
+</head>
+<body>
+<nav><div class="shell nav-inner"><a class="brand" href="https://lucasgamelab.is-great.net/?i=2#top"><span class="brand-dot"></span>LUCAS / GAME LAB</a><div class="nav-links"><a href="https://lucasgamelab.is-great.net/?i=2#projects">Websites</a><a href="https://lucasgamelab.is-great.net/?i=2#about">About</a><a href="https://www.chess.com/member/ChessUnicorn-CN" target="_blank" rel="noopener">Chess.com ↗</a></div></div></nav>
+<main id="top"><div class="shell hero"><div><div class="kicker"><span class="live"></span> Lucas's weird little corner of the internet</div><h1>I MAKE<br><span class="grad">GAMES GO<br>WRONG.</span></h1><p>Hi, I'm <strong>Lucas</strong>. I make experimental browser games where boards collide, AIs fight, rules get suspicious, and somehow everything keeps moving.</p><div class="actions"><a class="btn" href="https://lucasgamelab.is-great.net/?i=2#projects">Explore my sites ↓</a><button class="btn secondary" id="randomBtn">🎲 Launch something random</button></div></div><div class="orbit" aria-hidden="true"><div class="float f1">♟️</div><div class="float f2">🤖</div><div class="float f3">💥</div><div class="float f4">🎲</div><div class="core">LUCAS<br>LAB</div></div></div>
+<section id="projects"><div class="shell"><div class="section-head"><div><div class="eyebrow">My websites</div><h2>Pick your chaos.</h2></div><p>Thirteen different experiments. Open any one in a new tab, or hit the random launcher and let fate decide.</p></div><div class="grid">
+<a class="card c1" href="https://boardgamecrossoverarena.my-board.org/" target="_blank" rel="noopener"><div><div class="num">01</div><div class="icon">🎲♟️</div><h3>Board Game Crossover Arena</h3><p>A crossover arena built for the fundamental question: what happens when board games stop staying in their own lanes?</p></div><div><div class="url">boardgamecrossoverarena.my-board.org</div><div class="launch"><span>ENTER ARENA</span><span>↗</span></div></div></a>
+<a class="card c2" href="https://4boardsai.my-board.org/" target="_blank" rel="noopener"><div><div class="num">02</div><div class="icon">🤖▦</div><h3>4 Boards AI</h3><p>Multiple boards. Artificial intelligence. Probably more moves than any reasonable person asked for.</p></div><div><div class="url">4boardsai.my-board.org</div><div class="launch"><span>OPEN 4 BOARDS</span><span>↗</span></div></div></a>
+<a class="card c3" href="https://chaosboard.my-board.org/" target="_blank" rel="noopener"><div><div class="num">03</div><div class="icon">💥🧩</div><h3>Chaos Board</h3><p>The name is the warning label. A board-game experiment dedicated to maximum confusion, collisions, and glorious nonsense.</p></div><div><div class="url">chaosboard.my-board.org</div><div class="launch"><span>RELEASE CHAOS</span><span>↗</span></div></div></a>
+<a class="card c1" href="https://xiangqidual.page.gd/" target="_blank" rel="noopener"><div><div class="num">04</div><div class="icon">象棋⚔️</div><h3>Xiangqi Dual</h3><p>A dedicated Xiangqi battle experiment with Chinese-chess strategy and your usual suspicious game-lab energy.</p></div><div><div class="url">xiangqidual.page.gd</div><div class="launch"><span>PLAY XIANGQI</span><span>↗</span></div></div></a>
+<a class="card c2" href="https://levelupchess.page.gd/" target="_blank" rel="noopener"><div><div class="num">05</div><div class="icon">♟️⬆️</div><h3>Level Up Chess</h3><p>Chess, except pieces evolve as you move them. Pawns can eventually become queens, Amazons, and considerably larger problems.</p></div><div><div class="url">levelupchess.page.gd</div><div class="launch"><span>LEVEL UP</span><span>↗</span></div></div></a>
+<a class="card c3" href="https://ancientchess.nichesite.org/" target="_blank" rel="noopener">
+<div>
+<div class="num">06</div>
+<div class="icon">🏺♟️</div>
+<h3>Ancient Chess</h3>
+<p>A trip into older chess traditions and historical board-game variants from before modern chess settled down.</p>
+</div>
+<div>
+<div class="url">ancientchess.nichesite.org</div>
+<div class="launch"><span>ENTER ANCIENT CHESS</span><span>↗</span></div>
+</div>
+</a>
+<a class="card c1" href="https://windows98prankster.freehosting.dev/" target="_blank" rel="noopener">
+<div>
+<div class="num">07</div>
+<div class="icon">🖥️💥</div>
+<h3>Windows 98 Prankster</h3>
+<p>A retro Windows-style prank experiment built to look suspiciously real before everything starts going gloriously wrong.</p>
+</div>
+<div>
+<div class="url">windows98prankster.freehosting.dev</div>
+<div class="launch"><span>START THE PRANK</span><span>↗</span></div>
+</div>
+</a>
+<a class="card c2" href="https://chaosboardplus.my-board.org/" target="_blank" rel="noopener">
+<div>
+<div class="num">08</div>
+<div class="icon">♟️🌪️</div>
+<h3>Chaos Board+</h3>
+<p>The upgraded chaos arena: more factions, more collisions, more random events, and considerably fewer reasons for the board to behave normally.</p>
+</div>
+<div>
+<div class="url">chaosboardplus.my-board.org</div>
+<div class="launch"><span>UNLEASH CHAOS+</span><span>↗</span></div>
+</div>
+</a>
+<a class="card c3" href="https://messychesschallenge.nichesite.org/" target="_blank" rel="noopener">
+<div>
+<div class="num">09</div>
+<div class="icon">♟️🌀</div>
+<h3>Messy Chess Challenge</h3>
+<p>A chess experiment where normal rules take a detour and the board becomes a considerably messier place to survive.</p>
+</div>
+<div>
+<div class="url">messychesschallenge.nichesite.org</div>
+<div class="launch"><span>ENTER THE MESS</span><span>↗</span></div>
+</div>
+</a>
+<a class="card c1" href="https://doublemovechess.web1337.net/" target="_blank" rel="noopener">
+<div>
+<div class="num">10</div>
+<div class="icon">♟️♟️</div>
+<h3>Double Move Chess</h3>
+<p>Chess with twice the trouble: every turn gives you two moves, creating attacks, escapes, and combinations ordinary chess never allows.</p>
+</div>
+<div>
+<div class="url">doublemovechess.web1337.net</div>
+<div class="launch"><span>MOVE TWICE</span><span>↗</span></div>
+</div>
+</a>
+<a class="card c2" href="https://lucasli1337unknown.github.io/StockFishBattle/" target="_blank" rel="noopener">
+<div>
+<div class="num">11</div>
+<div class="icon">🐟⚔️</div>
+<h3>StockFish Battle</h3>
+<p>Two Stockfish engines enter the arena and play chess against each other automatically. Sit back and watch the silicon violence unfold.</p>
+</div>
+<div>
+<div class="url">lucasli1337unknown.github.io/StockFishBattle/</div>
+<div class="launch"><span>WATCH THE BATTLE</span><span>↗</span></div>
+</div>
+</a>
+
+<a class="card c3" href="http://portalrun.22web.org/" target="_blank" rel="noopener">
+<div><div class="num">12</div><div class="icon">🌀🌐</div><h3>Portal Run</h3>
+<p>A new browser experiment and another doorway into the increasingly suspicious Lucas web universe.</p></div>
+<div><div class="url">portalrun.22web.org</div><div class="launch"><span>OPEN PORTAL</span><span>↗</span></div></div>
+</a>
+<a class="card c1" href="https://hackerterminalfake.ifree.page/" target="_blank" rel="noopener">
+<div><div class="num">13</div><div class="icon">💻🟢</div><h3>Fake Hacker Terminal</h3>
+<p>A movie-style fake hacker terminal where random keyboard input becomes convincing green code.</p></div>
+<div><div class="url">hackerterminalfake.ifree.page</div><div class="launch"><span>ENTER TERMINAL</span><span>↗</span></div></div>
+</a>
+
+</div></div></section>
+<section id="about"><div class="shell"><div class="section-head"><div><div class="eyebrow">About me</div><h2>Hi. I'm Lucas.</h2></div><p>Builder of browser experiments, board-game crossovers, and things that become substantially less sensible after the AI starts moving.</p></div><div class="about"><div class="about-card avatar"><div class="L">L</div><small>Lucas // creator mode: ON</small></div><div class="about-card about-copy"><h3>I like making ideas playable.</h3><p>This is my home base for the game websites I build. A lot of my projects start with normal board-game ideas and then drift toward crossovers, autoplay, AI opponents, giant boards, and rule systems that absolutely did not exist five minutes ago.</p><p>The point isn't to make every experiment serious. The point is to build something, press play, and see what ridiculous thing happens next.</p><div class="chips"><span class="chip">🎮 Game experiments</span><span class="chip">🤖 AI players</span><span class="chip">♟ Board games</span><span class="chip">🌐 Browser projects</span><span class="chip">💥 Controlled chaos*</span></div><div class="profile"><div><strong>Want to find me on Chess.com?</strong><small>Open my public chess profile.</small></div><a class="btn secondary" href="https://www.chess.com/member/ChessUnicorn-CN" target="_blank" rel="noopener">My Chess.com Profile ↗</a></div></div></div></div></section></main>
+<footer><div class="shell foot"><span>© <span id="year"></span> Lucas. Built for experiments.</span><span>*“Controlled” may be an optimistic description.</span></div></footer>
+<script>
+const projects = [
+"https://boardgamecrossoverarena.my-board.org/",
+"https://4boardsai.my-board.org/",
+"https://chaosboard.my-board.org/",
+"https://xiangqidual.page.gd/",
+"https://levelupchess.page.gd/",
+"https://ancientchess.nichesite.org/",
+"https://windows98prankster.freehosting.dev/",
+"https://chaosboardplus.my-board.org/",
+"https://messychesschallenge.nichesite.org/",
+"https://doublemovechess.web1337.net",
+"https://lucasli1337unknown.github.io/StockFishBattle/",
+"http://portalrun.22web.org/",
+"https://hackerterminalfake.ifree.page/"
+];
+document.getElementById("randomBtn").addEventListener("click", () => {
+const btn = document.getElementById("randomBtn");
+btn.classList.add("shuffling");
+const url = projects[Math.floor(Math.random() * projects.length)];
+setTimeout(() => {
+btn.classList.remove("shuffling");
+window.open(url, "_blank", "noopener,noreferrer");
+}, 220);
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body></html>
