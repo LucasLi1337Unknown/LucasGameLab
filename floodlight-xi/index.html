@@ -9,7 +9,7 @@
 <div class="row pick"><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><p id=hint></p><input id=search placeholder="Search 168 players or a country…" aria-label="Search players"><div class=tabs id=tabs></div><div id=pool class=pool></div><hr><small>ATT　ATTACK　　 DEF　DEFENSE　　 CTL　CONTROL</small><p id=note>Click a starter, then pick a card to replace them.</p></div></div></section>
 <section id=match hidden><div class=scoreboard><span id=home style="color:#72edff"></span><b id=score></b><span id=away style="color:#ff9a86"></span></div>
-<div class=row style="margin-top:15px"><small id=clock></small><i></i><div id=banner></div><i></i><select id=speed aria-label="Speed"><option value=1>1× speed</option><option value=2>2× speed</option><option value=5>5× speed</option><option value=15>15× speed</option></select><button id=pause onclick="paused=!paused;this.textContent=paused?'Resume':'Pause'">Pause</button></div>
+<div class=row style="margin-top:15px"><small id=clock></small><i></i><div id=banner></div><i></i><select id=labels aria-label="Player names" onchange="draw()"><option value=short>Names</option><option value=full>Full names</option><option value=ball>Ball carrier</option><option value=off>Numbers only</option></select><select id=speed aria-label="Speed"><option value=1>1× speed</option><option value=2>2× speed</option><option value=5>5× speed</option><option value=15>15× speed</option></select><button id=pause onclick="paused=!paused;this.textContent=paused?'Resume':'Pause'">Pause</button></div>
 <details id=teamsheet><summary>Shirt numbers & lineups</summary><div id=shirt></div></details><canvas id=field width=1200 height=720></canvas><div class=box><div class=row><b id=stat></b><i></i><button id=replayBtn hidden onclick="share(true)">Share replay</button><button id=again hidden onclick="start({...fixture,rematch:true,seed:Math.floor(Math.random()*4294967296)})">Rematch</button><button onclick="leave()">Squad builder</button></div><p id=summary></p><div id=feed></div></div></section></main>
 <dialog id=sharing><h2 id=shareTitle></h2><p id=shareText></p><input readonly id=urlBox onclick="this.select()"><button class=go onclick="copyURL()" id=copyBtn>Copy link</button> <button onclick="sharing.close()">Close</button></dialog><dialog id=guide><h2>Build your XI</h2><p>Edit the team name. Click a player on the pitch, then choose a replacement. A green tick means the player already starts. Pick a checked card to swap positions. Choose a national XI to load its all-time squad, or mix countries. The 25 foil cards are featured stars.</p><p>Use a goalkeeper with high DEF. ATT helps shots, CTL helps passing and DEF wins challenges. Playing out of position costs 10 rating points. These are real footballers in handpicked, cross-era lineups. Ratings are fictional. OVR is a separate prestige rating. The moving dots are tactical markers. Challenge a friend sends your lineup for them to face asynchronously. They can send a matching replay after full time.</p><p>Kick off starts an automatic match. Blue attacks right. High press wins more tackles but leaves space behind. Counter uses longer passes. A draw stands after 90 simulated minutes. Squads save in this browser when storage is available.</p><button class=go onclick="guide.close()">Got it</button></dialog>
 <script>
@@ -137,11 +137,38 @@ for(let j=0;j<12;j++){c.fillStyle=j%2?'#247951':'#298257';c.fillRect(54+j*91,30,
 c.strokeStyle='#e2ffdfb0';c.lineWidth=3;c.strokeRect(54,30,1092,660);c.beginPath();c.moveTo(600,30);c.lineTo(600,690);c.stroke();c.beginPath();c.arc(600,360,93,0,Math.PI*2);c.stroke()
 for(let k=0;k<2;k++){c.save();if(k){c.translate(1200,0);c.scale(-1,1)}c.strokeRect(54,165,168,390);c.strokeRect(54,268,57,184);c.strokeRect(20,314,34,92);c.fillStyle='#efffe4';c.fillRect(164,357,6,6);c.beginPath();c.arc(167,360,93,-.93,.93);c.stroke();for(let j=0;j<8;j++)c.fillRect(20,315+j*13,34,1);c.restore()}}
 grass()
+function drawLabels(c){
+const mode=$('labels').value
+if(mode==='off')return
+const players=all.map(p=>({p,x:54+p.x*10.92,y:30+p.y*6.6}))
+const boxes=[],names={'Cristiano Ronaldo':'C. Ronaldo','Ronaldo Nazário':'Ronaldo R9','Kevin De Bruyne':'De Bruyne','Virgil van Dijk':'Van Dijk','Marco van Basten':'Van Basten','Edwin van der Sar':'Van der Sar','Son Heung-min':'Son','Lamine Yamal':'Yamal','Vinícius Júnior':'Vinícius','Wu Lei':'Wu Lei'}
+c.save();c.textBaseline='middle';c.textAlign='center'
+for(let {p,x,y} of [players.find(q=>q.p===owner),...players.filter(q=>q.p!==owner)]){
+const active=p===owner
+if(!active&&mode==='ball')continue
+const name=mode==='full'?p.name:(names[p.name]||p.name.split(' ').pop())
+c.font='bold 17px Arial'
+const w=Math.ceil(c.measureText(name).width)+14,h=24
+let best=Infinity,box
+for(let [dx,dy] of [[0,-36],[0,36],[w/2+22,0],[-w/2-22,0],[0,-64],[0,64],[w/2,-36],[-w/2,-36]]){
+let X=clamp(x+dx,w/2+3,1197-w/2),Y=clamp(y+dy,15,705)
+let cost=boxes.filter(b=>Math.abs(b.X-X)<(w+b.w)/2+2&&Math.abs(b.Y-Y)<26).length*4+players.filter(q=>Math.abs(q.x-X)<w/2+18&&Math.abs(q.y-Y)<31).length*5
+if(cost<best){box={X,Y,w};best=cost}
+if(!cost)break
+}
+boxes.push(box)
+const {X,Y}=box,color=active?'#eaff74':p.t?'#ffb5a8':'#a7efff'
+if(Math.abs(X-x)>12||Math.abs(Y-y)>42){c.strokeStyle=color;c.lineWidth=1;c.beginPath();c.moveTo(x+(X-x)*.32,y+(Y-y)*.32);c.lineTo(X,Y);c.stroke()}
+c.fillStyle=active?color:'#061b21ee';c.beginPath();c.roundRect(X-w/2,Y-h/2,w,h,6);c.fill()
+c.fillStyle=active?'#102326':color;c.fillText(name,X,Y+1)
+}
+c.restore()
+}
 function draw(){
 let c=ctx;c.drawImage(turf,0,0);c.textAlign='center'
 function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
 for(let p of all){let x=54+p.x*10.92,y=30+p.y*6.6;dot(x+3,y+5,15,'#0004');if(p===owner)dot(x,y,21,'#eaff74');dot(x,y,17,'#09212b');dot(x,y,14,p.i?p.t?'#ff806b':'#75e6ff':p.t?'#eeabff':'#ffe387');c.fillStyle='#0a1820';c.font='bold 17px Arial';c.fillText(p.i+1,x,y+6);c.font='bold 15px Arial';c.strokeStyle='#102620';c.lineWidth=4;}
-let x=54+ball.x*10.92,y=30+ball.y*6.6;dot(x,y+4,8,'#0006');dot(x,y-ball.z,10,'#102023');dot(x,y-ball.z,8,'white');dot(x,y-ball.z,4,'#16222b')
+drawLabels(c);let x=54+ball.x*10.92,y=30+ball.y*6.6;dot(x,y+4,8,'#0006');dot(x,y-ball.z,10,'#102023');dot(x,y-ball.z,8,'white');dot(x,y-ball.z,4,'#16222b')
 if(delay>0||over){c.fillStyle='#05191cce';c.fillRect(0,307,1200,106);c.font='italic 900 52px Arial';c.fillStyle='#d5fa64';c.fillText(over?'FULL TIME':('GOAL!  '+owner.name),600,378,1100)}
 $('score').textContent=goals.join(' – ');$('clock').textContent=String(minute()).padStart(2,'0')+':'+String(Math.floor(elapsed/duration*5400)%60).padStart(2,'0');let pct=Math.round(100*possession[0]/(possession[0]+possession[1]||1));$('stat').textContent='Shots  '+shots.join(' – ')+'　 •　 Passes  '+passes.join(' – ')+'　 •　 Possession  '+pct+'% – '+(100-pct)+'%'}
 let acc=0;function frame(now){let time=Math.min(.15,(now-last)/1000)*+$('speed').value;last=now;if(!paused){acc+=time;while(acc>=1/40&&!over){step(1/40);acc-=1/40}draw()}if(!over)raf=requestAnimationFrame(frame)}
