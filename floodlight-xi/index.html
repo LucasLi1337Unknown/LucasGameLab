@@ -3,15 +3,15 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 24% 5%,#1a3132,transparent 55%),#0b1116;color:#f5f6ec;font:15px Arial,sans-serif;min-height:100vh}main{max-width:1220px;margin:auto;padding:0 24px 30px}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:73px;border-bottom:1px solid #ffffff24;margin-bottom:20px}strong,h1,h2{font-weight:1000;letter-spacing:-1px;margin:0}strong{font-size:23px;font-style:italic}em{color:#d5fa64}small,label{font:bold 11px monospace;letter-spacing:1.4px;color:#a3b4b7}i{flex:1}button,input,select{color:inherit;background:#1c282e;border:1px solid #39454b;border-radius:8px;padding:10px 12px;font:inherit;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#ddfa82;filter:brightness(1.12)}button:disabled{opacity:.35;cursor:default}.go{background:#d5fa64;color:#101809;font-weight:900;border:0;padding:15px 24px}.cols{display:grid;grid-template-columns:1.23fr 1fr;gap:22px;margin-top:16px}.box{padding:18px;background:#101a20;border:1px solid #2b3b41;border-radius:16px}#pitch{height:clamp(520px,68vh,680px);border-radius:16px;background:repeating-linear-gradient(#ffffff05 0 10%,transparent 10% 20%),radial-gradient(ellipse,#206449,#103a32);position:relative;overflow:hidden;border:1px solid #406554}#pitch>svg{position:absolute;inset:4%;width:92%;height:92%}.card{position:relative;display:block;width:100%;aspect-ratio: .76;padding:0;overflow:hidden;border:2px solid #f9d581;background:linear-gradient(133deg,#a46818,#fff0a9 29%,#9f560c 48%,#ffdd78 78%,#ab6d23);border-radius:10px;box-shadow:0 5px 13px #0006;container-type:inline-size;transition:filter .2s}.inside{position:absolute;inset:3%;background:repeating-linear-gradient(132deg,transparent 0 7px,#fff2 7px 8px),radial-gradient(ellipse at 70% 35%,var(--c),#100e14 77%);overflow:hidden;border-radius:6px}.inside svg{width:98%;position:absolute;right:-10%;bottom:10%}.rating{position:absolute;left:4%;top:3%;font:1000 23cqw/1 Arial;color:#fff2ad;letter-spacing:-1px;text-shadow:0 2px 3px black}.rating b{display:block;font:900 10cqw Arial}.name{position:absolute;bottom:14%;left:-1%;width:102%;padding:3% 2%;font:bold italic 12cqw Arial;text-transform:uppercase;background:#ffe290;color:#211908;transform:skewY(-5deg);white-space:nowrap}.stats{position:absolute;bottom:0;left:0;width:100%;font:bold 8cqw monospace;background:#161411;color:#ffeab0;padding:4% 0}.slot{position:absolute;width:min(18%,96px,12vh);transform:translate(-50%,-50%)}.chosen{outline:3px solid #d5fa64;outline-offset:3px}.chosen:after{content:'✓';position:absolute;right:2px;top:2px;color:black;background:#d5fa64;border-radius:50%;padding:1px 4px}.pool{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:7px;overflow:auto;max-height:clamp(320px,46vh,480px);scrollbar-color:#50645b transparent}.muted,p{color:#afbec2;line-height:1.5;font-size:14px}#club{font-size:23px;font-weight:900;width:235px;background:#111c20}#search{width:100%;margin:12px 0}.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:8px 3px;font-size:13px}.active{color:#d5fa64;background:#31432a}.row+.row{margin-top:10px}dialog{background:#15212a;color:white;border:1px solid #54666b;border-radius:14px;width:min(420px,95vw)}dialog::backdrop{background:#010710c9}dialog input,dialog select{width:100%;margin:6px 0 16px}canvas{display:block;width:100%;max-height:65vh;object-fit:contain;margin:14px auto;border-radius:12px}.scoreboard{display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(16px,2.3vw,30px);font-weight:900;text-align:center}.scoreboard span{flex:1;overflow-wrap:anywhere}.scoreboard b{font-size:34px;color:#d5fa64}#feed{max-height:130px;overflow:auto;line-height:1.7}#banner{font-size:18px;font-weight:bold;color:#d5fa64}#summary{line-height:1.7;white-space:pre-wrap}#bench{min-width:0}hr{border:0;border-top:1px solid #ffffff20;margin:16px 0}[hidden]{display:none!important}@media(max-width:800px){.cols{grid-template-columns:1fr}main{padding:0 10px 24px}#pitch{height:490px}.slot{width:min(20%,69px)}header{height:60px}header small{display:none}.box{padding:12px}.scoreboard{gap:6px}.scoreboard b{font-size:23px}.pool{max-height:380px}#club{width:200px}}
 .legend{background:linear-gradient(110deg,#ffb530,#fff9cc,#40efea,#ff80ee,#ffdf71);box-shadow:0 0 12px #ffbe494d;border-color:#ffea99}.legend .inside:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 33%,#fff8 48%,transparent 60%);transform:translateX(-140%);animation:shine 4.3s infinite;pointer-events:none}.legend .name{background:linear-gradient(100deg,#fff799,#ffba68,#fff4ab)}.legend .rating:after{content:"✦";color:#fff38b;font-size:13cqw}.legend:hover{filter:brightness(1.18) saturate(1.4)}@keyframes shine{0%,55%{transform:translateX(-140%)}90%,100%{transform:translateX(140%)}}@media(prefers-reduced-motion:reduce){.legend .inside:after{animation:none}}.pick{background:#101a20;padding:12px;border-radius:12px;margin-top:12px}.pick select{max-width:190px}#urlBox{width:100%;margin:12px 0}.inside svg{right:-8%;bottom:11%}.stats{padding:3% 0}.name{bottom:13%}#lineup{font-size:13px;margin:8px 0;color:#bdd1d3}#teamsheet{font-size:13px;line-height:1.5}summary{cursor:pointer;color:#d5fa64}
 </style>
-<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><small>FOOTBALL SIMULATOR　 /　 02</small><button onclick="guide.showModal()">How to play</button></header>
+<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><small>FOOTBALL SIMULATOR　 /　 03</small><button onclick="guide.showModal()">How to play</button></header>
 <section id=build>
 <div class=row><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
 <div class="row pick"><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><p id=hint></p><input id=search placeholder="Search 168 players or a country…" aria-label="Search players"><div class=tabs id=tabs></div><div id=pool class=pool></div><hr><small>ATT　ATTACK　　 DEF　DEFENSE　　 CTL　CONTROL</small><p id=note>Click a starter, then pick a card to replace them.</p></div></div></section>
 <section id=match hidden><div class=scoreboard><span id=home style="color:#72edff"></span><b id=score></b><span id=away style="color:#ff9a86"></span></div>
 <div class=row style="margin-top:15px"><small id=clock></small><i></i><div id=banner></div><i></i><select id=labels aria-label="Player names" onchange="draw()"><option value=short>Names</option><option value=full>Full names</option><option value=ball>Ball carrier</option><option value=off>Numbers only</option></select><select id=speed aria-label="Speed"><option value=1>1× speed</option><option value=2>2× speed</option><option value=5>5× speed</option><option value=15>15× speed</option></select><button id=pause onclick="paused=!paused;this.textContent=paused?'Resume':'Pause'">Pause</button></div>
-<details id=teamsheet><summary>Shirt numbers & lineups</summary><div id=shirt></div></details><canvas id=field width=1200 height=720></canvas><div class=box><div class=row><b id=stat></b><i></i><button id=replayBtn hidden onclick="share(true)">Share replay</button><button id=again hidden onclick="start({...fixture,rematch:true,seed:Math.floor(Math.random()*4294967296)})">Rematch</button><button onclick="leave()">Squad builder</button></div><p id=summary></p><div id=feed></div></div></section></main>
-<dialog id=sharing><h2 id=shareTitle></h2><p id=shareText></p><input readonly id=urlBox onclick="this.select()"><button class=go onclick="copyURL()" id=copyBtn>Copy link</button> <button onclick="sharing.close()">Close</button></dialog><dialog id=guide><h2>Build your XI</h2><p>Edit the team name. Click a player on the pitch, then choose a replacement. A green tick means the player already starts. Pick a checked card to swap positions. Choose a national XI to load its all-time squad, or mix countries. The 25 foil cards are featured stars.</p><p>Use a goalkeeper with high DEF. ATT helps shots, CTL helps passing and DEF wins challenges. Playing out of position costs 10 rating points. These are real footballers in handpicked, cross-era lineups. Ratings are fictional. OVR is a separate prestige rating. The moving dots are tactical markers. Challenge a friend sends your lineup for them to face asynchronously. They can send a matching replay after full time.</p><p>Kick off starts an automatic match. Blue attacks right. High press wins more tackles but leaves space behind. Counter uses longer passes. A draw stands after 90 simulated minutes. Squads save in this browser when storage is available.</p><button class=go onclick="guide.close()">Got it</button></dialog>
+<p id=discipline></p><details id=teamsheet><summary>Shirt numbers & lineups</summary><div id=shirt></div></details><canvas id=field width=1200 height=720></canvas><div class=box><div class=row><b id=stat></b><i></i><button id=replayBtn hidden onclick="share(true)">Share replay</button><button id=again hidden onclick="start({...fixture,rematch:true,seed:Math.floor(Math.random()*4294967296)})">Rematch</button><button onclick="leave()">Squad builder</button></div><p id=summary></p><div id=posterArea hidden><div class=row><button class=go id=download>Save poster · PNG</button><a id=credit hidden target=_blank rel=noopener>Photo credit</a><label>USE YOUR PHOTO <input type=file id=upload accept="image/png,image/jpeg,image/webp"></label></div><p id=photoState></p><canvas id=poster width=1080 height=1350 style="width:min(100%,510px);max-height:none"></canvas></div><div id=feed></div></div></section></main>
+<dialog id=sharing><h2 id=shareTitle></h2><p id=shareText></p><input readonly id=urlBox onclick="this.select()"><button class=go onclick="copyURL()" id=copyBtn>Copy link</button> <button onclick="sharing.close()">Close</button></dialog><dialog id=guide><h2>Build your XI</h2><p>Edit the team name. Click a player on the pitch, then choose a replacement. A green tick means the player already starts. Pick a checked card to swap positions. Choose a club or national XI to load its all-time squad, or mix countries. The 25 foil cards are featured stars.</p><p>Use a goalkeeper with high DEF. ATT helps shots, CTL helps passing and DEF wins challenges. Playing out of position costs 10 rating points. These are real footballers in handpicked, cross-era lineups. Ratings are fictional. OVR is a separate prestige rating. The moving dots are tactical markers. Challenge a friend sends your lineup for them to face asynchronously. They can send a matching replay after full time.</p><p>Kick off starts an automatic match. Blue attacks right. High press wins more tackles but leaves space behind. Counter uses longer passes. Each side has three reserves. The coach makes automatic changes around 57′, 71′ and 82′. Cards are rare. Two yellows or a direct red send a player off without replacement. Wide attacks can become headed shots. A draw stands after 90 simulated minutes. Squads save in this browser when storage is available.</p><button class=go onclick="guide.close()">Got it</button></dialog>
 <script>
 const $=id=>document.getElementById(id),rand=n=>(typeof matchRandom==="function"&&matchRandom.active?matchRandom():Math.random())*n,pick=a=>a[Math.floor(rand(a.length))],clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),roles=['GK','DF','MF','FW']
 let roster=[],xi=[],slot=10,filter='All',custom=[]
@@ -29,7 +29,13 @@ let id=roster.length;roster.push({...player(name,r,a,d,c),o:rank,flag,nation,num
 for(let [nation,flag,list] of data)squads.push(list.split(',').map((name,i)=>add(name,i===0?'GK':i<5?'DF':i<8?'MF':'FW',nation,flag,[1,2,4,5,3,8,6,10,11,9,7][i])))
 for(let line of ['Erling Haaland|Norway|🇳🇴|9','Mohamed Salah|Egypt|🇪🇬|11','Son Heung-min|South Korea|🇰🇷|7','Robert Lewandowski|Poland|🇵🇱|9','Vinícius Júnior|Brazil|🇧🇷|7','Rodrygo|Brazil|🇧🇷|11','Sadio Mané|Senegal|🇸🇳|10','Zlatan Ibrahimović|Sweden|🇸🇪|10','Gareth Bale|Wales|🏴|11','Didier Drogba|Ivory Coast|🇨🇮|11','Samuel Eto’o|Cameroon|🇨🇲|9','George Best|Northern Ireland|☘️|7','Antoine Griezmann|France|🇫🇷|7','Raphinha|Brazil|🇧🇷|11']){let [name,n,f,j]=line.split('|');add(name,'FW',n,f,+j)}
 const clean=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const clubs=[["Manchester City", "🩵", "Ederson Moraes,Kyle Walker,Vincent Kompany,Rúben Dias,João Cancelo,Kevin De Bruyne,Rodri,David Silva,Phil Foden,Erling Haaland,Sergio Agüero", "John Stones,Bernardo Silva,Raheem Sterling"], ["Manchester United", "🔴", "Edwin van der Sar,Gary Neville,Rio Ferdinand,Nemanja Vidić,Patrice Evra,David Beckham,Paul Scholes,Roy Keane,George Best,Wayne Rooney,Cristiano Ronaldo", "Denis Irwin,Bruno Fernandes,Marcus Rashford"], ["Liverpool", "🔴", "Alisson Becker,Trent Alexander-Arnold,Virgil van Dijk,Jamie Carragher,Andy Robertson,Steven Gerrard,Xabi Alonso,Jordan Henderson,Sadio Mané,Luis Suárez,Mohamed Salah", "Sami Hyypiä,Thiago Alcântara,Roberto Firmino"], ["Arsenal", "⚪", "David Seaman,Lee Dixon,Tony Adams,Sol Campbell,Ashley Cole,Patrick Vieira,Mesut Özil,Cesc Fàbregas,Thierry Henry,Dennis Bergkamp,Bukayo Saka", "Ben White,Martin Ødegaard,Robin van Persie"], ["Real Madrid", "👑", "Iker Casillas,Dani Carvajal,Sergio Ramos,Pepe,Roberto Carlos,Luka Modrić,Toni Kroos,Zinédine Zidane,Cristiano Ronaldo,Karim Benzema,Gareth Bale", "Marcelo,Casemiro,Vinícius Júnior"], ["Barcelona", "🔵", "Víctor Valdés,Dani Alves,Gerard Piqué,Carles Puyol,Jordi Alba,Xavi,Sergio Busquets,Andrés Iniesta,Neymar,Luis Suárez,Lionel Messi", "Ronald Araújo,Pedri,Lamine Yamal"], ["Bayern Munich", "🔴", "Manuel Neuer,Philipp Lahm,Franz Beckenbauer,Jérôme Boateng,David Alaba,Bastian Schweinsteiger,Joshua Kimmich,Thomas Müller,Franck Ribéry,Robert Lewandowski,Arjen Robben", "Alphonso Davies,Jamal Musiala,Harry Kane"], ["Paris Saint-Germain", "🔵", "Gianluigi Donnarumma,Achraf Hakimi,Thiago Silva,Marquinhos,Nuno Mendes,Marco Verratti,Vitinha,Ángel Di María,Neymar,Kylian Mbappé,Lionel Messi", "Presnel Kimpembe,Blaise Matuidi,Zlatan Ibrahimović"]]
+function getId(n,r,team){let i=roster.findIndex(p=>p.name===n);return i<0?add(n,r,team[0],team[1],0):i}
+for(let row of clubs){data.push(row);squads.push(row[2].split(',').map((n,i)=>getId(n,shape('4-3-3')[i].r,row)))}
+const reserves=["Dani Alves,Lucas Paquetá,Vinícius Júnior", "Cristian Romero,Alexis Mac Allister,Sergio Agüero", "Rúben Dias,Bernardo Silva,Rafael Leão", "Gerard Piqué,Pedri,Álvaro Morata", "William Saliba,Paul Pogba,Antoine Griezmann", "John Stones,Frank Lampard,Marcus Rashford", "Antonio Rüdiger,Joshua Kimmich,Miroslav Klose", "Giorgio Chiellini,Daniele De Rossi,Christian Vieri", "Jaap Stam,Clarence Seedorf,Robin van Persie", "Thomas Meunier,Youri Tielemans,Jérémy Doku", "Ronald Araújo,Manuel Ugarte,Darwin Núñez", "Ko Itakura,Shinji Kagawa,Takumi Minamino", "Zhang Linpeng,Wu Xi,Gao Lin", "Domagoj Vida,Robert Prosinečki,Ivica Olić", "John Stones,Bernardo Silva,Raheem Sterling", "Denis Irwin,Bruno Fernandes,Marcus Rashford", "Sami Hyypiä,Thiago Alcântara,Roberto Firmino", "Ben White,Martin Ødegaard,Robin van Persie", "Marcelo,Casemiro,Vinícius Júnior", "Ronald Araújo,Pedri,Lamine Yamal", "Alphonso Davies,Jamal Musiala,Harry Kane", "Presnel Kimpembe,Blaise Matuidi,Zlatan Ibrahimović"].map((line,i)=>line.split(',').map((n,j)=>getId(n,['DF','MF','FW'][j],data[i])))
 const base=roster.length
+$('search').placeholder='Search '+base+' footballers…'
+
 function shape(f){let rows=f.split('-').map(Number),out=[{r:'GK',x:5,y:50}];rows.forEach((num,i)=>{for(let j=0;j<num;j++)out.push({r:i===0?'DF':i===rows.length-1?'FW':'MF',x:21+i*51/(rows.length-1),y:(j+.5)*100/num})});return out}
 function positions(){return shape($('formation').value)}
 function save(){try{localStorage.floodlightReal2=JSON.stringify({xi,club:$('club').value,f:$('formation').value,p:$('plan').value})}catch{$('note').textContent='Storage unavailable. Squad changes last for this session.'}}
@@ -55,9 +61,15 @@ let guest=null,seed=0,initialSeed=0,fixture=null,playingReplay=false
 const formations=[...$('formation').options].map(o=>o.value),plans=[...$('plan').options].map(o=>o.value)
 function squad(){return {ids:[...xi],name:$('club').value.trim()||'Home XI',f:$('formation').value,p:$('plan').value}}
 function opposition(){let i=$('rival').value;if(i==='guest')return guest;return {ids:squads[+i],name:data[+i][0],f:'4-3-3',p:['Balanced','Counter','High press'][i%3]}}
-function preview(){let g=opposition();$('rivalTitle').textContent=g.name+'  ·  '+g.f+'  ·  '+g.p+'  /  View opposing XI';$('names').textContent=g.ids.map(i=>roster[i].name).join(' • ')}
+function reserveIds(ids){
+let i=squads.findIndex(a=>a.every(id=>ids.includes(id)))
+return i<0?['DF','MF','FW'].map(r=>roster.map((p,j)=>j).filter(j=>roster[j].r===r&&!ids.includes(j)).sort((a,b)=>roster[b].o-roster[a].o)[0]):reserves[i]}
+function preview(){let g=opposition();$('rivalTitle').textContent=g.name+'  ·  '+g.f+'  ·  '+g.p+'  /  View opposing XI';$('names').textContent=g.ids.map(i=>roster[i].name).join(' • ')+'  /  Bench: '+reserveIds(g.ids).map(i=>roster[i].name).join(', ')}
 $('teamPick').add(new Option('Custom XI',''))
-data.forEach(([n,flag],i)=>['teamPick','rival'].forEach(k=>$(k).add(new Option(flag+' '+n,i))))
+for(let k of ['teamPick','rival'])for(let club of [true,false]){
+let group=document.createElement('optgroup');group.label=club?'European clubs • All-time':'Countries • All-time'
+data.forEach(([n,flag],i)=>{if((i>=14)===club)group.append(new Option(flag+' '+n,i))});$(k).append(group)}
+$('rival').value='14'
 $('teamPick').onchange=()=>{let i=$('teamPick').value;if(!i)return;xi=[...squads[+i]];$('club').value=data[+i][0];$('formation').value='4-3-3';filter='All';$('search').value='';render()}
 $('rival').onchange=preview
 function share(replay){
@@ -81,15 +93,48 @@ else throw Error()
 <script>
 const ctx=$('field').getContext('2d'),distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),dir=t=>t?-1:1,attack=(x,t)=>t?100-x:x
 let teams,all,goals,shots,passes,possession,ball,owner,flight,decision,elapsed,duration,paused,over,last,raf,delay,kick,half,events,tactics
+let bench,historyXI,bookings,reds,headers,saves,subs,scheduled,spotlight,photoVersion=0
+function sheet(){
+$('shirt').replaceChildren()
+teams.forEach((arr,t)=>{let el=document.createElement('p');el.textContent=[fixture.a,fixture.b][t].name+'  •  '+arr.length+' on pitch\n'+arr.map(p=>(p.i+1)+' '+p.name+(p.yellow?' 🟨':'')).join('   /   ')+'\nBench • '+(bench[t].map(id=>roster[id].name).join(' · ')||'Empty');el.style.whiteSpace='pre-line';$('shirt').append(el)})
+$('discipline').textContent=teams.map(a=>a.length).join(' v ')+'　 🟨 '+bookings.join('–')+'　 🟥 '+reds.join('–')+'　 Headers '+headers.join('–')+'　 Subs '+subs.join('–')}
+function setupMatch(){
+historyXI=all.slice();bench=[fixture.a,fixture.b].map(g=>reserveIds(g.ids).slice())
+bookings=[0,0];reds=[0,0];headers=[0,0];saves=[0,0];subs=[0,0];scheduled=[57,71,82];sheet();photoVersion++;$('posterArea').hidden=true
+}
+function change(t){
+let arr=teams[t],id=bench[t][0],q=roster[id];if(!q)return
+let choices=arr.filter(p=>p.i&&p!==owner&&!p.subIn&&p.r===q.r)
+if(!choices.length)return
+let old=choices.sort((a,b)=>(b.yellow||0)-(a.yellow||0)||a.scored-b.scored||a.o-b.o)[0]
+let fresh={...old,...q,r:old.r,i:11+subs[t],subIn:true,scored:0,yellow:0,stops:0}
+arr[arr.indexOf(old)]=fresh;all=teams.flat();historyXI.push(fresh);bench[t].shift();subs[t]++;report('⇄ '+old.name+' off • '+fresh.name+' on');sheet()
+}
+function book(p,direct){
+let t=p.t;if(teams[t].length<=7||!p.i)return
+if(!direct){bookings[t]++;p.yellow=(p.yellow||0)+1}
+if(direct||p.yellow===2){reds[t]++;teams[t]=teams[t].filter(v=>v!==p);all=teams.flat();report('🟥 '+p.name+(direct?' • straight red':' • second yellow')+' • sent off')}
+else report('🟨 '+p.name+' • late challenge')
+sheet()
+}
+function crossTo(q){launch(q,'cross',attack(89,q.t),clamp(q.y,39,61));flight.d=Math.max(.72,flight.d);$('banner').textContent=owner.name+' crosses high!'}
+function header(f){
+let q=f.target,t=q.t,g=teams[1-t][0]
+take(q);headers[t]++;shots[t]++;passes[t]++;let chance=clamp(.23+(q.a-g.d)*.006,.07,.46)
+let kind=rand(1)<chance?'goal':rand(1)<.55?'save':'wide'
+launch(g,kind,attack(100,t),kind==='wide'?62:45+rand(10));flight.header=true;flight.d=.48
+report('HEADER · 头球! '+q.name);sheet()
+}
+
 function side(ids,f,t){return shape(f).map(({r,x,y},i)=>{let p=roster[ids[i]],penalty=p.r===r?0:10;return {...p,r,a:p.a-penalty,d:p.d-penalty,c:p.c-penalty,t,i,x:0,y:0,bx:x,by:y,phase:rand(6.28),scored:0}})}
 function matchRandom(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function start(replay=null){
 cancelAnimationFrame(raf);playingReplay=!!replay&&!replay.rematch;fixture=replay||{a:squad(),b:opposition(),seconds:+$('lengthPick').value,seed:Math.floor(Math.random()*4294967296)}
 let {a,b}=fixture;seed=fixture.seed;matchRandom.active=true;acc=0
-teams=[side(a.ids,a.f,0),side(b.ids,b.f,1)];all=teams.flat();$('shirt').replaceChildren();teams[0].forEach((p,i)=>{let row=document.createElement('div');row.textContent=(i+1)+'　'+p.name+'　 /　'+teams[1][i].name;$('shirt').append(row)});tactics=[a.p,b.p]
+teams=[side(a.ids,a.f,0),side(b.ids,b.f,1)];all=teams.flat();setupMatch();tactics=[a.p,b.p]
 $('home').textContent=a.name;$('away').textContent=b.name;$('replayBtn').hidden=true
 $('build').hidden=true;$('match').hidden=false;$('again').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';$('summary').textContent='';$('feed').replaceChildren();goals=[0,0];shots=[0,0];passes=[0,0];possession=[0,0];elapsed=0;duration=fixture.seconds;paused=over=half=false;events=[];reset(0);report((playingReplay?'Replay':'Kickoff')+' · '+tactics[1]);last=performance.now();raf=requestAnimationFrame(frame);scrollTo(0,0)}
-function reset(t){all.forEach(p=>{p.x=attack(p.i?12+(p.bx-20)*.67:4,p.t);p.y=p.by});owner=teams[t][9];owner.x=50;owner.y=50;ball={x:50,y:50,z:0};decision=.6;flight=null;delay=0}
+function reset(t){all.forEach(p=>{p.x=attack(p.i?12+(p.bx-20)*.67:4,p.t);p.y=p.by});owner=teams[t].at(-1);owner.x=50;owner.y=50;ball={x:50,y:50,z:0};decision=.6;flight=null;delay=0}
 function minute(){return Math.min(90,Math.floor(elapsed/duration*90))}
 function report(msg){$('banner').textContent=msg;let line=document.createElement('div');line.textContent=minute()+"′　"+msg;$('feed').prepend(line);if($('feed').children.length>50)$('feed').lastChild.remove()}
 function take(p){owner=p;flight=null;decision=.55+rand(.85);ball.x=p.x;ball.y=p.y;ball.z=0}
@@ -97,11 +142,15 @@ function launch(target,kind,x,y){flight={target,kind,x,y,from:owner,sx:ball.x,sy
 function closest(arr,p){return arr.reduce((a,b)=>distance(a,p)<distance(b,p)?a:b)}
 function action(){
 let p=owner,t=p.t,foes=teams[1-t],g=foes[0],x=attack(p.x,t),marker=closest(foes.slice(1),p),gap=distance(marker,p)
+if(p.i&&gap<5){let foul=rand(1);if(foul<.005){book(marker,foul<.00045);decision=.75;return}}
+if(x>65&&Math.abs(p.y-50)>11&&rand(1)<.38){
+let choices=teams[t].filter(v=>v.r==='FW'&&v!==p&&attack(v.x,t)>60)
+if(choices.length){crossTo(pick(choices));return}}
 if(p.i&&gap<5&&rand(1)<clamp(.32+(marker.d-p.c)*.007+(tactics[1-t]==='High press'?.12:0),.12,.72)){take(marker);return}
 if(x>77&&Math.abs(p.y-50)<31&&(x>86||rand(1)<.67)){
 shots[t]++;let prob=clamp(.20+(p.a-g.d)*.006+(x-83)*.011-Math.abs(p.y-50)*.004+(gap>5?.08:0),.055,.65)
 let result=rand(1)<prob?'goal':rand(1)<.72?'save':'wide'
-launch(g,result,attack(100,t),result==='wide'?50+pick([-1,1])*(11+rand(6)):50+rand(12)-6);$('banner').textContent=p.name+' shoots!';return}
+launch(g,result,attack(100,t),result==='wide'?50+pick([-1,1])*(11+rand(6)):50+rand(12)-6);flight.bicycle=rand(1)<.005;if(flight.bicycle)report('✦ BICYCLE KICK · 倒钩! '+p.name);else $('banner').textContent=p.name+' shoots!';return}
 let forward=teams[t].filter(q=>q!==p&&q.i).map(q=>{let d=distance(p,q),adv=(q.x-p.x)*dir(t),space=distance(closest(foes,q),q);return {q,v:adv*.72+Math.min(space,12)*.8-Math.abs(d-(tactics[t]==='Counter'?29:18))*.6+rand(17)-Math.abs(q.y-50)*.15}})
 forward.sort((a,b)=>b.v-a.v)
 if(p.i&&gap>4&&rand(1)<.45){decision=.8;return}
@@ -113,6 +162,7 @@ elapsed+=dt
 if(elapsed>=duration){elapsed=duration;finish();return}
 if(!half&&elapsed>=duration/2){half=true;reset(1);report('Second half · AI kickoff');return}
 if(delay>0){delay-=dt;if(delay<=0)reset(kick);return}
+if(!flight&&scheduled.length){for(let k=0;k<2;k++)if(subs[k]<3&&minute()>=scheduled[subs[k]])change(k)}
 let t=owner.t;possession[t]+=dt;let presser=closest(teams[1-t].slice(1),ball)
 for(let p of all){
 let attacking=p.t===t,local=attack(ball.x,p.t),tx=p.bx*.68+local*.44+(attacking?2:-11),ty=p.by*.7+ball.y*.3+4*Math.sin(elapsed*1.4+p.phase)
@@ -121,15 +171,15 @@ else if(p===presser){tx=local;ty=ball.y}
 else if(p===owner&&!flight){tx=96;ty=50+Math.sin(elapsed+p.phase)*9}
 else if(attacking&&p.r==='FW'){tx+=tactics[t]==='Counter'?11:6;ty+=(50-ty)*.24}
 else if(!attacking&&tactics[p.t]==='High press')tx+=6
-if(flight&&flight.target===p&&flight.kind==='pass'){tx=attack(flight.x,p.t);ty=flight.y}
+if(flight&&flight.target===p&&(flight.kind==='pass'||flight.kind==='cross')){tx=attack(flight.x,p.t);ty=flight.y}
 if(flight&&flight.target===p&&flight.kind==='save'){tx=1;ty=flight.y}
 let dx=attack(clamp(tx,1,97),p.t)-p.x,dy=clamp(ty,4,96)-p.y,ratio=Math.min(1,dt*(p===presser?9:5+p.c*.025)/Math.max(.01,Math.hypot(dx,dy*.63)));p.x+=dx*ratio;p.y+=dy*ratio}
-if(flight){let f=flight;f.u=Math.min(1,f.u+dt/f.d);ball.x=f.sx+(f.x-f.sx)*f.u;ball.y=f.sy+(f.y-f.sy)*f.u;ball.z=Math.sin(f.u*Math.PI)*10
-if(f.u>=1){if(f.kind==='pass'){if(f.target.t===t)passes[t]++;take(f.target)}
-else if(f.kind==='goal'){goals[t]++;owner.scored++;let txt=owner.name+' · '+(t?$('away'):$('home')).textContent;events.push(minute()+"′ "+txt);report('GOAL! '+txt);flight=null;delay=2;kick=1-t}
-else{report(f.kind==='wide'?owner.name+' shoots wide':f.target.name+' saves');take(f.target)}}}
+if(flight){let f=flight;f.u=Math.min(1,f.u+dt/f.d);ball.x=f.sx+(f.x-f.sx)*f.u;ball.y=f.sy+(f.y-f.sy)*f.u;ball.z=Math.sin(f.u*Math.PI)*(f.kind==="cross"?56:10)
+if(f.u>=1){if(f.kind==='cross'){header(f)}else if(f.kind==='pass'){if(f.target.t===t)passes[t]++;take(f.target)}
+else if(f.kind==='goal'){goals[t]++;owner.scored++;let txt=(f.header?'头球 • ':f.bicycle?'倒钩 • ':'')+owner.name+' · '+(t?$('away'):$('home')).textContent;events.push(minute()+"′ "+txt);report((owner.scored===3?'★ HAT TRICK! ':'GOAL! ')+txt);flight=null;delay=2;kick=1-t}
+else{if(f.kind==='save'){saves[f.target.t]++;f.target.stops=(f.target.stops||0)+1}report(f.kind==='wide'?owner.name+' shoots wide':f.target.name+' saves');take(f.target)}}}
 else{ball.x=owner.x+dir(t)*1.2;ball.y=owner.y;decision-=dt;if(decision<=0)action()}}
-function finish(){over=true;matchRandom.active=false;$('replayBtn').hidden=false;$('again').hidden=false;$('pause').disabled=true;let best=[...all].sort((a,b)=>b.scored-a.scored)[0];report('Full time · '+(goals[0]===goals[1]?'Draw':goals[0]>goals[1]?'You win!':'Away win'));$('summary').textContent=(best.scored?'Top scorer: '+best.name+' ('+best.scored+')\n'+events.join('　'):'Goalless draw. Try a different formation.')}
+function finish(){over=true;matchRandom.active=false;$('replayBtn').hidden=false;$('again').hidden=false;$('pause').disabled=true;makePoster();let best=[...historyXI].sort((a,b)=>b.scored-a.scored)[0];report('Full time · '+(goals[0]===goals[1]?'Draw':goals[0]>goals[1]?'You win!':'Away win'));$('summary').textContent=(best.scored?'Top scorer: '+best.name+' ('+best.scored+')\n'+events.join('　'):'Goalless draw. Try a different formation.')}
 function leave(){if(!over&&!confirm('End this match and return to the squad?'))return;matchRandom.active=false;cancelAnimationFrame(raf);$('match').hidden=true;$('build').hidden=false;render()}
 const turf=document.createElement('canvas');turf.width=1200;turf.height=720
 function grass(){let c=turf.getContext('2d');c.fillStyle='#0e3029';c.fillRect(0,0,1200,720)
@@ -137,6 +187,54 @@ for(let j=0;j<12;j++){c.fillStyle=j%2?'#247951':'#298257';c.fillRect(54+j*91,30,
 c.strokeStyle='#e2ffdfb0';c.lineWidth=3;c.strokeRect(54,30,1092,660);c.beginPath();c.moveTo(600,30);c.lineTo(600,690);c.stroke();c.beginPath();c.arc(600,360,93,0,Math.PI*2);c.stroke()
 for(let k=0;k<2;k++){c.save();if(k){c.translate(1200,0);c.scale(-1,1)}c.strokeRect(54,165,168,390);c.strokeRect(54,268,57,184);c.strokeRect(20,314,34,92);c.fillStyle='#efffe4';c.fillRect(164,357,6,6);c.beginPath();c.arc(167,360,93,-.93,.93);c.stroke();for(let j=0;j<8;j++)c.fillRect(20,315+j*13,34,1);c.restore()}}
 grass()
+function paintPoster(img,credit=''){
+let c=$('poster').getContext('2d'),p=spotlight,win=p.t,drawn=goals[0]===goals[1],accent=win?'#ffab89':'#77f2ff',side=[fixture.a.name,fixture.b.name],grad=c.createLinearGradient(0,0,1080,1100)
+grad.addColorStop(0,win?'#8a2b25':'#005666');grad.addColorStop(1,'#070e1a');c.fillStyle=grad;c.fillRect(0,0,1080,1350)
+function text(v,x,y,size,color='#fff',max=970,align='left'){c.textAlign=align;c.fillStyle=color;c.font='900 '+size+'px Arial';c.fillText(String(v),x,y,max)}
+c.save();c.globalAlpha=.10;for(let j=-20;j<38;j++){c.fillStyle=accent;c.beginPath();c.moveTo(j*72,0);c.lineTo(j*72+14,0);c.lineTo(j*72-700,850);c.lineTo(j*72-714,850);c.fill()}c.restore()
+text('/// FLOODLIGHT XI',52,78,36,accent);text('FULL TIME    /    90′',1026,78,28,'white',400,'right')
+text(drawn?'DRAW':'VICTORY',44,236,174,'#fff')
+c.save();c.beginPath();c.roundRect(493,265,535,510,26);c.clip()
+if(img){let scale=Math.max(535/img.width,510/img.height);c.drawImage(img,493+(535-img.width*scale)/2,265+(510-img.height*scale)*.17,img.width*scale,img.height*scale)}
+else{c.fillStyle='#061923';c.fillRect(493,265,535,510);c.translate(760,512);c.scale(1.22,1.22);let skin=['#b96c43','#ae6037','#d79467'][p.i%3];c.fillStyle=accent;c.beginPath();c.ellipse(0,235,225,140,0,0,7);c.fill();c.fillStyle=skin;c.fillRect(-45,50,90,86);c.beginPath();c.ellipse(0,-29,91,119,0,0,7);c.fill();c.fillStyle='#201d29';c.beginPath();c.moveTo(-92,0);c.lineTo(-104,-126);c.lineTo(-34,-173);c.lineTo(85,-148);c.lineTo(94,-16);c.lineTo(62,-98);c.lineTo(-66,-79);c.fill();c.fillRect(-61,-41,39,9);c.fillRect(22,-41,39,9);c.fillRect(-49,-20,16,9);c.fillRect(33,-20,16,9);c.fillRect(-27,39,54,7);text(p.i+1,0,205,70,'#172339',140,'center')}
+c.restore()
+text(drawn?'HONOURS EVEN':'WINNERS',55,320,33,accent,400);text(drawn?'Full time':side[win],53,399,61,'white',420)
+text(goals.join('–'),47,566,143,'#d5fa64',422);text('PLAYER OF THE MATCH',55,667,27,accent,410)
+text(p.scored+(p.scored===1?' GOAL':' GOALS')+'    /    '+(p.stops||0)+(p.stops===1?' SAVE':' SAVES'),55,728,28,'white',414)
+text(p.name.toUpperCase(),50,870,83,'white',978)
+c.fillStyle='#09151e';c.fillRect(0,905,1080,445)
+text(side[0],54,965,34,'#77f2ff',410);text(side[1],1026,965,34,'#ffab89',410,'right')
+let pct=Math.round(100*possession[0]/Math.max(1,possession[0]+possession[1]))
+;[['SHOTS',shots],['HEADERS',headers],['SAVES',saves],['PASSES',passes],['POSSESSION',[pct+'%',100-pct+'%']],['YELLOW / RED',[bookings[0]+' / '+reds[0],bookings[1]+' / '+reds[1]]]].forEach(([k,v],i)=>{let y=1020+i*49;text(k,540,y,23,'#adc0ca',490,'center');text(v[0],55,y,31);text(v[1],1025,y,31,'white',280,'right')})
+text(credit||'FLOODLIGHT XI   /   SIMULATED MATCH   /   ILLUSTRATED PLAYER CARD',54,1321,17,'#b6c1cf',970)
+}
+async function portrait(p,v){
+const api=async(host,params)=>{let u=new URL('https://'+host+'/w/api.php');u.search=new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',...params});let r=await fetch(u,{signal:AbortSignal.timeout(8500)});return (await r.json()).query.pages[0]}
+let names={'Kaká':'Kaká','Ronaldo Nazário':'Ronaldo (Brazilian footballer)','Pepe':'Pepe (footballer, born 1983)','Rodri':'Rodri (footballer, born 1996)','Marcelo':'Marcelo (footballer, born 1988)','Ederson Moraes':'Ederson (footballer, born 1993)','Alisson Becker':'Alisson Becker','Wu Lei':'Wu Lei (footballer)'}
+let a=await api('en.wikipedia.org',{titles:names[p.name]||p.name,redirects:1,prop:'pageimages|extracts',exintro:1,explaintext:1,exchars:450,piprop:'name',pilicense:'free'})
+if(!a.pageimage||!/football|soccer/i.test(a.extract)||!/\.(jpg|jpeg|png|webp)$/i.test(a.pageimage))throw Error()
+let b=await api('commons.wikimedia.org',{titles:'File:'+a.pageimage,prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:640})
+let info=b.imageinfo[0],meta=info.extmetadata,license=meta.LicenseShortName.value
+if(!/^(CC BY(-SA)? [1-4]\.0|CC0|Public domain)$/i.test(license))throw Error()
+let author=(meta.Artist?.value||'Wikimedia Commons').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()
+let img=new Image();img.crossOrigin='anonymous';img.src=info.thumburl;await img.decode()
+if(v!==photoVersion)return
+paintPoster(img,author+' • '+license+' • cropped • commons.wikimedia.org/?curid='+b.pageid)
+$('credit').hidden=false;$('credit').href=info.descriptionurl;$('photoState').textContent=author+' · '+license+' · Cropped for the poster'
+}
+function makePoster(){
+let winner=goals[0]===goals[1]?-1:Number(goals[1]>goals[0])
+const value=p=>p.scored*10+(p.stops||0)*1.4+p.o/100-(p.yellow||0)*.3
+spotlight=historyXI.filter(p=>winner<0||p.t===winner).sort((a,b)=>value(b)-value(a))[0]
+$('posterArea').hidden=false;$('credit').hidden=true;$('upload').value='';paintPoster(null)
+$('photoState').textContent='Illustrated cover ready. Checking for a free player photo…'
+let version=++photoVersion
+portrait(spotlight,version).catch(()=>{if(version===photoVersion)$('photoState').textContent='Illustrated cover • Add a photo you own to replace the illustration.'})
+}
+$('upload').onchange=async e=>{let file=e.target.files[0];if(!file)return;let v=++photoVersion
+try{let bitmap=await createImageBitmap(file);if(v===photoVersion){paintPoster(bitmap,'FLOODLIGHT XI   /   PERSONAL PHOTO   /   SIMULATED MATCH');$('credit').hidden=true;$('photoState').textContent='Your photo stays on this device.'}bitmap.close()}catch{$('photoState').textContent='Try a JPG or PNG file.'}}
+$('download').onclick=()=>{let a=document.createElement('a');a.download='Floodlight-XI-'+goals.join('-')+'.png';a.href=$('poster').toDataURL('image/png');a.click()}
+
 function drawLabels(c){
 const mode=$('labels').value
 if(mode==='off')return
@@ -167,7 +265,7 @@ c.restore()
 function draw(){
 let c=ctx;c.drawImage(turf,0,0);c.textAlign='center'
 function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
-for(let p of all){let x=54+p.x*10.92,y=30+p.y*6.6;dot(x+3,y+5,15,'#0004');if(p===owner)dot(x,y,21,'#eaff74');dot(x,y,17,'#09212b');dot(x,y,14,p.i?p.t?'#ff806b':'#75e6ff':p.t?'#eeabff':'#ffe387');c.fillStyle='#0a1820';c.font='bold 17px Arial';c.fillText(p.i+1,x,y+6);c.font='bold 15px Arial';c.strokeStyle='#102620';c.lineWidth=4;}
+for(let p of all){let x=54+p.x*10.92,y=30+p.y*6.6;dot(x+3,y+5,15,'#0004');if(p===owner)dot(x,y,21,'#eaff74');dot(x,y,17,'#09212b');dot(x,y,14,p.i?p.t?'#ff806b':'#75e6ff':p.t?'#eeabff':'#ffe387');c.fillStyle='#0a1820';c.font='bold 17px Arial';c.fillText(p.i+1,x,y+6);if(p.yellow){c.fillStyle='#ffdf32';c.fillRect(x+11,y-16,8,12)}c.font='bold 15px Arial';c.strokeStyle='#102620';c.lineWidth=4;}
 drawLabels(c);let x=54+ball.x*10.92,y=30+ball.y*6.6;dot(x,y+4,8,'#0006');dot(x,y-ball.z,10,'#102023');dot(x,y-ball.z,8,'white');dot(x,y-ball.z,4,'#16222b')
 if(delay>0||over){c.fillStyle='#05191cce';c.fillRect(0,307,1200,106);c.font='italic 900 52px Arial';c.fillStyle='#d5fa64';c.fillText(over?'FULL TIME':('GOAL!  '+owner.name),600,378,1100)}
 $('score').textContent=goals.join(' – ');$('clock').textContent=String(minute()).padStart(2,'0')+':'+String(Math.floor(elapsed/duration*5400)%60).padStart(2,'0');let pct=Math.round(100*possession[0]/(possession[0]+possession[1]||1));$('stat').textContent='Shots  '+shots.join(' – ')+'　 •　 Passes  '+passes.join(' – ')+'　 •　 Possession  '+pct+'% – '+(100-pct)+'%'}
