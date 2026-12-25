@@ -921,7 +921,7 @@ function watchMatch(q,replay=false){
  $('world').close()
  let pool=replay&&cup.oldList&&!q.fixed?cup.oldList:cup.list
  let assist=replay?q.assist:$('assist').checked&&mine(q)?(q.a===0?0:1):-1
- start({assist,a:pool[q.a],b:pool[q.b],seconds:q.seconds||+$('lengthPick').value,seed:q.seed,timing:1,knock:!league()&&r>=3,competition:mode,stage:league()?undefined:r,bronze:!!q.bronze},!replay)
+ start({assist,a:pool[q.a],b:pool[q.b],seconds:q.seconds||+$('lengthPick').value,seed:q.seed,timing:1,knock:!league()&&r>=3,competition:mode,matchday:league()?r+1:undefined,group:r<3&&!league()?"ABCDEFGH"[Math.floor(q.a/4)]:undefined,stage:league()?undefined:r,bronze:!!q.bronze},!replay)
  fromCup=true
  $('backFromMatch').textContent='Back to Cup'
  $('cupStage').textContent=(replay?'REPLAY':!mine(q)?'WATCHING':'YOUR MATCH')+'  /  '+(league()?titles[mode]+' · Day '+(r+1):q.bronze?'Bronze match · 铜牌战':titles[mode]+' · '+rounds[r])+(!league()&&r<3?'  /  Group '+'ABCDEFGH'[Math.floor(q.a/4)]:'')
@@ -1178,10 +1178,14 @@ c.restore()
 for(let i=0;i<(img?4:12);i++){let X=x+sign*(12+i*25),Y=38+i*6;glow(X,Y,36,'#fffbe1ad');dot(X,Y,4,cream)}
 }
 rect(0,422,1080,180,gradient(422,180,['transparent','#090704ed','#090909']))
-rect(0,0,1080,112,gradient(0,112,['#050505ed','transparent']))
-type('F L O O D L I G H T   X I',540,48,30,'white',418)
-type(fixture.bronze?'BRONZE MATCH':fixture.competition&&fixture.competition!=='wc'&&fixture.stage===6?titles[fixture.competition].toUpperCase()+' FINAL':fixture.stage===6?'★ WORLD CUP FINAL ★':'★   MATCHDAY   ★',540,91,24,gold,325)
 glow(540,299,247,'#ffb531c4')
+rect(0,0,1080,151,gradient(0,151,['#050505fa','#080705ed','#090603ce','transparent']))
+let eventName=(titles[fixture.competition]||(fixture.stage!=null?'FIFA World Cup':'Friendly')).replace(/^[🇦-🇿🏴]+\s*/u,'').toUpperCase()
+let phase=fixture.bronze?'BRONZE MATCH':fixture.matchday?'MATCHDAY '+fixture.matchday:fixture.stage<3?'GROUP '+(fixture.group||'')+' · MATCHDAY '+(fixture.stage+1):rounds[fixture.stage]?.toUpperCase()||'MATCHDAY'
+type('F L O O D L I G H T   X I',540,28,19,cream,390)
+c.font='900 43px Arial,sans-serif'
+type(eventName,540,78,Math.min(43,Math.floor(43*960/c.measureText(eventName).width)),gold,960)
+type(phase,540,113,23,'white',760)
 c.save();c.translate(540,133)
 let g=c.createLinearGradient(-105,0,105,0)
 ;['#7b4008','#fed777','#fff9c5','#bd720e','#753900','#ffdf81','#fffac0','#99540b'].forEach((s,i)=>g.addColorStop(i/7,s))
