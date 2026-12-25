@@ -15,11 +15,12 @@
 #rankWrap .myRank td{color:#76ffcc;box-shadow:inset 0 -2px #49b28f}
 #world .topbar{flex-wrap:wrap}
 #world #modePick{width:auto;max-width:100%;color:#ffd889;font-weight:bold;background:#20323f;padding:10px;border-radius:9px}#world #fast{color:#ffcf88}#world .topbar{gap:6px}#world button{font-size:13px;padding:10px}
+.teamGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:8px}.teamGrid button{text-align:left;color:#dae8ea;background:#1d303a;border:1px solid #344854}.teamGrid button[aria-pressed=true]{background:#caff81;color:#152118}.teamGrid button:hover{border-color:#caff81}#world select{max-width:100%;min-width:0}#world #modePick{max-width:min(310px,100%)}#world .topbar{position:relative}
 </style>
 <main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button></header>
-<dialog id=world><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><select hidden id=englishClub aria-label="Club for next Premier League season" style="width:auto;max-width:100%"></select><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><p id=cupInfo></p><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
+<dialog id=world><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><select hidden id=englishClub aria-label="Team for next draw" style="width:auto;max-width:100%"></select><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><p id=cupInfo></p><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
 <div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Logo studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
-<div class="row pick"><button class=cupBtn onclick="openCup()">🏆 World Cup · 欧冠 · 德甲 · 英超</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
+<div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 46  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><p id=hint></p><input id=search placeholder="Search 168 players or a country…" aria-label="Search players"><div class=tabs id=tabs></div><div id=pool class=pool></div><hr><small>ATT　ATTACK　　 DEF　DEFENSE　　 CTL　CONTROL</small><p id=note>Click a starter, then pick a card to replace them.</p></div></div></section>
 <section id=match hidden><small id=cupStage></small><div class=scoreboard><img hidden id=homeCrest alt=""><span id=home style="color:#72edff"></span><b id=score></b><span id=away style="color:#ff9a86"></span><img hidden id=awayCrest alt=""></div>
 <div class=row style="margin-top:15px"><small id=clock style="font-size:16px"></small><b id=addedBoard hidden style="background:#d5fa64;color:#12191b;padding:6px 10px;border-radius:5px"></b><i></i><div id=banner></div><i></i><select id=labels aria-label="Player names" onchange="draw()"><option value=short>Names</option><option value=full>Full names</option><option value=ball>Ball carrier</option><option value=off>Numbers only</option></select><select id=speed aria-label="Speed"><option value=1>1× speed</option><option value=2>2× speed</option><option value=5>5× speed</option><option value=15>15× speed</option></select><button id=pause onclick="paused=!paused;syncSound();this.textContent=paused?'Resume':'Pause'">Pause</button></div>
@@ -324,24 +325,102 @@ function shoot(dt){
 }
 let mode='wc'
 const premier=['Crystal Palace','AFC Bournemouth','Arsenal','Aston Villa','Brentford','Brighton & Hove Albion','Chelsea','Coventry City','Everton','Fulham','Hull City','Ipswich Town','Leeds United','Liverpool','Manchester City','Manchester United','Newcastle United','Nottingham Forest','Sunderland','Tottenham Hotspur']
-for(let n of premier)$('englishClub').add(new Option(n,n))
-$('englishClub').add(new Option('My XI · custom','custom'))
 const titles={pl:'Premier League',wc:'World Cup',cl:'Champions League',de:'Bundesliga'},keys={pl:'xiPremier1',wc:'xiWorld1',cl:'xiEuro1',de:'xiBundes1'}
 const german=['Bayern Munich','Dortmund','Leverkusen','RB Leipzig','Frankfurt','Stuttgart','Freiburg','Mainz','Werder Bremen','Wolfsburg','Gladbach','Augsburg','Union Berlin','Hoffenheim','St. Pauli','Heidenheim','Hamburg','Köln']
 const euro=[...clubs.map(t=>t[0]),'Dortmund','Inter Milan','AC Milan','Juventus','Atlético Madrid','Benfica','Ajax','Leverkusen']
-const league=()=>mode==='de'||mode==='pl',endRound=()=>mode==='pl'?38:league()?34:7,total=()=>mode==='pl'?380:league()?306:mode==='cl'?31:64
+const catalog={},picker=$('modePick')
+picker.replaceChildren()
+let category
+function section(title){
+ category=document.createElement('optgroup');category.label=title;picker.append(category)
+}
+function register(id,title,kind,teams,tag=''){
+ let names=typeof teams==='string'?teams.split('|'):teams
+ catalog[id]={names,kind}
+ titles[id]=title
+ keys[id]??='xiSeason_'+id
+ category.append(new Option(title+tag,id))
+}
+function domestic(id,title,names,tag){register(id,title,'league',names,tag)}
+function groups(id,title,names,tag){register(id,title,'groups',names,tag)}
+function knockout(id,title,names){register(id,title,'cup',names)}
+const field=id=>catalog[id].names
+section('01 · Domestic leagues')
+domestic('pl','Premier League',premier,' · 英超')
+domestic('es','La Liga','Real Madrid|Barcelona|Atlético Madrid|Athletic Bilbao|Sevilla|Valencia|Villarreal|Real Betis|Real Sociedad|Celta Vigo|Girona|Getafe|Osasuna|Mallorca|Espanyol|Alavés|Rayo Vallecano|Levante|Elche|Real Oviedo',' · 西甲')
+domestic('it','Serie A','Inter Milan|AC Milan|Juventus|Napoli|Roma|Lazio|Atalanta|Fiorentina|Bologna|Torino|Genoa|Udinese|Cagliari|Como|Parma|Lecce|Verona|Pisa|Cremonese|Sassuolo',' · 意甲')
+domestic('de','Bundesliga',german,' · 德甲')
+domestic('fr','Ligue 1','Paris Saint-Germain|Marseille|Monaco|Lyon|Lille|Nice|Lens|Rennes|Strasbourg|Brest|Nantes|Toulouse|Auxerre|Le Havre|Angers|Metz|Lorient|Paris FC',' · 法甲')
+domestic('nl','Eredivisie','Ajax|PSV|Feyenoord|AZ Alkmaar|Twente|Utrecht|NEC Nijmegen|Heerenveen|Groningen|Sparta Rotterdam|Fortuna Sittard|Go Ahead Eagles|PEC Zwolle|Heracles|Excelsior|Volendam|NAC Breda|Telstar')
+domestic('pt','Primeira Liga','Benfica|Porto|Sporting CP|Braga|Vitória Guimarães|Famalicão|Rio Ave|Moreirense|Arouca|Estoril|Santa Clara|Gil Vicente|Nacional|Casa Pia|Estrela Amadora|Tondela|Alverca|AVS')
+domestic('sa','Saudi Pro League','Al Nassr|Al Hilal|Al Ittihad|Al Ahli|Al Shabab|Al Qadsiah|Al Ettifaq|Al Taawoun|Al Fateh|Al Fayha|Al Khaleej|Al Hazem|Damac|Al Riyadh|Al Kholood|Neom|Al Okhdood|Al Najma')
+domestic('cn','Chinese Super League','Shanghai Port|Shanghai Shenhua|Beijing Guoan|Chengdu Rongcheng|Shandong Taishan|Zhejiang FC|Tianjin Jinmen Tiger|Wuhan Three Towns|Qingdao Hainiu|Qingdao West Coast|Henan FC|Dalian Yingbo|Yunnan Yukun|Shenzhen Peng City|Changchun Yatai|Meizhou Hakka',' · 中超')
+domestic('mls','Major League Soccer (MLS)','Inter Miami|LA Galaxy|LAFC|Atlanta United|Austin FC|Charlotte FC|Chicago Fire|FC Cincinnati|Colorado Rapids|Columbus Crew|FC Dallas|DC United|Houston Dynamo|Sporting Kansas City|Minnesota United|CF Montréal|Nashville SC|New England Revolution|New York City FC|New York Red Bulls|Orlando City|Philadelphia Union|Portland Timbers|Real Salt Lake|San Diego FC|San Jose Earthquakes|Seattle Sounders|St. Louis City|Toronto FC|Vancouver Whitecaps')
+domestic('jp','J1 League','Kashima Antlers|Urawa Reds|Vissel Kobe|Yokohama F. Marinos|Kawasaki Frontale|Gamba Osaka|Cerezo Osaka|FC Tokyo|Tokyo Verdy|Machida Zelvia|Nagoya Grampus|Sanfrecce Hiroshima|Avispa Fukuoka|Kyoto Sanga|Kashiwa Reysol|Shimizu S-Pulse|Albirex Niigata|Yokohama FC|Shonan Bellmare|Fagiano Okayama')
+domestic('kr','K League 1','Ulsan HD|Jeonbuk Motors|FC Seoul|Pohang Steelers|Gimcheon Sangmu|Gwangju FC|Gangwon FC|Daejeon Hana Citizen|Jeju SK|Daegu FC|Suwon FC|FC Anyang')
+section('02 · Continental clubs')
+groups('cl','UEFA Champions League',euro,' · 欧冠')
+groups('el','UEFA Europa League','Roma|Porto|Tottenham Hotspur|Lyon|Real Betis|Fenerbahçe|Rangers|Salzburg|Feyenoord|Braga|Celta Vigo|Frankfurt|Aston Villa|Lazio|Sevilla|Olympiacos')
+groups('conf','UEFA Conference League','Crystal Palace|Fiorentina|Strasbourg|AZ Alkmaar|Rapid Vienna|Basel|Gent|Shamrock Rovers|Legia Warsaw|AEK Athens|Hearts|Nice|Mainz|Anderlecht|Copenhagen|Hajduk Split')
+knockout('usc','UEFA Super Cup','Real Madrid|Sevilla')
+groups('lib','Copa Libertadores','Flamengo|River Plate|Boca Juniors|Palmeiras|São Paulo|Botafogo|Peñarol|Nacional|Colo-Colo|Olimpia|LDU Quito|Atlético Nacional|Bolívar|Racing Club|Fluminense|Alianza Lima')
+groups('sud','Copa Sudamericana','Independiente|Lanús|Corinthians|Santos|Cruzeiro|Fortaleza|Defensa y Justicia|Emelec|Universidad Católica|América de Cali|Cerro Porteño|Caracas|Danubio|Melgar|Always Ready|Unión Española')
+groups('acl','AFC Champions League Elite','Shanghai Port|Al Nassr|Al Hilal|Al Ahli|Shanghai Shenhua|Ulsan HD|Vissel Kobe|Urawa Reds|Buriram United|Johor Darul Ta’zim|Al Sadd|Al Ain|Persepolis|Jeonbuk Motors|Sydney FC|Kawasaki Frontale')
+groups('caf','CAF Champions League','Al Ahly|Zamalek|Wydad Casablanca|Raja Casablanca|Espérance|Mamelodi Sundowns|Orlando Pirates|TP Mazembe|Simba SC|Young Africans|Pyramids FC|USM Alger|Étoile du Sahel|Petro de Luanda|Enyimba|Al Hilal Omdurman')
+knockout('ccc','CONCACAF Champions Cup','Inter Miami|Club América|Monterrey|Tigres|Pachuca|Cruz Azul|LAFC|Seattle Sounders|Vancouver Whitecaps|Columbus Crew|Saprissa|Alajuelense|Olimpia Honduras|Comunicaciones|Cavalier|Forge FC')
+section('03 · Domestic cups')
+for(let [id,title,src] of [['fa','FA Cup','pl'],['efl','EFL Cup','pl'],['rey','Copa del Rey','es'],['dfb','DFB-Pokal','de'],['coppa','Coppa Italia','it'],['coupe','Coupe de France','fr']]){
+ let names=field(src).slice(0,16)
+ if(src==='pl')names=['Crystal Palace','Arsenal','Liverpool','Manchester City','Manchester United','Chelsea','Tottenham Hotspur','Newcastle United','Aston Villa','Brighton & Hove Albion','Everton','Fulham','Leeds United','Brentford',...(id==='fa'?['Wrexham','Millwall']:['Sunderland','Nottingham Forest'])]
+ knockout(id,title,names)
+}
+knockout('shield','Community Shield','Crystal Palace|Liverpool')
+knockout('ess','Spanish Super Cup',field('es').slice(0,4))
+knockout('its','Italian Super Cup',field('it').slice(0,4))
+knockout('des','German Super Cup','Bayern Munich|Dortmund')
+section('04 · Worldwide clubs')
+groups('cwc','FIFA Club World Cup',[...euro.slice(0,12),...field('lib').slice(0,6),...field('ccc').slice(0,5),...field('caf').slice(0,4),'Al Hilal','Urawa Reds','Al Ain','Ulsan HD','Auckland City'])
+knockout('ic','FIFA Intercontinental Cup','Real Madrid|Flamengo|Al Ahly|Pachuca|Al Hilal|Auckland City|Urawa Reds|River Plate')
+section('05 · International')
+groups('wc','FIFA World Cup',nations.map(i=>data[i][0]),' · 世界杯')
+groups('euro','UEFA Euro','Portugal|Spain|France|England|Germany|Italy|Netherlands|Belgium|Croatia|Poland|Switzerland|Denmark|Norway|Sweden|Austria|Türkiye')
+groups('america','Copa América','Brazil|Argentina|Uruguay|Colombia|Ecuador|Chile|Paraguay|Venezuela|Bolivia|Peru|Mexico|USA|Canada|Costa Rica|Panama|Jamaica')
+groups('asia','AFC Asian Cup','China|Japan|South Korea|Australia|Iran|Saudi Arabia|Qatar|Iraq|Jordan|Uzbekistan|UAE|Vietnam|Thailand|Indonesia|Oman|Bahrain')
+groups('afcon','Africa Cup of Nations','Morocco|Egypt|Senegal|Nigeria|Cameroon|Ghana|Algeria|Tunisia|Ivory Coast|Mali|South Africa|DR Congo|Angola|Burkina Faso|Zambia|Cape Verde')
+groups('gold','CONCACAF Gold Cup','Mexico|USA|Canada|Panama|Jamaica|Costa Rica|Honduras|Haiti|Curaçao|Guatemala|El Salvador|Trinidad and Tobago|Cuba|Suriname|Dominican Republic|Martinique')
+groups('ofc','OFC Nations Cup','New Zealand|Fiji|Tahiti|Solomon Islands|Vanuatu|Papua New Guinea|Samoa|New Caledonia')
+groups('unl','UEFA Nations League',field('euro').slice(0,8))
+groups('cnl','CONCACAF Nations League',field('gold').slice(0,8))
+knockout('fin','Finalissima','Argentina|Spain')
+groups('oly','Olympic Football Tournament','France|Brazil|Argentina|Spain|Japan|USA|Morocco|Egypt|New Zealand|Australia|Mexico|Germany|Nigeria|South Korea|Iraq|Paraguay')
+groups('u20','FIFA U-20 World Cup','Argentina|Uruguay|Italy|South Korea|Israel|Brazil|USA|Colombia|Nigeria|France|Japan|England|Ecuador|New Zealand|Gambia|Uzbekistan')
+groups('u17','FIFA U-17 World Cup','Germany|France|Mali|Argentina|Brazil|England|Japan|Mexico|Senegal|USA|Morocco|Spain|Indonesia|Iran|Ecuador|Venezuela')
+const league=()=>catalog[mode].kind==='league',straight=()=>catalog[mode].kind==='cup'
+const size=()=>mode==='wc'?32:field(mode).length
+const endRound=()=>league()?2*(size()-1):7,total=()=>league()?size()*(size()-1):straight()?size()-1:2*size()-1+Number(mode==='wc')
+const firstKO=()=>7-Math.log2(size()/(straight()?1:2))
+function teamMenu(){
+ let sel=$('englishClub')
+ sel.hidden=mode==='wc'
+ if(sel.dataset.mode===mode)return
+ sel.dataset.mode=mode;sel.replaceChildren()
+ for(let n of field(mode))sel.add(new Option(n,n))
+ sel.add(new Option('My XI · custom','custom'))
+ if(['cl','de'].includes(mode))sel.value='custom'
+}
 const mine=q=>q.a===0||q.b===0
 function clubField(){
- let names=mode==='pl'?premier:league()?german:euro,pick=$('englishClub').value,fixed=mode==='pl'&&pick!=='custom',me=fixed?{ids:[]}:squad(),used=new Set(me.ids.map(i=>roster[i].name))
+ let names=catalog[mode].names,pick=$('englishClub').value,fixed=pick!=='custom',me=fixed?{ids:[]}:squad(),used=new Set(me.ids.map(i=>roster[i].name))
  let others=fixed?names:names.filter(n=>n!==me.name).slice(0,names.length-1)
  let pool=Array.from({length:base},(_,i)=>i)
  for(let i=pool.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  let field=others.map((name,i)=>{
  let k=data.findIndex(t=>t[0]===name)
  if(k>=0){let team=nation(k);team.ids.forEach(j=>used.add(roster[j].name));return team}
- let ids=shape('4-3-3').map(({r})=>{
+ let local=new Set(),ids=shape('4-3-3').map(({r})=>{
  let j=pool.find(x=>roster[x].r===r&&!used.has(roster[x].name))
- if(j==null)j=pool.find(x=>roster[x].r===r)
+ if(j==null)j=pool.find(x=>roster[x].r===r&&!local.has(roster[x].name))
+ local.add(roster[j].name)
  used.add(roster[j].name);return j})
  let badge=defaultBadge(name);badge[6]=['#a71930','#193b9e','#12664c','#402670','#222222'][i%5];badge[7]='#f1cb69'
  if(name==='Crystal Palace'){badge[4]='CPFC';badge[6]='#164397';badge[7]='#dc2240'}
@@ -381,7 +460,7 @@ function showHonors(){
  archiveTitle()
  let root=$('draws');root.replaceChildren()
  $('rankBtn').hidden=false;$('rankBtn').textContent='← Back';$('rankBtn').onclick=openCup
- $('cupPlay').hidden=$('newCup').hidden=$('fast').hidden=true
+ $('englishClub').hidden=true;$('cupPlay').hidden=$('newCup').hidden=$('fast').hidden=true
  $('cupInfo').textContent='Titles on this browser · newest first · starting a new draw keeps this history.'
  let all=honors().filter(h=>h.mode===mode),counts=new Map()
  function line(tag,s){let el=document.createElement(tag);el.textContent=s;root.append(el)}
@@ -415,7 +494,7 @@ function nation(i){return {name:data[i][0],ids:squads[i],f:'4-3-3',p:plans[i%3]}
 function drawCup(){
  if(cup&&!confirm('Replace this competition’s current run? Recorded titles will stay.'))return
  archiveTitle()
- if(mode!=='wc'){cup={list:clubField(),round:0,games:[],stats:{},pairs:[],champ:null};schedule();cupSave();openCup();return}
+ if(mode!=='wc'){cup={list:clubField(),round:straight()?firstKO():0,games:[],stats:{},pairs:[],champ:null};schedule();cupSave();openCup();return}
  const me=squad(),ids=nations.filter(i=>data[i][0]!==me.name)
  for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
  cup={list:[me,...ids.slice(0,31).map(nation)],round:0,games:[],stats:{},pairs:[],champ:null}
@@ -460,12 +539,12 @@ function standings(){
  $('rankBtn').onclick=openCup
  $('cupPlay').hidden=true
  $('newCup').hidden=true;$('englishClub').hidden=true
- $('fast').hidden=true; $('cupInfo').textContent=league()?'Win 3 · Draw 1 · Loss 0. Ties use goal difference, goals scored, then draw order.':'Ranked by stage, group points, overall goal difference and goals scored. Exact ties follow draw order. Shootouts decide places but count as draws and add no goals.'
+ $('fast').hidden=true; $('cupInfo').textContent=league()?'Win 3 · Draw 1 · Loss 0. Ties use goal difference, goals scored, then draw order.':straight()?'Ranked by round reached, goal difference and goals scored. Shootouts decide progression and count as draws.':'Ranked by stage, group points, overall goal difference and goals scored. Exact ties follow draw order. Shootouts decide places but count as draws and add no goals.'
  function add(parent,tag,txt=''){let el=document.createElement(tag);el.textContent=txt;parent.append(el);return el}
  add(root,'h2',(cup.round===endRound()?'Final standings':'Live standings')+' · '+cup.games.length+'/'+total())
  let wrap=add(root,'div');wrap.id='rankWrap'
  let tbl=add(wrap,'table'),head=add(add(tbl,'thead'),'tr')
- for(let h of ['#','Team',league()?'Place':'Stage',league()?'Pts':'Group pts','P','W','D','L','GF','GA','GD'])add(head,'th',h)
+ for(let h of ['#','Team',league()?'Place':'Stage',league()?'Pts':straight()?'Wins %':'Group pts','P','W','D','L','GF','GA','GD'])add(head,'th',h)
  let body=add(tbl,'tbody')
  leaderboard().forEach((t,i)=>{
   let tr=add(body,'tr')
@@ -476,17 +555,18 @@ function standings(){
   img.id='rankFlag'+i;img.alt=''
   matchBadge(cup.list[t.id],img.id)
   cell.append(t.team+(t.id?'':' · YOU'))
-  for(let v of [label,t.pts,t.P,t.W,t.D,t.L,t.F,t.A,(t.F>t.A?'+':'')+(t.F-t.A)])add(tr,'td',v)
+  for(let v of [label,straight()?(t.P?Math.round(t.W/t.P*100):0):t.pts,t.P,t.W,t.D,t.L,t.F,t.A,(t.F>t.A?'+':'')+(t.F-t.A)])add(tr,'td',v)
  })
  $('world').scrollTop=0
 }
 
 function schedule(){
  if(league())return seasonDay()
- if(mode==='cl'&&cup.round===3)cup.round=4
+ if(!straight()&&cup.round===3)cup.round=firstKO()
  let c=cup,r=c.round,p=[]
  if(r<3){for(let i=0;i<c.list.length;i+=4)for(let [x,y] of [[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]][r])p.push([i+x,i+y])}
- else if(r===3||mode==='cl'&&r===4){let other=[];for(let i=0;i<c.list.length/4;i+=2){let a=table(i),b=table(i+1);p.push([a[0].id,b[1].id]);other.push([b[0].id,a[1].id])}p.push(...other)}
+ else if(straight()&&r===firstKO()){for(let i=0;i<c.list.length;i+=2)p.push([i,i+1])}
+ else if(!straight()&&r===firstKO()){let other=[];for(let i=0;i<c.list.length/4;i+=2){let a=table(i),b=table(i+1);p.push([a[0].id,b[1].id]);other.push([b[0].id,a[1].id])}p.push(...other)}
  else{let w=c.games.filter(g=>g.r===r-1).map(g=>g.win);if(r===7)c.champ=c.games.find(g=>g.r===6&&!g.bronze).win;else for(let i=0;i<w.length;i+=2)p.push([w[i],w[i+1]])}
  c.pairs=p.map(([a,b])=>({a:b===0?0:a,b:b===0?a:b,seed:Math.floor(Math.random()*4294967296)}))
  medalRound()
@@ -592,7 +672,7 @@ function showFixtures(root,item){
  }
 }
 function openCup(){
- $('englishClub').hidden=mode!=='pl';$('modePick').value=mode
+ teamMenu();$('modePick').value=mode
  $('fast').hidden=!cup||cup.round===endRound()
  $('world').scrollTop=0
  let c=cup,root=$('draws');root.replaceChildren()
@@ -601,18 +681,25 @@ function openCup(){
  $('newCup').textContent=c?'New draw':'Enter '+titles[mode];$('cupPlay').hidden=!c||c.round===endRound()
  if(!$('world').open)$('world').showModal()
  function item(parent,tag,txt,cl){let el=document.createElement(tag);el.textContent=txt;if(cl)el.className=cl;parent.append(el);return el}
- if(mode==='pl'){
- $('cupInfo').textContent='2026/27 · 20 clubs · 38 matchdays · Fantasy lineups. '+(c?'Playing as '+c.list[0].name+'. Club selection applies to the next season.':'Choose your club above, then enter the league.')
- $('newCup').textContent=c?'New season':'Enter Premier League'
- if(!c){item(root,'h2','Premier League · 英超');item(root,'p','Play every opponent home and away. Choose My XI to replace Tottenham with a custom entry.');item(root,'p',premier.join(' • '));return}
- }else if(mode!=='wc'){
- $('cupInfo').textContent=(league()?'18 clubs · 34 matchdays · Home and away':'16 clubs · 4 groups · Top two to single-leg quarterfinals')+' · Fantasy squads from the card pool. '+(c?'Your club is '+c.list[0].name:'Enter with '+squad().name+' from My XI.')
- if(!c){item(root,'h2',titles[mode]);item(root,'p',(league()?german:euro).join(' • '));item(root,'p','Your XI replaces the last club if you enter a custom team. Each competition saves separately.');return}
+ if(mode!=='wc'){
+ let format=league()?endRound()+' matchdays · home and away':straight()?(size()===2?'One-match final':'Single elimination · extra time and penalties'):size()/4+' groups · top two advance · single-leg knockouts'
+ $('cupInfo').textContent=size()+' teams · '+total()+' matches · '+format+' · '+(c?'Playing as '+c.list[0].name+'. Team selection applies to your next draw.':'Choose a team above or enter My XI.')
+ $('newCup').textContent=c?(league()?'New season':'New draw'):'Enter competition'
+ if(!c){
+ item(root,'h2',titles[mode])
+ item(root,'p','Simulator edition · Sample entrants and fantasy squads from across eras. '+(['u20','u17','oly'].includes(mode)?'No player age limits. ':'')+'My XI replaces the last team. Each competition saves separately.')
+ let grid=item(root,'div','','teamGrid')
+ for(let team of field(mode)){
+ let b=item(grid,'button',team);b.onclick=()=>{$('englishClub').value=team;syncPick()}
+ }
+ function syncPick(){for(let b of grid.children)b.setAttribute('aria-pressed',b.textContent===$('englishClub').value)}
+ $('englishClub').onchange=syncPick;syncPick()
+ return}
  }
  if(!c){item(root,'h2','32 teams · 8 groups · 1 trophy');item(root,'p','Watch any match live, or use Sim other games to skip straight to the results. Play three group games. The top two progress to the last 16. Knockout ties go to extra time and then penalties.');return}
  let name=i=>c.list[i].name,q=c.pairs.find(g=>mine(g)&&!played(g))
  $('cupPlay').textContent=q?'Play vs '+name(q.a||q.b):'Sim remaining'
- item(root,'h2',c.champ!==null?'🏆 '+name(c.champ)+' • '+titles[mode]+' champions':league()?'Matchday '+(c.round+1)+' / '+endRound():mode==='cl'&&c.round===6?'Champions League final':(c.round===6?'Medal matches':rounds[c.round])+' · '+(q?name(0):'Spectator mode'))
+ item(root,'h2',c.champ!==null?'🏆 '+name(c.champ)+' • '+titles[mode]+' champions':league()?'Matchday '+(c.round+1)+' / '+endRound():mode!=='wc'&&c.round===6?titles[mode]+' final':(c.round===6?'Medal matches':rounds[c.round])+' · '+(q?name(0):'Spectator mode'))
  item(root,'p',c.games.length+' / '+total()+' matches complete. Watch any fixture before or after your own. Finished matches count once. Quick sims skip replays.')
  if(mode==='wc'&&c.round>=6){
  let g=c.games.find(x=>x.bronze)
@@ -636,7 +723,8 @@ function openCup(){
  return
  }
  let ko=item(root,'div','','bracket')
- for(let i=mode==="cl"?4:3;i<=Math.min(6,c.round);i++){let col=item(ko,'div','');item(col,'h3',i===6&&mode==='wc'?'Medal matches':rounds[i]);for(let g of i===c.round?c.pairs.map(q=>played(q)||q):c.games.filter(g=>g.r===i))item(col,'p',(i===6?(g.bronze?'铜牌战 · ':'Final · '):'')+name(g.a)+(g.score?' '+g.score.join('–')+' ':' vs ')+name(g.b)+(g.pk?' · pens '+g.pk.join('–'):g.et?' · AET':''),g.a===0?'mine':'')}
+ for(let i=firstKO();i<=Math.min(6,c.round);i++){let col=item(ko,'div','');item(col,'h3',i===6&&mode==='wc'?'Medal matches':rounds[i]);for(let g of i===c.round?c.pairs.map(q=>played(q)||q):c.games.filter(g=>g.r===i))item(col,'p',(i===6?(g.bronze?'铜牌战 · ':'Final · '):'')+name(g.a)+(g.score?' '+g.score.join('–')+' ':' vs ')+name(g.b)+(g.pk?' · pens '+g.pk.join('–'):g.et?' · AET':''),g.a===0?'mine':'')}
+ if(straight())return
  let grid=item(root,'div','','groups')
  for(let i=0;i<c.list.length/4;i++){let group=item(grid,'div','');item(group,'h3','Group '+'ABCDEFGH'[i]);let tbl=item(group,'table','');for(let [idx,row] of [['Team','P','W','D','L','GD','Pts'],...table(i).map(x=>[name(x.id),x.P,x.W,x.D,x.L,x.F-x.A,x.pts])].entries()){let tr=item(tbl,'tr','',idx&&idx<=2?'top2':'');row.forEach(v=>item(tr,idx?'td':'th',v))}
  for(let g of c.games.filter(g=>g.r<3&&Math.floor(g.a/4)===i))item(group,'div',name(g.a)+' '+g.score.join('–')+' '+name(g.b),'result')}
@@ -749,7 +837,7 @@ else if(f.kind==='goal'){breaks[+half]++;goals[t]++;cheer(t);liveTable();owner.s
 else{if(f.kind==='wide')talk(2,owner.name+' puts it wide!',owner.name+' 射偏了！')
  if(f.kind==='save'){talk(1,f.target.name+' denies '+owner.name+'!',f.target.name+' 扑出了 '+owner.name+' 的射门！');saves[f.target.t]++;f.target.stops=(f.target.stops||0)+1}report(f.kind==='wide'?owner.name+' shoots wide':f.target.name+' saves');take(f.target)}}}
 else{ball.x=owner.x+dir(t)*1.2;ball.y=owner.y;decision-=dt;if(decision<=0)action()}}
-function finish(){over=true;cue('whistle',.45);cue('whistle',.4,'final',.85);tickClock();matchRandom.active=false;$('replayBtn').hidden=false;$('again').hidden=false;$('pause').disabled=true;let victor=winnerIndex(),final=fixture.competition!=='cl'&&!fixture.bronze&&fixture.stage===6&&fixture.knock&&victor>=0,winName=victor<0?'':(victor?fixture.b.name:fixture.a.name)
+function finish(){over=true;cue('whistle',.45);cue('whistle',.4,'final',.85);tickClock();matchRandom.active=false;$('replayBtn').hidden=false;$('again').hidden=false;$('pause').disabled=true;let victor=winnerIndex(),final=(!fixture.competition||fixture.competition==='wc')&&!fixture.bronze&&fixture.stage===6&&fixture.knock&&victor>=0,winName=victor<0?'':(victor?fixture.b.name:fixture.a.name)
  talk(final?9:8,final?winName+' win the World Cup!':victor<0?'Full time. All square.':winName+' win! '+goals.join('–'),final?winName+' 赢得世界杯冠军！':victor<0?'全场结束，双方战平。':winName+' 获胜！'+goals.join('–'))
  recordCup();makePoster();let best=[...historyXI].sort((a,b)=>b.scored-a.scored)[0];report((final?'🏆 World champions · ':'Full time · ')+(victor<0?'Draw':winName)+(pens?' • pens '+pens.join('–'):extra?' • AET':''));$('summary').textContent=(fixture.timing?'Stoppage time   •   1st half +'+added[0]+'′   /   2nd half +'+added[1]+'′\n':'')+(best.scored?'Top scorer: '+best.name+' ('+best.scored+')\n'+events.join('　'):'Goalless draw. Try a different formation.')}
 function leave(){if(!over&&!confirm(fromCup?'Leave this match? Unfinished games can be restarted from kickoff.':'End this match and return to the squad?'))return;silence();$('burst').replaceChildren();matchRandom.active=false;cancelAnimationFrame(raf);$('match').hidden=true;syncSound();$('build').hidden=false;render();currentCup=false;if(fromCup){fromCup=false;openCup()}}
@@ -794,7 +882,7 @@ for(let i=0;i<(img?4:12);i++){let X=x+sign*(12+i*25),Y=38+i*6;glow(X,Y,36,'#fffb
 rect(0,422,1080,180,gradient(422,180,['transparent','#090704ed','#090909']))
 rect(0,0,1080,112,gradient(0,112,['#050505ed','transparent']))
 type('F L O O D L I G H T   X I',540,48,30,'white',418)
-type(fixture.bronze?'BRONZE MATCH':fixture.competition==='cl'&&fixture.stage===6?'★ EUROPEAN FINAL ★':fixture.stage===6?'★ WORLD CUP FINAL ★':'★   MATCHDAY   ★',540,91,24,gold,325)
+type(fixture.bronze?'BRONZE MATCH':fixture.competition&&fixture.competition!=='wc'&&fixture.stage===6?titles[fixture.competition].toUpperCase()+' FINAL':fixture.stage===6?'★ WORLD CUP FINAL ★':'★   MATCHDAY   ★',540,91,24,gold,325)
 glow(540,299,247,'#ffb531c4')
 c.save();c.translate(540,133)
 let g=c.createLinearGradient(-105,0,105,0)
@@ -823,7 +911,7 @@ if(!sheetGoals.length){rect(340,870,400,50,'#090909');type('NO GOALS',540,905,28
 rect(0,base+36,1080,176,gradient(base+36,176,['#250e0a','#4c1911','#1b0a08']))
 if(!drawn)badge(winner,130,base+123,64)
 let wx=drawn?540:631
-type(drawn?'LEVEL AT FULL TIME':fixture.bronze?'★ BRONZE MEDALLISTS ★':fixture.competition==='cl'&&fixture.stage===6?'★ EUROPEAN CHAMPIONS ★':fixture.stage===6?'★ WORLD CHAMPIONS ★':'★    MATCH WINNER    ★',wx,base+93,28,gold,720)
+type(drawn?'LEVEL AT FULL TIME':fixture.bronze?'★ BRONZE MEDALLISTS ★':fixture.competition&&fixture.competition!=='wc'&&fixture.stage===6?'★ CHAMPIONS ★':fixture.stage===6?'★ WORLD CHAMPIONS ★':'★    MATCH WINNER    ★',wx,base+93,28,gold,720)
 type(drawn?'DRAW':side[winner].toUpperCase(),wx,base+177,82,metal(base+110,82),796)
 let pct=Math.round(100*possession[0]/Math.max(1,possession[0]+possession[1]))
 ;[['SHOTS',shots],['HEADERS',headers],['SAVES',saves],['PASSES',passes],['POSSESSION',[pct+'%',100-pct+'%']],['YELLOW / RED',[bookings[0]+' / '+reds[0],bookings[1]+' / '+reds[1]]]].forEach(([k,v],i)=>{let x=188+352*(i%3),y=base+253+87*Math.floor(i/3);type(k,x,y,19,gold,280);type(v.join('   :   '),x,y+41,33,'white',294)})
