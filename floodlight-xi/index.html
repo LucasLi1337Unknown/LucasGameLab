@@ -17,9 +17,10 @@
 #world #modePick{width:auto;max-width:100%;color:#ffd889;font-weight:bold;background:#20323f;padding:10px;border-radius:9px}#world #fast{color:#ffcf88}#world .topbar{gap:6px}#world button{font-size:13px;padding:10px}
 .teamGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:8px}.teamGrid button{text-align:left;color:#dae8ea;background:#1d303a;border:1px solid #344854}.teamGrid button[aria-pressed=true]{background:#caff81;color:#152118}.teamGrid button:hover{border-color:#caff81}#world select{max-width:100%;min-width:0}#world #modePick{max-width:min(310px,100%)}#world .topbar{position:relative}
 #findEvent{padding-top:15px}#eventSearch{flex:1;min-width:0;padding:12px;background:#08151d;color:white;border:1px solid #45606b;border-radius:10px;font-size:15px}#hitCount{color:#ffdb87}#eventHits:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px;max-height:31vh;overflow:auto;margin-top:10px;padding:7px;background:#08151d}#eventHits button{text-align:left;color:#cfffdc}
+#entryPanel{background:#172e36;padding:14px;border-radius:12px;margin-top:12px}#entryPanel .row{flex-wrap:wrap;gap:10px}#entryPanel select{width:auto;max-width:100%;color:#ffda89}#entryPanel input{width:16px;height:16px;vertical-align:middle;accent-color:#bdf991}#entryPanel summary{cursor:pointer;margin:12px 0 6px}#entryPanel small{color:#bccfd0}#entryPanel label{letter-spacing:0;font:600 14px Arial}#entryPreview{line-height:1.7}
 </style>
 <main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button></header>
-<dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><select hidden id=englishClub aria-label="Team for next draw" style="width:auto;max-width:100%"></select><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
+<dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. Numbered slots stand in for missing roster data.</small></section><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
 <div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Logo studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
 <div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><p id=hint></p><input id=search placeholder="Search 168 players or a country…" aria-label="Search players"><div class=tabs id=tabs></div><div id=pool class=pool></div><hr><small>ATT　ATTACK　　 DEF　DEFENSE　　 CTL　CONTROL</small><p id=note>Click a starter, then pick a card to replace them.</p></div></div></section>
@@ -84,7 +85,7 @@ $('search').placeholder='Search '+base+' footballers…'
 function shape(f){let rows=f.split('-').map(Number),out=[{r:'GK',x:5,y:50}];rows.forEach((num,i)=>{for(let j=0;j<num;j++)out.push({r:i===0?'DF':i===rows.length-1?'FW':'MF',x:21+i*51/(rows.length-1),y:(j+.5)*100/num})});return out}
 function positions(){return shape($('formation').value)}
 function save(){try{localStorage.floodlightReal2=JSON.stringify({xi,club:$('club').value,f:$('formation').value,p:$('plan').value})}catch{$('note').textContent='Storage unavailable. Squad changes last for this session.'}}
-function autoPick(shuffle=false){$('teamPick').value='';xi=[];positions().forEach(({r})=>{let opts=roster.map((p,i)=>i).filter(i=>roster[i].r===r&&!xi.includes(i)).sort((a,b)=>roster[b].o-roster[a].o);xi.push(shuffle?pick(opts):opts[0])});render()}
+function autoPick(shuffle=false){$('teamPick').value='';xi=[];positions().forEach(({r})=>{let opts=roster.slice(0,base).map((p,i)=>i).filter(i=>roster[i].r===r&&!xi.includes(i)).sort((a,b)=>roster[b].o-roster[a].o);xi.push(shuffle?pick(opts):opts[0])});render()}
 function card(id,loc=-1){
 let p=roster[id],b=document.createElement('button'),legend=p.star>=0,h=legend?[285,195,34,145,330][p.star%5]:id*137%360
 b.className='card'+(legend?' legend':'')+((loc<0?xi.includes(id):slot===loc)?' chosen':'')
@@ -96,7 +97,7 @@ b.onclick=()=>{if(loc>=0){slot=loc;filter=positions()[slot].r;$('role').value=fi
 return b}
 function collection(){
 $('tabs').replaceChildren();for(let r of ['All','FW','MF','DF','GK']){let b=document.createElement('button');b.textContent=r;b.className=r===filter?'active':'';b.onclick=()=>{filter=r;render()};$('tabs').append(b)}
-let pool=$('pool');pool.replaceChildren();pool.scrollTop=0;let matches=roster.map((p,i)=>i).filter(i=>(filter==='All'||filter==='Icons'&&roster[i].star>=0||roster[i].r===filter)&&clean(roster[i].name+' '+roster[i].nation).includes(clean($('search').value))).sort((a,b)=>(roster[a].star<0?99:roster[a].star)-(roster[b].star<0?99:roster[b].star)||roster[b].o-roster[a].o);function batch(){matches.splice(0,18).forEach(i=>pool.append(card(i)));if(matches.length){let more=document.createElement('button');more.style.gridColumn='1/-1';more.textContent='Show more · '+matches.length+' remaining';more.onclick=()=>{more.remove();batch()};pool.append(more)}}batch();if(!pool.children.length)pool.textContent='No match. Try All or search by country.'}
+let pool=$('pool');pool.replaceChildren();pool.scrollTop=0;let matches=roster.slice(0,base).map((p,i)=>i).filter(i=>(filter==='All'||filter==='Icons'&&roster[i].star>=0||roster[i].r===filter)&&clean(roster[i].name+' '+roster[i].nation).includes(clean($('search').value))).sort((a,b)=>(roster[a].star<0?99:roster[a].star)-(roster[b].star<0?99:roster[b].star)||roster[b].o-roster[a].o);function batch(){matches.splice(0,18).forEach(i=>pool.append(card(i)));if(matches.length){let more=document.createElement('button');more.style.gridColumn='1/-1';more.textContent='Show more · '+matches.length+' remaining';more.onclick=()=>{more.remove();batch()};pool.append(more)}}batch();if(!pool.children.length)pool.textContent='No match. Try All or search by country.'}
 function render(){refreshBadge();
 let pitch=$('pitch');pitch.innerHTML='<svg viewBox="0 0 500 600" preserveAspectRatio="none" fill="none" stroke="#c6ffe84d" stroke-width="2"><rect x="1" y="1" width="498" height="598"/><path d="M0 300H500M100 0V99H400V0M100 600V501H400V600M180 0V37H320V0M180 600V563H320V600"/><circle cx="250" cy="300" r="65"/></svg>'
 let pos=positions(),total=0;pos.forEach(({r,x,y},i)=>{let el=card(xi[i],i);el.classList.add('slot');el.style.left=y+'%';if(new Set(pos.map(p=>p.x)).size===5)el.style.width='min(17%,72px,9vh)';el.style.top=(87-74*[...new Set(pos.map(p=>p.x))].indexOf(x)/(new Set(pos.map(p=>p.x)).size-1))+'%';let off=roster[xi[i]].r!==r;if(off)el.style.borderColor='#ff745a';total+=roster[xi[i]].o-(off?10:0);pitch.append(el)})
@@ -154,7 +155,7 @@ function squad(){return {badge:designs.get(teamKey()),ids:[...xi],name:$('club')
 function opposition(){let i=$('rival').value;if(i==='guest')return guest;return {ids:squads[+i],name:data[+i][0],f:'4-3-3',p:['Balanced','Counter','High press'][i%3]}}
 function reserveIds(ids){
 let i=squads.findIndex(a=>a.every(id=>ids.includes(id)))
-return i<0?['DF','MF','FW'].map(r=>roster.map((p,j)=>j).filter(j=>(j>=womenStart)===ids.every(x=>x>=womenStart)&&roster[j].r===r&&!ids.includes(j)).sort((a,b)=>roster[b].o-roster[a].o)[0]):reserves[i]}
+return i<0?['DF','MF','FW'].map(r=>roster.slice(0,base).map((p,j)=>j).filter(j=>(j>=womenStart)===ids.every(x=>x>=womenStart)&&roster[j].r===r&&!ids.includes(j)).sort((a,b)=>roster[b].o-roster[a].o)[0]):reserves[i]}
 function preview(){let g=opposition();$('rivalTitle').textContent=g.name+'  ·  '+g.f+'  ·  '+g.p+'  /  View opposing XI';$('names').textContent=g.ids.map(i=>roster[i].name).join(' • ')+'  /  Bench: '+reserveIds(g.ids).map(i=>roster[i].name).join(', ')}
 $('teamPick').add(new Option('Custom XI',''))
 for(let k of ['teamPick','rival'])for(let club of [true,false]){
@@ -171,13 +172,13 @@ $('shareTitle').textContent=replay?'Match replay':'Challenge a friend'
 $('shareText').textContent=replay?'Send this link to watch the same game from kickoff. Both team names and lineups are included.':'Send this link to a friend. They can build their own XI against your saved lineup and send back a replay. Your team name and lineup are in the link.'
 $('sharing').showModal()}
 async function copyURL(){try{await navigator.clipboard.writeText($('urlBox').value);$('copyBtn').textContent='Copied!'}catch{$('urlBox').select();$('copyBtn').textContent='Press ⌘C or Ctrl+C'}}
-function valid(t){return t&&typeof t.name==='string'&&t.name.length<=24&&formations.includes(t.f)&&plans.includes(t.p)&&Array.isArray(t.ids)&&t.ids.length===11&&new Set(t.ids).size===11&&t.ids.every(i=>Number.isInteger(i)&&i>=0&&i<base)}
+function valid(t,match=false){return t&&typeof t.name==='string'&&t.name.length<=(match?80:24)&&formations.includes(t.f)&&plans.includes(t.p)&&Array.isArray(t.ids)&&t.ids.length===11&&new Set(t.ids).size===11&&t.ids.every(i=>Number.isInteger(i)&&i>=0&&i<(match?roster.length:base))&&(!t.subs||(Array.isArray(t.subs)&&t.subs.length<=3&&t.subs.every(j=>Number.isInteger(j)&&j>=0&&j<roster.length)))}
 try{let s=JSON.parse(localStorage.floodlightReal2);if(!valid({ids:s.xi,name:s.club,f:s.f,p:s.p}))throw Error();xi=s.xi;$('club').value=s.club;$('formation').value=s.f;$('plan').value=s.p;render()}catch{autoPick()}
 preview()
 window.addEventListener('hashchange',()=>location.reload());if(location.hash.startsWith('#xi='))try{
 let obj=JSON.parse(decodeURIComponent(location.hash.slice(4)))
 if(valid(obj.guest)){guest=obj.guest;$('rival').add(new Option('Friend · '+guest.name,'guest'));$('rival').value='guest';preview();$('lineup').open=true}
-else if(valid(obj.a)&&valid(obj.b)&&[180,300,420].includes(obj.seconds)&&Number.isInteger(obj.seed)){window.addEventListener('load',()=>start(obj))}
+else if(valid(obj.a,true)&&valid(obj.b,true)&&[180,300,420].includes(obj.seconds)&&Number.isInteger(obj.seed)){window.addEventListener('load',()=>start(obj))}
 else throw Error()
 }catch{$('note').textContent='Invalid challenge link. Please ask for a new link.'}
 </script>
@@ -190,7 +191,7 @@ $('shirt').replaceChildren()
 teams.forEach((arr,t)=>{let el=document.createElement('p');el.textContent=[fixture.a,fixture.b][t].name+'  •  '+arr.length+' on pitch\n'+arr.map(p=>(p.i+1)+' '+p.name+(p.yellow?' 🟨':'')).join('   /   ')+'\nBench • '+(bench[t].map(id=>roster[id].name).join(' · ')||'Empty');el.style.whiteSpace='pre-line';$('shirt').append(el)})
 $('discipline').textContent=teams.map(a=>a.length).join(' v ')+'　 🟨 '+bookings.join('–')+'　 🟥 '+reds.join('–')+'　 Headers '+headers.join('–')+'　 Subs '+subs.join('–')}
 function setupMatch(){
-historyXI=all.slice();bench=[fixture.a,fixture.b].map(g=>reserveIds(g.ids).slice())
+historyXI=all.slice();bench=[fixture.a,fixture.b].map(g=>(g.subs||reserveIds(g.ids)).slice())
 bookings=[0,0];reds=[0,0];headers=[0,0];saves=[0,0];subs=[0,0];scheduled=[57,71,82];sheet();photoVersion++;$('posterArea').hidden=true
 }
 function change(t){
@@ -211,7 +212,7 @@ sheet()
 function crossTo(q){talk(-1,owner.name+' lifts it towards '+q.name+'!',owner.name+' 起球传中，寻找 '+q.name+'！');launch(q,'cross',attack(89,q.t),clamp(q.y,39,61));flight.d=Math.max(.72,flight.d);$('banner').textContent=owner.name+' crosses high!'}
 function header(f){talk(-1,f.target.name+' gets a head to it!',f.target.name+' 头球攻门！')
 let q=f.target,t=q.t,g=teams[1-t][0]
-take(q);headers[t]++;shots[t]++;passes[t]++;let chance=clamp(.23+(q.a-g.d)*.006,.07,.46)
+take(q);headers[t]++;shots[t]++;passes[t]++;let chance=clamp(.23+boost(t)+(q.a-g.d)*.006,.07,.46)
 let kind=rand(1)<chance?'goal':rand(1)<.55?'save':'wide'
 launch(g,kind,attack(100,t),kind==='wide'?62:45+rand(10));flight.header=true;flight.d=.48
 report('HEADER · 头球! '+q.name);sheet()
@@ -585,37 +586,108 @@ const size=()=>mode==='wc'?32:field(mode).length
 const endRound=()=>league()?(mode==='eaff'?1:2)*(size()-1+size()%2):7,total=()=>league()?Math.floor(size()/2)*endRound():straight()?size()-1:2*size()-1+Number(mode==='wc')
 const isQualifier=()=>mode==='qual'||catalog[mode].line===173
 const firstKO=()=>7-Math.log2(size()/(straight()?1:2))
+const historic={
+ 'Shanghai Port':'Yan Junling|Wang Zhen’ao|Jiang Guangtai|Li Ang|Li Shuai|Matheus Jussa|Léo Cittadini|Oscar|Wu Lei|Gustavo|Matías Vargas',
+ 'Shanghai Shenhua':'Bao Yaxiong|Yang Zexiang|Jiang Shenglong|Zhu Chenjie|Xu Haoyang|Wu Xi|Ibrahim Amadou|Gao Tianyi|João Teixeira|André Luís|Cephas Malele',
+ 'Crystal Palace':'Dean Henderson|Daniel Muñoz|Chris Richards|Maxence Lacroix|Marc Guéhi|Tyrick Mitchell|Adam Wharton|Daichi Kamada|Ismaïla Sarr|Jean-Philippe Mateta|Eberechi Eze|Jefferson Lerma|Will Hughes|Eddie Nketiah'
+}
+const womensLegends={
+China:'Zhu Yu|Li Mengwen|Wang Xiaoxue|Lou Jiahui||Zhang Rui|Yao Wei|Yang Lina|Wang Shuang|Wang Shanshan',
+England:'Mary Earps|Lucy Bronze|Millie Bright|Leah Williamson|Alex Greenwood|Keira Walsh|Georgia Stanway|Ella Toone|Beth Mead|Alessia Russo|Lauren James',
+Spain:'Cata Coll|Ona Batlle|Irene Paredes|Mapi León|Olga Carmona|Patri Guijarro|Alexia Putellas|Aitana Bonmatí|Salma Paralluelo|Jenni Hermoso',
+USA:'Alyssa Naeher|Emily Fox|Naomi Girma|Becky Sauerbrunn|Crystal Dunn|Lindsey Horan|Rose Lavelle|Julie Ertz|Megan Rapinoe|Alex Morgan|Trinity Rodman|Tara McKeown|Sam Coffey|Sophia Smith',
+France:'|Sakina Karchaoui|Wendie Renard|Élisa De Almeida|Selma Bacha||||Kadidiatou Diani|Eugénie Le Sommer',
+Germany:'Ann-Katrin Berger|Giulia Gwinn|Marina Hegering|Kathrin Hendrich||Lena Oberdorf|Sara Däbritz|Lina Magull||Alexandra Popp',
+Australia:'Mackenzie Arnold|Ellie Carpenter|Steph Catley|Alanna Kennedy||Katrina Gorry||||Sam Kerr',
+Japan:'Ayaka Yamashita|Saki Kumagai|Moeka Minami|||Yui Hasegawa|Hinata Miyazawa',
+Brazil:'|||||||||Marta',Norway:'|||||Frida Maanum|||Caroline Graham Hansen|Ada Hegerberg',
+'Chelsea':'Ann-Katrin Berger|Lucy Bronze|Millie Bright|Magdalena Eriksson|Ashley Lawrence|Erin Cuthbert|Fran Kirby|Ji So-yun|Lauren James|Sam Kerr|Pernille Harder',
+Barcelona:'Cata Coll|Ona Batlle|Irene Paredes|Mapi León|Fridolina Rolfö|Patri Guijarro|Alexia Putellas|Aitana Bonmatí|Caroline Graham Hansen|Jenni Hermoso|Salma Paralluelo'
+}
+const clubCards=new Map()
+function stableCode(str){
+ let x=17
+ for(let c of str)x=(Math.imul(x,31)+c.codePointAt(0))>>>0
+ return x
+}
+function cardKey(name,w){return (w?'W/':'M/')+name}
+function homeCards(name,w){
+ let key=cardKey(name,w)
+ if(clubCards.has(key))return clubCards.get(key)
+ let k=w?-1:data.findIndex(t=>t[0]===name)
+ if(k>=0)return {ids:squads[k],subs:reserves[k]}
+ let list=((w?womensLegends:historic)[name]||'').split('|')
+ let abbr=/[一-龥]/.test(name)?name.slice(0,4):name.split(' ').length>1?name.split(' ').map(x=>x[0]).join('').slice(0,4).toUpperCase():name.slice(0,3).toUpperCase()
+ let cards=['GK','DF','DF','DF','DF','MF','MF','MF','FW','FW','FW','DF','MF','FW'].map((r,i)=>{
+ let n=list[i],num=i+1,id=roster.length
+ if(n){add(n,r,name,'⚽',num);return id}
+ let rating=79+stableCode(key+'-'+num)%10
+ let p=player(abbr+' '+r+' #'+num,r,r==='FW'?rating:r==='MF'?rating-5:45,r==='GK'||r==='DF'?rating:r==='MF'?rating-10:40,rating-3)
+ roster.push({...p,slotPlayer:true,women:w,nation:name,star:-1,num,flag:'⚽'});return id
+ })
+ let entry={ids:cards.slice(0,11),subs:cards.slice(11)}
+ clubCards.set(key,entry);return entry
+}
+for(let id of Object.keys(catalog))for(let name of field(id))homeCards(name,womenModes.has(id))
+const neutralBench=homeCards('XI',false).subs
+function userEntry(t){
+ let ix=squads.findIndex(ids=>ids.every(x=>t.ids.includes(x)))
+ return {...t,subs:ix<0?neutralBench:reserves[ix]}
+}
+function teamFor(name){
+ let {ids,subs}=homeCards(name,womens()),code=stableCode(name)
+ let team={name,ids,subs,f:'4-3-3',p:plans[code%3]}
+ if(!data.some(t=>t[0]===name)){
+ let badge=defaultBadge(name)
+ badge[6]=['#a71930','#193b9e','#12664c','#402670','#222222'][code%5];badge[7]='#f1cb69'
+ if(name==='Crystal Palace'){badge[4]='CPFC';badge[6]='#164397';badge[7]='#dc2240'}
+ team.badge=badge
+ }
+ return team
+}
+try{$('assist').checked=localStorage.xiAssist!=='off'}catch{}
+$('assist').onchange=()=>{try{localStorage.xiAssist=$('assist').checked?'on':'off'}catch{}}
 function teamMenu(){
- let sel=$('englishClub')
- sel.hidden=mode==='wc'
- if(sel.dataset.mode===mode)return
+ let sel=$('englishClub'),own=squad()
+ $('entryPanel').hidden=false
+ if(sel.dataset.mode!==mode){
  sel.dataset.mode=mode;sel.replaceChildren()
  for(let n of field(mode))sel.add(new Option(n,n))
- if(!womens())sel.add(new Option('My XI · custom','custom'))
- if(['cl','de'].includes(mode))sel.value='custom'
+ $('entryType').value='custom'
+ }
+ $('entryType').options[0].textContent='My XI · '+own.name
+ function update(){
+ let custom=$('entryType').value==='custom'
+ sel.hidden=custom
+ let t=custom?own:teamFor(sel.value)
+ let names=smallLineup(t.ids,mode).map(j=>roster[j].name)
+ $('entryPreview').textContent=t.name+' · '+names.join(' · ')+' / Bench · '+(t.subs||userEntry(t).subs).map(j=>roster[j].name).join(' · ')
+ $('entryTitle').textContent=(cup?'Next draw':'Starting squad')+' · '+t.name+' · '+names.length+' players'
+ document.querySelectorAll('.teamGrid button').forEach(b=>b.setAttribute('aria-pressed',!custom&&b.textContent===sel.value))
+ }
+ $('entryType').onchange=sel.onchange=update;update()
 }
 const mine=q=>q.a===0||q.b===0
 function clubField(){
- let names=catalog[mode].names,pick=$('englishClub').value,fixed=pick!=='custom',me=fixed?{ids:[]}:squad(),used=new Set(me.ids.map(i=>roster[i].name))
- let others=fixed?names:names.filter(n=>n!==me.name).slice(0,names.length-1)
- let pool=Array.from({length:base},(_,i)=>i).filter(j=>(j>=womenStart)===womens())
- for(let i=pool.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
- let field=others.map((name,i)=>{
- let k=data.findIndex(t=>t[0]===name)
- if(k>=0&&!womens()){let team=nation(k);team.ids.forEach(j=>used.add(roster[j].name));return team}
- let local=new Set(),ids=shape('4-3-3').map(({r})=>{
- let j=pool.find(x=>roster[x].r===r&&!used.has(roster[x].name))
- if(j==null)j=pool.find(x=>roster[x].r===r&&!local.has(roster[x].name))
- local.add(roster[j].name)
- used.add(roster[j].name);return j})
- let badge=defaultBadge(name);badge[6]=['#a71930','#193b9e','#12664c','#402670','#222222'][i%5];badge[7]='#f1cb69'
- if(name==='Crystal Palace'){badge[4]='CPFC';badge[6]='#164397';badge[7]='#dc2240'}
- return {name,ids,badge,f:'4-3-3',p:plans[i%3]}
- })
- if(fixed)me=field.splice(field.findIndex(t=>t.name===pick),1)[0]
- for(let i=field.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[field[i],field[j]]=[field[j],field[i]]}
- return [me,...field]
+ let me=$('entryType').value==='custom'?userEntry(squad()):teamFor($('englishClub').value)
+ let names=field(mode).filter(n=>clean(n)!==clean(me.name))
+ if(mode!=='wc')names=names.slice(0,size()-1)
+ for(let i=names.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}
+ return [me,...names.slice(0,size()-1).map(teamFor)]
 }
+function refreshOpponents(){
+ if(!cup||cup.fixedTeams||cup.champ!==null)return
+ if(cup.games.some(g=>g.seconds))cup.oldList=cup.list
+ cup.list=cup.list.map((t,i)=>{
+ if(!i){
+ let oldAuto=field(mode).includes(t.name)&&t.badge&&t.badge[7]==='#f1cb69'&&t.badge[4]===defaultBadge(t.name)[4]
+ if(!oldAuto&&!(t.name==='Crystal Palace'&&t.badge?.[4]==='CPFC'&&t.badge[7]==='#dc2240'))return userEntry(t)
+ }
+ return teamFor(t.name)
+ })
+ cup.fixedTeams=true
+}
+function boost(t){return fixture.assist===t ? .075 : 0}
 function seasonDay(){
  let r=cup.round
  cup.pairs=[]
@@ -646,7 +718,7 @@ function showHonors(){
  archiveTitle()
  let root=$('draws');root.replaceChildren()
  $('rankBtn').hidden=false;$('rankBtn').textContent='← Back';$('rankBtn').onclick=openCup
- $('englishClub').hidden=true;$('cupPlay').hidden=$('newCup').hidden=$('fast').hidden=true
+ $('entryPanel').hidden=true;$('cupPlay').hidden=$('newCup').hidden=$('fast').hidden=true
  $('cupInfo').textContent='Titles on this browser · newest first · starting a new draw keeps this history.'
  let all=honors().filter(h=>h.mode===mode),counts=new Map()
  function line(tag,s){let el=document.createElement(tag);el.textContent=s;root.append(el)}
@@ -664,7 +736,7 @@ function changeMode(key){
  if(mode!==key){
  let next=JSON.parse((expanded.has(key)?bigSaves.get(key):localStorage[keys[key]])||'null')
  mode=key;cup=next
- if(mode==='wc')medalRound()
+ if(mode==='wc')medalRound();refreshOpponents()
  }
  openCup()
 }
@@ -683,10 +755,8 @@ function nation(i){return {name:data[i][0],ids:squads[i],f:'4-3-3',p:plans[i%3]}
 function drawCup(){
  if(cup&&!confirm('Replace this competition’s current run? Recorded titles will stay.'))return
  archiveTitle()
- if(mode!=='wc'){cup={list:clubField(),round:straight()?firstKO():0,games:[],stats:{},pairs:[],champ:null};schedule();cupSave();openCup();return}
- const me=squad(),ids=nations.filter(i=>data[i][0]!==me.name)
- for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- cup={list:[me,...ids.slice(0,31).map(nation)],round:0,games:[],stats:{},pairs:[],champ:null}
+ if(mode!=='wc'){cup={list:clubField(),fixedTeams:true,round:straight()?firstKO():0,games:[],stats:{},pairs:[],champ:null};schedule();cupSave();openCup();return}
+ cup={list:clubField(),fixedTeams:true,round:0,games:[],stats:{},pairs:[],champ:null}
  schedule();cupSave();openCup()
 }
 function medalRound(){
@@ -705,7 +775,7 @@ function medalRound(){
  }
  c.pairs.unshift({a,b,bronze:true,seed:(semi[0].seed^semi[1].seed^32008)>>>0})
 }
-medalRound()
+medalRound();refreshOpponents()
 function leaderboard(){
  let rows=cup.list.map((t,id)=>({id,team:t.name,s:0,P:0,W:0,D:0,L:0,F:0,A:0,pts:0}))
  for(let g of cup.games.concat(cup.pairs.filter(q=>!played(q)).map(q=>({...q,r:cup.round})))){
@@ -727,7 +797,7 @@ function standings(){
  $('rankBtn').textContent='← Match centre'
  $('rankBtn').onclick=openCup
  $('cupPlay').hidden=true
- $('newCup').hidden=true;$('englishClub').hidden=true
+ $('newCup').hidden=true;$('entryPanel').hidden=true
  $('fast').hidden=true; $('cupInfo').textContent=league()?'Win 3 · Draw 1 · Loss 0. Ties use goal difference, goals scored, then draw order.':straight()?'Ranked by round reached, goal difference and goals scored. Shootouts decide progression and count as draws.':'Ranked by stage, group points, overall goal difference and goals scored. Exact ties follow draw order. Shootouts decide places but count as draws and add no goals.'
  function add(parent,tag,txt=''){let el=document.createElement(tag);el.textContent=txt;parent.append(el);return el}
  add(root,'h2',(cup.round===endRound()?'Final standings':'Live standings')+' · '+cup.games.length+'/'+total())
@@ -774,7 +844,7 @@ function simulate(pair){
  let tally=[{},{}],stops=[0,0]
  function play(count){for(let i=0;i<count;i++)for(let t of [0,1]){
  let p=players[t][Math.floor(Math.random()*Math.min(5,players[t].length-1))+Math.max(1,players[t].length-5)],g=players[1-t][0]
- if(Math.random()<.21+(p.a-g.d)*.004){score[t]++;tally[t][p.name]=(tally[t][p.name]||0)+1}else if(Math.random()<.55)stops[1-t]++}}
+ if(Math.random()<.21+(($('assist').checked&&(t?b:a)===0) ? .075 : 0)+(p.a-g.d)*.004){score[t]++;tally[t][p.name]=(tally[t][p.name]||0)+1}else if(Math.random()<.55)stops[1-t]++}}
  play(7)
  if(!league()&&cup.round>=3&&score[0]===score[1]){et=true;play(2);if(score[0]===score[1]){pk=[0,0];for(let n=0;n<5||pk[0]===pk[1];n++){for(let t of [0,1])if(Math.random()<.76)pk[t]++}}}
  players.forEach((arr,t)=>arr.forEach((p,i)=>credit(t?b:a,p.name,tally[t][p.name]||0,i?0:stops[t],!i,!score[1-t])))
@@ -816,7 +886,9 @@ function watchMatch(q,replay=false){
  watching=replay?null:q
  let r=replay?q.r:cup.round
  $('world').close()
- start({a:cup.list[q.a],b:cup.list[q.b],seconds:q.seconds||+$('lengthPick').value,seed:q.seed,timing:1,knock:!league()&&r>=3,competition:mode,stage:league()?undefined:r,bronze:!!q.bronze},!replay)
+ let pool=replay&&cup.oldList&&!q.fixed?cup.oldList:cup.list
+ let assist=replay?q.assist:$('assist').checked&&mine(q)?(q.a===0?0:1):-1
+ start({assist,a:pool[q.a],b:pool[q.b],seconds:q.seconds||+$('lengthPick').value,seed:q.seed,timing:1,knock:!league()&&r>=3,competition:mode,stage:league()?undefined:r,bronze:!!q.bronze},!replay)
  fromCup=true
  $('backFromMatch').textContent='Back to Cup'
  $('cupStage').textContent=(replay?'REPLAY':!mine(q)?'WATCHING':'YOUR MATCH')+'  /  '+(league()?titles[mode]+' · Day '+(r+1):q.bronze?'Bronze match · 铜牌战':titles[mode]+' · '+rounds[r])+(!league()&&r<3?'  /  Group '+'ABCDEFGH'[Math.floor(q.a/4)]:'')
@@ -828,7 +900,7 @@ function recordCup(){
  let q=watching
  if(!q||played(q))return
  for(let p of historyXI)credit(p.t?q.b:q.a,p.name,p.scored,p.stops||0,!p.i,!goals[1-p.t])
- saveResult(q,{score:[...goals],pk:pens&&[...pens],et:!!extra,seconds:duration})
+ saveResult(q,{assist:fixture.assist,fixed:true,score:[...goals],pk:pens&&[...pens],et:!!extra,seconds:duration})
  advanceRound()
 }
 function showFixtures(root,item){
@@ -871,24 +943,23 @@ function openCup(){
  $('newCup').textContent=c?'New draw':'Enter '+titles[mode];$('cupPlay').hidden=!c||c.round===endRound()
  if(!$('world').open)$('world').showModal()
  function item(parent,tag,txt,cl){let el=document.createElement(tag);el.textContent=txt;if(cl)el.className=cl;parent.append(el);return el}
- if(mode!=='wc'){
+ {
  let format=league()?endRound()+(mode==='eaff'?' matchdays · single round robin':isQualifier()?' matchdays · top two qualify':' matchdays · home and away'):straight()?(size()===2?'One-match final':'Single elimination · extra time and penalties'):size()/4+' groups · top two advance · single-leg knockouts'
  let def=catalog[mode]
+ if(mode==='wc')format+=' · bronze playoff'
  if(def.side)format+=' · '+def.side+'v'+def.side+' · '+labels[def.sectionId]+(def.side<11?' · adapted rules':'')
  $('cupInfo').textContent=size()+' teams · '+total()+' matches · '+format+' · '+(c?'Playing as '+c.list[0].name+'. Team selection applies to your next draw.':'Choose a team above or enter My XI.')
  $('newCup').textContent=c?(league()?'New season':'New draw'):'Enter competition'
  if(!c){
  item(root,'h2',titles[mode])
- item(root,'p','Simulator edition · Sample entrants and fantasy squads from across eras. '+(['u20','u17','oly','ag','u23','u21'].includes(mode)||def.sectionId===6||/U-\d/.test(titles[mode])?'No player age limits. ':'')+(womens()?'Women’s all-time player pool. ':'My XI replaces the last team. ')+'Each competition saves separately.')
+ item(root,'p','Choose My XI for your own squad, or select an existing team below. '+(mode==='wc'?'The draw includes 32 teams. ':'My XI takes one berth. ')+'All-time squads and sample entrants. Each competition saves separately.')
  let grid=item(root,'div','','teamGrid')
  for(let team of field(mode)){
- let b=item(grid,'button',team);b.onclick=()=>{$('englishClub').value=team;syncPick()}
+ let b=item(grid,'button',team);b.onclick=()=>{$('entryType').value='existing';$('englishClub').value=team;$('entryType').onchange();$('entryType').scrollIntoView({block:'center'})}
  }
- function syncPick(){for(let b of grid.children)b.setAttribute('aria-pressed',b.textContent===$('englishClub').value)}
- $('englishClub').onchange=syncPick;syncPick()
+ $('entryType').onchange()
  return}
  }
- if(!c){item(root,'h2','32 teams · 8 groups · 1 trophy');item(root,'p','Watch any match live, or use Sim other games to skip straight to the results. Play three group games. The top two progress to the last 16. Knockout ties go to extra time and then penalties.');return}
  let name=i=>c.list[i].name,q=c.pairs.find(g=>mine(g)&&!played(g))
  if(league()&&c.round<endRound()&&!c.pairs.some(mine))item(root,'p',name(0)+' · Rest day. Watch another match or simulate this round.')
  $('cupPlay').textContent=q?'Play vs '+name(q.a||q.b):'Sim remaining'
@@ -1001,7 +1072,7 @@ let choices=teams[t].filter(v=>v.r==='FW'&&v!==p&&attack(v.x,t)>60)
 if(choices.length){crossTo(pick(choices));return}}
 if(p.i&&gap<5&&rand(1)<clamp(.32+(marker.d-p.c)*.007+(tactics[1-t]==='High press'?.12:0),.12,.72)){take(marker);return}
 if(x>77&&Math.abs(p.y-50)<31&&(x>86||rand(1)<.67)){
-shots[t]++;let prob=clamp(.20+(p.a-g.d)*.006+(x-83)*.011-Math.abs(p.y-50)*.004+(gap>5?.08:0),.055,.65)
+shots[t]++;let prob=clamp(.20+boost(t)+(p.a-g.d)*.006+(x-83)*.011-Math.abs(p.y-50)*.004+(gap>5?.08:0),.055,.65)
 let result=rand(1)<prob?'goal':rand(1)<.72?'save':'wide'
 launch(g,result,attack(100,t),result==='wide'?50+pick([-1,1])*(11+rand(6)):50+rand(12)-6);flight.bicycle=rand(1)<.005;if(flight.bicycle)report('✦ BICYCLE KICK · 倒钩! '+p.name);else $('banner').textContent=p.name+' shoots!';return}
 let forward=teams[t].filter(q=>q!==p&&q.i).map(q=>{let d=distance(p,q),adv=(q.x-p.x)*dir(t),space=distance(closest(foes,q),q);return {q,v:adv*.72+Math.min(space,12)*.8-Math.abs(d-(tactics[t]==='Counter'?29:18))*.6+rand(17)-Math.abs(q.y-50)*.15}})
@@ -1113,6 +1184,7 @@ type('FLOODLIGHT XI    /    SIMULATED RESULT    /    FLAGS BY FLAGCDN    /    CR
 notes.forEach((v,i)=>type(v,540,H-39+i*22,15,'#bbb',1000))
 }
 async function portrait(p,v,t){
+if(p.slotPlayer)throw Error('Numbered player')
 const api=async(host,params)=>{let u=new URL('https://'+host+'/w/api.php');u.search=new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',...params});let r=await fetch(u,{signal:AbortSignal.timeout(8500)});return (await r.json()).query.pages[0]}
 let names={'Kaká':'Kaká','Ronaldo Nazário':'Ronaldo (Brazilian footballer)','Pepe':'Pepe (footballer, born 1983)','Rodri':'Rodri (footballer, born 1996)','Marcelo':'Marcelo (footballer, born 1988)','Ederson Moraes':'Ederson (footballer, born 1993)','Alisson Becker':'Alisson Becker','Wu Lei':'Wu Lei (footballer)'}
 let a=await api('en.wikipedia.org',{titles:names[p.name]||p.name,redirects:1,prop:'pageimages|extracts',exintro:1,explaintext:1,exchars:450,piprop:'name',pilicense:'free'})
