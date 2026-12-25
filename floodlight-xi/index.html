@@ -14,11 +14,12 @@
 #rankWrap td:nth-child(4),#rankBtn{color:#ffda7d;font-weight:bold}
 #rankWrap .myRank td{color:#76ffcc;box-shadow:inset 0 -2px #49b28f}
 #world .topbar{flex-wrap:wrap}
+#world #modePick{width:auto;max-width:100%;color:#ffd889;font-weight:bold;background:#20323f;padding:10px;border-radius:9px}#world #fast{color:#ffcf88}#world .topbar{gap:6px}#world button{font-size:13px;padding:10px}
 </style>
 <main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button></header>
-<dialog id=world><div class="topbar row"><strong>🏆 WORLD CUP</strong><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><p id=cupInfo></p><div id=cupWarn></div><div id=draws></div></dialog><section id=build>
+<dialog id=world><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><p id=cupInfo></p><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
 <div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Logo studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
-<div class="row pick"><button class=cupBtn onclick="openCup()">🏆 World Cup</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
+<div class="row pick"><button class=cupBtn onclick="openCup()">🏆 World Cup · 欧冠 · 德甲</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><p id=hint></p><input id=search placeholder="Search 168 players or a country…" aria-label="Search players"><div class=tabs id=tabs></div><div id=pool class=pool></div><hr><small>ATT　ATTACK　　 DEF　DEFENSE　　 CTL　CONTROL</small><p id=note>Click a starter, then pick a card to replace them.</p></div></div></section>
 <section id=match hidden><small id=cupStage></small><div class=scoreboard><img hidden id=homeCrest alt=""><span id=home style="color:#72edff"></span><b id=score></b><span id=away style="color:#ff9a86"></span><img hidden id=awayCrest alt=""></div>
 <div class=row style="margin-top:15px"><small id=clock style="font-size:16px"></small><b id=addedBoard hidden style="background:#d5fa64;color:#12191b;padding:6px 10px;border-radius:5px"></b><i></i><div id=banner></div><i></i><select id=labels aria-label="Player names" onchange="draw()"><option value=short>Names</option><option value=full>Full names</option><option value=ball>Ball carrier</option><option value=off>Numbers only</option></select><select id=speed aria-label="Speed"><option value=1>1× speed</option><option value=2>2× speed</option><option value=5>5× speed</option><option value=15>15× speed</option></select><button id=pause onclick="paused=!paused;syncSound();this.textContent=paused?'Resume':'Pause'">Pause</button></div>
@@ -321,16 +322,101 @@ function shoot(dt){
  report((t?fixture.b:fixture.a).name+' · '+p.name+(yes?' ✓ ':' ✕ ')+s,'PK '+Math.ceil(turns/2))
  talk(-1,p.name+(yes?' converts! ':' misses! ')+s,p.name+(yes?' 点球命中！':' 点球未进！')+s)
 }
-function cupSave(){try{localStorage.xiWorld1=JSON.stringify(cup)}catch{$('cupWarn').textContent='Storage unavailable. Keep this tab open.'}}
+let mode='wc'
+const titles={wc:'World Cup',cl:'Champions League',de:'Bundesliga'},keys={wc:'xiWorld1',cl:'xiEuro1',de:'xiBundes1'}
+const german=['Bayern Munich','Dortmund','Leverkusen','RB Leipzig','Frankfurt','Stuttgart','Freiburg','Mainz','Werder Bremen','Wolfsburg','Gladbach','Augsburg','Union Berlin','Hoffenheim','St. Pauli','Heidenheim','Hamburg','Köln']
+const euro=[...clubs.map(t=>t[0]),'Dortmund','Inter Milan','AC Milan','Juventus','Atlético Madrid','Benfica','Ajax','Leverkusen']
+const league=()=>mode==='de',endRound=()=>league()?34:7,total=()=>league()?306:mode==='cl'?31:64
+const mine=q=>q.a===0||q.b===0
+function clubField(){
+ let names=league()?german:euro,me=squad(),used=new Set(me.ids.map(i=>roster[i].name))
+ let others=names.filter(n=>n!==me.name).slice(0,names.length-1)
+ let pool=Array.from({length:base},(_,i)=>i)
+ for(let i=pool.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ let field=others.map((name,i)=>{
+ let k=data.findIndex(t=>t[0]===name)
+ if(k>=0){let team=nation(k);team.ids.forEach(j=>used.add(roster[j].name));return team}
+ let ids=shape('4-3-3').map(({r})=>{
+ let j=pool.find(x=>roster[x].r===r&&!used.has(roster[x].name))
+ if(j==null)j=pool.find(x=>roster[x].r===r)
+ used.add(roster[j].name);return j})
+ let badge=defaultBadge(name);badge[6]=['#a71930','#193b9e','#12664c','#402670','#222222'][i%5];badge[7]='#f1cb69'
+ return {name,ids,badge,f:'4-3-3',p:plans[i%3]}
+ })
+ for(let i=field.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[field[i],field[j]]=[field[j],field[i]]}
+ return [me,...field]
+}
+function seasonDay(){
+ let r=cup.round
+ cup.pairs=[]
+ if(r===34){cup.champ=leaderboard()[0].id;return}
+ let ring=Array.from({length:18},(_,i)=>i)
+ for(let i=0;i<r%17;i++)ring.splice(1,0,ring.pop())
+ for(let i=0;i<9;i++){
+ let a=ring[i],b=ring[17-i]
+ if((r%17+i+(r>=17?1:0))%2)[a,b]=[b,a]
+ cup.pairs.push({a,b,seed:Math.floor(Math.random()*4294967296)})
+ }
+}
+function honors(){try{return JSON.parse(localStorage.xiHonors1||'[]')}catch{return []}}
+function archiveTitle(){
+ let winner=cup?.champ??(mode==='wc'?cup?.games.find(g=>g.r===6&&!g.bronze)?.win:null)
+ if(winner==null)return
+ try{
+ let id=mode+':'+cup.games.slice(0,4).map(g=>g.seed).join('-'),all=honors()
+ if(all.some(h=>h.id===id))return
+ let final=cup.games.find(g=>g.r===6&&!g.bronze),name=i=>cup.list[i].name
+ let result=league()?leaderboard().slice(0,2).map(t=>t.team+' '+t.pts+' pts').join(' · '):name(final.a)+' '+final.score.join('–')+' '+name(final.b)+(final.pk?' (pens '+final.pk.join('–')+')':'')
+ all.unshift({id,mode,winner:name(winner),result})
+ localStorage.xiHonors1=JSON.stringify(all)
+ }catch{$('cupWarn').textContent='Could not save champion history. Check browser storage.'}
+}
+function showHonors(){
+ archiveTitle()
+ let root=$('draws');root.replaceChildren()
+ $('rankBtn').hidden=false;$('rankBtn').textContent='← Back';$('rankBtn').onclick=openCup
+ $('cupPlay').hidden=$('newCup').hidden=$('fast').hidden=true
+ $('cupInfo').textContent='Titles on this browser · newest first · starting a new draw keeps this history.'
+ let all=honors().filter(h=>h.mode===mode),counts=new Map()
+ function line(tag,s){let el=document.createElement(tag);el.textContent=s;root.append(el)}
+ line('h2',titles[mode]+' · 历届冠军')
+ if(!all.length)line('p','Finish a competition to record your first champion.')
+ for(let h of all)counts.set(h.winner,(counts.get(h.winner)||0)+1)
+ line('p',[...counts].sort((a,b)=>b[1]-a[1]).map(([n,c])=>n+' × '+c).join('   •   '))
+ all.forEach((h,i)=>{line('h3','🏆 #'+(all.length-i)+'   '+h.winner);line('p',h.result)})
+ $('world').scrollTop=0
+}
+function changeMode(key){
+ if(mode!==key){
+ let next=JSON.parse(localStorage[keys[key]]||'null')
+ mode=key;cup=next
+ if(mode==='wc')medalRound()
+ }
+ openCup()
+}
+function fastFinish(){
+ if(!confirm('Simulate all remaining matches including your own? This cannot be undone.'))return
+ while(cup.round<endRound()){
+ for(let q of cup.pairs)if(!played(q))saveResult(q,simulate(q))
+ advanceRound()
+ }
+ openCup()
+}
+
+archiveTitle()
+function cupSave(){archiveTitle();try{localStorage[keys[mode]]=JSON.stringify(cup)}catch{$('cupWarn').textContent='Storage unavailable. Keep this tab open.'}}
 function nation(i){return {name:data[i][0],ids:squads[i],f:'4-3-3',p:plans[i%3]}}
 function drawCup(){
- if(cup&&!confirm('Replace your saved World Cup with a new draw?'))return
+ if(cup&&!confirm('Replace this competition’s current run? Recorded titles will stay.'))return
+ archiveTitle()
+ if(mode!=='wc'){cup={list:clubField(),round:0,games:[],stats:{},pairs:[],champ:null};schedule();cupSave();openCup();return}
  const me=squad(),ids=nations.filter(i=>data[i][0]!==me.name)
  for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
  cup={list:[me,...ids.slice(0,31).map(nation)],round:0,games:[],stats:{},pairs:[],champ:null}
  schedule();cupSave();openCup()
 }
 function medalRound(){
+ if(mode!=='wc')return
  let c=cup
  if(!c||![6,7].includes(c.round)||c.games.some(g=>g.bronze)||c.pairs.some(q=>q.bronze))return
  let semi=c.games.filter(g=>g.r===5)
@@ -351,12 +437,12 @@ function leaderboard(){
  for(let g of cup.games.concat(cup.pairs.filter(q=>!played(q)).map(q=>({...q,r:cup.round})))){
   for(let i of [0,1]){
    let t=rows[i?g.b:g.a]
-   t.s=Math.max(t.s,g.r===6?(g.bronze?6:9):g.r<3?0:g.r)
+   if(!league())t.s=Math.max(t.s,g.r===6?(g.bronze?6:9):g.r<3?0:g.r)
    if(!g.score)continue
-   if(g.r===6)t.s=(g.bronze?7:10)+Number(g.win===t.id)
+   if(!league()&&g.r===6)t.s=(g.bronze?7:10)+Number(g.win===t.id)
    let x=g.score[i],y=g.score[1-i]
    t.P++;t.F+=x;t.A+=y;t[x===y?'D':x>y?'W':'L']++
-   if(g.r<3)t.pts+=x===y?1:x>y?3:0
+   if(league()||g.r<3)t.pts+=x===y?1:x>y?3:0
   }
  }
  return rows.sort((a,b)=>b.s-a.s||b.pts-a.pts||(b.F-b.A)-(a.F-a.A)||b.F-a.F||a.id-b.id)
@@ -368,17 +454,17 @@ function standings(){
  $('rankBtn').onclick=openCup
  $('cupPlay').hidden=true
  $('newCup').hidden=true
- $('cupInfo').textContent='Ranked by stage, group points, overall goal difference and goals scored. Exact ties follow draw order. Shootouts decide places but count as draws and add no goals.'
+ $('fast').hidden=true; $('cupInfo').textContent=league()?'Win 3 · Draw 1 · Loss 0. Ties use goal difference, goals scored, then draw order.':'Ranked by stage, group points, overall goal difference and goals scored. Exact ties follow draw order. Shootouts decide places but count as draws and add no goals.'
  function add(parent,tag,txt=''){let el=document.createElement(tag);el.textContent=txt;parent.append(el);return el}
- add(root,'h2',(cup.round===7?'Final standings':'Live standings')+' · '+cup.games.length+'/64')
+ add(root,'h2',(cup.round===endRound()?'Final standings':'Live standings')+' · '+cup.games.length+'/'+total())
  let wrap=add(root,'div');wrap.id='rankWrap'
  let tbl=add(wrap,'table'),head=add(add(tbl,'thead'),'tr')
- for(let h of ['#','Team','Stage','Group pts','P','W','D','L','GF','GA','GD'])add(head,'th',h)
+ for(let h of ['#','Team',league()?'Place':'Stage',league()?'Pts':'Group pts','P','W','D','L','GF','GA','GD'])add(head,'th',h)
  let body=add(tbl,'tbody')
  leaderboard().forEach((t,i)=>{
   let tr=add(body,'tr')
   if(!t.id)tr.className='myRank'
-  let label=({0:'Groups',3:'Last 16',4:'Quarterfinal',5:'Semifinal',6:'铜牌战',7:'Fourth',8:'🥉 Bronze',9:'Final',10:'🥈 Silver',11:'🥇 Gold'})[t.s]
+  let label=league()?(['🥇','🥈','🥉'][i]||'–'):({0:'Groups',3:'Last 16',4:'Quarterfinal',5:'Semifinal',6:'铜牌战',7:'Fourth',8:'🥉 Bronze',9:'Final',10:'🥈 Silver',11:'🥇 Gold'})[t.s]
   add(tr,'td',i+1)
   let cell=add(tr,'td'),img=add(cell,'img')
   img.id='rankFlag'+i;img.alt=''
@@ -390,9 +476,11 @@ function standings(){
 }
 
 function schedule(){
+ if(league())return seasonDay()
+ if(mode==='cl'&&cup.round===3)cup.round=4
  let c=cup,r=c.round,p=[]
- if(r<3){for(let i=0;i<32;i+=4)for(let [x,y] of [[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]][r])p.push([i+x,i+y])}
- else if(r===3){let other=[];for(let i=0;i<8;i+=2){let a=table(i),b=table(i+1);p.push([a[0].id,b[1].id]);other.push([b[0].id,a[1].id])}p.push(...other)}
+ if(r<3){for(let i=0;i<c.list.length;i+=4)for(let [x,y] of [[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]][r])p.push([i+x,i+y])}
+ else if(r===3||mode==='cl'&&r===4){let other=[];for(let i=0;i<c.list.length/4;i+=2){let a=table(i),b=table(i+1);p.push([a[0].id,b[1].id]);other.push([b[0].id,a[1].id])}p.push(...other)}
  else{let w=c.games.filter(g=>g.r===r-1).map(g=>g.win);if(r===7)c.champ=c.games.find(g=>g.r===6&&!g.bronze).win;else for(let i=0;i<w.length;i+=2)p.push([w[i],w[i+1]])}
  c.pairs=p.map(([a,b])=>({a:b===0?0:a,b:b===0?a:b,seed:Math.floor(Math.random()*4294967296)}))
  medalRound()
@@ -413,7 +501,7 @@ function simulate(pair){
  let p=players[t][Math.floor(Math.random()*5)+6],g=players[1-t][0]
  if(Math.random()<.21+(p.a-g.d)*.004){score[t]++;tally[t][p.name]=(tally[t][p.name]||0)+1}else if(Math.random()<.55)stops[1-t]++}}
  play(7)
- if(cup.round>=3&&score[0]===score[1]){et=true;play(2);if(score[0]===score[1]){pk=[0,0];for(let n=0;n<5||pk[0]===pk[1];n++){for(let t of [0,1])if(Math.random()<.76)pk[t]++}}}
+ if(!league()&&cup.round>=3&&score[0]===score[1]){et=true;play(2);if(score[0]===score[1]){pk=[0,0];for(let n=0;n<5||pk[0]===pk[1];n++){for(let t of [0,1])if(Math.random()<.76)pk[t]++}}}
  players.forEach((arr,t)=>arr.forEach((p,i)=>credit(t?b:a,p.name,tally[t][p.name]||0,i?0:stops[t],!i,!score[1-t])))
  return {score,pk,et}
 }
@@ -424,7 +512,7 @@ function saveResult(q,g){
  cup.games.push({...q,...g,r:cup.round,win:v[0]===v[1]?null:v[0]>v[1]?q.a:q.b})
 }
 function advanceRound(){
- if(cup.round<7&&cup.pairs.every(played)){
+ if(cup.round<endRound()&&cup.pairs.every(played)){
   // Bracket slots depend on draw order, never the viewing order.
   let sorted=cup.pairs.map(played)
   cup.games=cup.games.filter(g=>g.r!==cup.round).concat(sorted)
@@ -433,18 +521,18 @@ function advanceRound(){
  cupSave()
 }
 function simRest(){
- for(let q of cup.pairs)if(q.a!==0&&!played(q))saveResult(q,simulate(q))
+ for(let q of cup.pairs)if(!mine(q)&&!played(q))saveResult(q,simulate(q))
  advanceRound();openCup()
 }
 function liveTable(){
- $('liveTable').hidden=!currentCup||cup.round>=3
+ $('liveTable').hidden=!currentCup||league()||cup.round>=3
  if($('liveTable').hidden)return
  let q=watching,i=Math.floor(q.a/4)
  $('liveTable').querySelector('summary').textContent='Live group '+'ABCDEFGH'[i]+' • current score included'
  $('liveRanks').textContent=table(i,[...cup.games,{...q,r:cup.round,score:goals}]).map((s,i)=>(i+1)+'. '+cup.list[s.id].name+'  '+s.pts+' pts  ('+(s.F-s.A)+' GD)').join('   •   ')
 }
 function playCup(){
- let q=cup.pairs.find(g=>!g.a&&!played(g))
+ let q=cup.pairs.find(g=>mine(g)&&!played(g))
  if(q)watchMatch(q)
  else simRest()
 }
@@ -453,10 +541,10 @@ function watchMatch(q,replay=false){
  watching=replay?null:q
  let r=replay?q.r:cup.round
  $('world').close()
- start({a:cup.list[q.a],b:cup.list[q.b],seconds:q.seconds||+$('lengthPick').value,seed:q.seed,timing:1,knock:r>=3,stage:r,bronze:!!q.bronze},!replay)
+ start({a:cup.list[q.a],b:cup.list[q.b],seconds:q.seconds||+$('lengthPick').value,seed:q.seed,timing:1,knock:!league()&&r>=3,competition:mode,stage:league()?undefined:r,bronze:!!q.bronze},!replay)
  fromCup=true
  $('backFromMatch').textContent='Back to Cup'
- $('cupStage').textContent=(replay?'REPLAY':q.a?'WATCHING':'YOUR MATCH')+'  /  '+(q.bronze?'Bronze match · 铜牌战':rounds[r])+(r<3?'  /  Group '+'ABCDEFGH'[Math.floor(q.a/4)]:'')
+ $('cupStage').textContent=(replay?'REPLAY':!mine(q)?'WATCHING':'YOUR MATCH')+'  /  '+(league()?'Bundesliga · Day '+(r+1):q.bronze?'Bronze match · 铜牌战':titles[mode]+' · '+rounds[r])+(!league()&&r<3?'  /  Group '+'ABCDEFGH'[Math.floor(q.a/4)]:'')
 }
 function recordCup(){
  if(fromCup){$('cupNext').hidden=false;$('again').hidden=true}
@@ -471,16 +559,16 @@ function recordCup(){
 function showFixtures(root,item){
  const name=i=>cup.list[i].name
  function listing(q,index,replay){
- let row=item(list,'div','',q.a===0?'slotRow yours':'slotRow')
+ let row=item(list,'div','',mine(q)?'slotRow yours':'slotRow')
  let desc=item(row,'div','')
  let stage=replay?q.r:cup.round
- item(desc,'small',(stage<3?'GROUP '+'ABCDEFGH'[Math.floor(q.a/4)]+' · DAY '+(stage+1):q.bronze?'🥉 Bronze match · 铜牌战':rounds[stage])+(q.a===0?' · YOUR XI':''))
+ item(desc,'small',(league()?'MATCHDAY '+(stage+1):stage<3?'GROUP '+'ABCDEFGH'[Math.floor(q.a/4)]+' · DAY '+(stage+1):q.bronze?'🥉 Bronze match · 铜牌战':rounds[stage])+(mine(q)?' · YOUR XI':''))
  item(desc,'div',name(q.a)+(replay?'  '+q.score.join('–')+'  ':'  vs  ')+name(q.b)+(q.pk?' · pens '+q.pk.join('–'):''))
- let btn=item(row,'button',replay?'Replay':q.a===0?'Play':'▶ Watch','watchBtn')
+ let btn=item(row,'button',replay?'Replay':mine(q)?'Play':'▶ Watch','watchBtn')
  btn.onclick=()=>watchMatch(q,replay)
  }
  let list
- if(cup.round<7){
+ if(cup.round<endRound()){
  let pending=cup.pairs.filter(g=>!played(g)),others=pending.filter(g=>g.a!==0)
  let title=item(root,'div','','row')
  item(title,'h3','Match centre · '+pending.length+' left')
@@ -498,18 +586,25 @@ function showFixtures(root,item){
  }
 }
 function openCup(){
+ $('modePick').value=mode
+ $('fast').hidden=!cup||cup.round===endRound()
+ $('world').scrollTop=0
  let c=cup,root=$('draws');root.replaceChildren()
  $('cupInfo').textContent='Enter with '+squad().name+' or pick a national team in My XI first. Your lineup is locked for the tournament. Match length follows the squad builder.'
- $('rankBtn').hidden=!c;$('rankBtn').textContent='Standings · 32';$('rankBtn').onclick=standings;$('newCup').hidden=false
- $('newCup').textContent=c?'New draw':'Enter World Cup';$('cupPlay').hidden=!c||c.round===7
+ $('rankBtn').hidden=!c;$('rankBtn').textContent='Standings · '+(c?.list.length||32);$('rankBtn').onclick=standings;$('newCup').hidden=false
+ $('newCup').textContent=c?'New draw':'Enter '+titles[mode];$('cupPlay').hidden=!c||c.round===endRound()
  if(!$('world').open)$('world').showModal()
  function item(parent,tag,txt,cl){let el=document.createElement(tag);el.textContent=txt;if(cl)el.className=cl;parent.append(el);return el}
+ if(mode!=='wc'){
+ $('cupInfo').textContent=(league()?'18 clubs · 34 matchdays · Home and away':'16 clubs · 4 groups · Top two to single-leg quarterfinals')+' · Fantasy squads from the card pool. '+(c?'Your club is '+c.list[0].name:'Enter with '+squad().name+' from My XI.')
+ if(!c){item(root,'h2',titles[mode]);item(root,'p',(league()?german:euro).join(' • '));item(root,'p','Your XI replaces the last club if you enter a custom team. Each competition saves separately.');return}
+ }
  if(!c){item(root,'h2','32 teams · 8 groups · 1 trophy');item(root,'p','Watch any match live, or use Sim other games to skip straight to the results. Play three group games. The top two progress to the last 16. Knockout ties go to extra time and then penalties.');return}
- let name=i=>c.list[i].name,q=c.pairs.find(g=>!g.a&&!played(g))
- $('cupPlay').textContent=q?'Play vs '+name(q.b):'Sim remaining'
- item(root,'h2',c.champ!==null?'🏆 '+name(c.champ)+' • World champions':(c.round===6?'Medal matches':rounds[c.round])+' · '+(q?name(0):'Spectator mode'))
- item(root,'p',c.games.length+' / 64 matches complete. Watch any fixture before or after your own. Finished matches count once. Quick sims skip replays.')
- if(c.round>=6){
+ let name=i=>c.list[i].name,q=c.pairs.find(g=>mine(g)&&!played(g))
+ $('cupPlay').textContent=q?'Play vs '+name(q.a||q.b):'Sim remaining'
+ item(root,'h2',c.champ!==null?'🏆 '+name(c.champ)+' • '+titles[mode]+' champions':league()?'Matchday '+(c.round+1)+' / 34':mode==='cl'&&c.round===6?'Champions League final':(c.round===6?'Medal matches':rounds[c.round])+' · '+(q?name(0):'Spectator mode'))
+ item(root,'p',c.games.length+' / '+total()+' matches complete. Watch any fixture before or after your own. Finished matches count once. Quick sims skip replays.')
+ if(mode==='wc'&&c.round>=6){
  let g=c.games.find(x=>x.bronze)
  item(root,'h3',g?'🥉 '+name(g.win)+' · Bronze · 铜牌战 · '+name(g.a)+' '+g.score.join('–')+' '+name(g.b)+(g.pk?' (pens '+g.pk.join('–')+')':''):'🥉 Bronze match · 铜牌战 · Semifinal losers')
  }
@@ -518,17 +613,29 @@ function openCup(){
  let a=Object.values(c.stats),box=item(root,'div','','prizes')
  for(let [title,filter,metric,unit] of [['Golden Boot',s=>s.goals,s=>s.goals,' goals'],['Golden Glove',s=>s.keeper,s=>s.cs*1000+s.saves,''],['Golden Ball',()=>true,s=>s.goals*5+s.saves+s.cs*3,' pts']]){
  let top=a.filter(filter).sort((a,b)=>metric(b)-metric(a))[0];if(top)item(box,'div',title+'\n'+top.name+'\n'+name(top.id)+' · '+(unit?metric(top)+unit:top.cs+' clean sheets'))}}
+ if(league()){
+ let top=leaderboard()[0]
+ item(root,'h3','Leader · '+top.team+' · '+top.pts+' pts')
+ for(let day=Math.min(33,c.round);day>=0;day--){
+ let games=c.games.filter(g=>g.r===day)
+ if(!games.length)continue
+ let box=item(root,'details','','archive')
+ item(box,'summary','Matchday '+(day+1)+' · Results')
+ for(let g of games)item(box,'p',name(g.a)+' '+g.score.join('–')+' '+name(g.b))
+ }
+ return
+ }
  let ko=item(root,'div','','bracket')
- for(let i=3;i<=Math.min(6,c.round);i++){let col=item(ko,'div','');item(col,'h3',i===6?'Medal matches':rounds[i]);for(let g of i===c.round?c.pairs.map(q=>played(q)||q):c.games.filter(g=>g.r===i))item(col,'p',(i===6?(g.bronze?'铜牌战 · ':'Final · '):'')+name(g.a)+(g.score?' '+g.score.join('–')+' ':' vs ')+name(g.b)+(g.pk?' · pens '+g.pk.join('–'):g.et?' · AET':''),g.a===0?'mine':'')}
+ for(let i=mode==="cl"?4:3;i<=Math.min(6,c.round);i++){let col=item(ko,'div','');item(col,'h3',i===6&&mode==='wc'?'Medal matches':rounds[i]);for(let g of i===c.round?c.pairs.map(q=>played(q)||q):c.games.filter(g=>g.r===i))item(col,'p',(i===6?(g.bronze?'铜牌战 · ':'Final · '):'')+name(g.a)+(g.score?' '+g.score.join('–')+' ':' vs ')+name(g.b)+(g.pk?' · pens '+g.pk.join('–'):g.et?' · AET':''),g.a===0?'mine':'')}
  let grid=item(root,'div','','groups')
- for(let i=0;i<8;i++){let group=item(grid,'div','');item(group,'h3','Group '+'ABCDEFGH'[i]);let tbl=item(group,'table','');for(let [idx,row] of [['Team','P','W','D','L','GD','Pts'],...table(i).map(x=>[name(x.id),x.P,x.W,x.D,x.L,x.F-x.A,x.pts])].entries()){let tr=item(tbl,'tr','',idx&&idx<=2?'top2':'');row.forEach(v=>item(tr,idx?'td':'th',v))}
+ for(let i=0;i<c.list.length/4;i++){let group=item(grid,'div','');item(group,'h3','Group '+'ABCDEFGH'[i]);let tbl=item(group,'table','');for(let [idx,row] of [['Team','P','W','D','L','GD','Pts'],...table(i).map(x=>[name(x.id),x.P,x.W,x.D,x.L,x.F-x.A,x.pts])].entries()){let tr=item(tbl,'tr','',idx&&idx<=2?'top2':'');row.forEach(v=>item(tr,idx?'td':'th',v))}
  for(let g of c.games.filter(g=>g.r<3&&Math.floor(g.a/4)===i))item(group,'div',name(g.a)+' '+g.score.join('–')+' '+name(g.b),'result')}
  $('world').scrollTop=0
 }
 
 function start(replay=null,inCup=false){
  fromCup=false;$('backFromMatch').textContent='Squad builder';currentCup=inCup;extra=turns=0;pens=null;voiceAt=-10;$('air').textContent='';$('cupNext').hidden=true
- $('cupStage').textContent=Number.isInteger(replay?.stage)?'WORLD CUP   /   '+rounds[replay.stage]:''
+ $('cupStage').textContent=Number.isInteger(replay?.stage)?(titles[replay.competition]||'World Cup')+'   /   '+rounds[replay.stage]:''
 
 $('burst').replaceChildren();$('pause').textContent='Pause';bootSound();
 cancelAnimationFrame(raf);playingReplay=!!replay&&!replay.rematch&&!inCup;fixture=replay||{timing:1,a:squad(),b:opposition(),seconds:+$('lengthPick').value,seed:Math.floor(Math.random()*4294967296)}
@@ -632,7 +739,7 @@ else if(f.kind==='goal'){breaks[+half]++;goals[t]++;cheer(t);liveTable();owner.s
 else{if(f.kind==='wide')talk(2,owner.name+' puts it wide!',owner.name+' 射偏了！')
  if(f.kind==='save'){talk(1,f.target.name+' denies '+owner.name+'!',f.target.name+' 扑出了 '+owner.name+' 的射门！');saves[f.target.t]++;f.target.stops=(f.target.stops||0)+1}report(f.kind==='wide'?owner.name+' shoots wide':f.target.name+' saves');take(f.target)}}}
 else{ball.x=owner.x+dir(t)*1.2;ball.y=owner.y;decision-=dt;if(decision<=0)action()}}
-function finish(){over=true;cue('whistle',.45);cue('whistle',.4,'final',.85);tickClock();matchRandom.active=false;$('replayBtn').hidden=false;$('again').hidden=false;$('pause').disabled=true;let victor=winnerIndex(),final=!fixture.bronze&&fixture.stage===6&&fixture.knock&&victor>=0,winName=victor<0?'':(victor?fixture.b.name:fixture.a.name)
+function finish(){over=true;cue('whistle',.45);cue('whistle',.4,'final',.85);tickClock();matchRandom.active=false;$('replayBtn').hidden=false;$('again').hidden=false;$('pause').disabled=true;let victor=winnerIndex(),final=fixture.competition!=='cl'&&!fixture.bronze&&fixture.stage===6&&fixture.knock&&victor>=0,winName=victor<0?'':(victor?fixture.b.name:fixture.a.name)
  talk(final?9:8,final?winName+' win the World Cup!':victor<0?'Full time. All square.':winName+' win! '+goals.join('–'),final?winName+' 赢得世界杯冠军！':victor<0?'全场结束，双方战平。':winName+' 获胜！'+goals.join('–'))
  recordCup();makePoster();let best=[...historyXI].sort((a,b)=>b.scored-a.scored)[0];report((final?'🏆 World champions · ':'Full time · ')+(victor<0?'Draw':winName)+(pens?' • pens '+pens.join('–'):extra?' • AET':''));$('summary').textContent=(fixture.timing?'Stoppage time   •   1st half +'+added[0]+'′   /   2nd half +'+added[1]+'′\n':'')+(best.scored?'Top scorer: '+best.name+' ('+best.scored+')\n'+events.join('　'):'Goalless draw. Try a different formation.')}
 function leave(){if(!over&&!confirm(fromCup?'Leave this match? Unfinished games can be restarted from kickoff.':'End this match and return to the squad?'))return;silence();$('burst').replaceChildren();matchRandom.active=false;cancelAnimationFrame(raf);$('match').hidden=true;syncSound();$('build').hidden=false;render();currentCup=false;if(fromCup){fromCup=false;openCup()}}
@@ -677,7 +784,7 @@ for(let i=0;i<(img?4:12);i++){let X=x+sign*(12+i*25),Y=38+i*6;glow(X,Y,36,'#fffb
 rect(0,422,1080,180,gradient(422,180,['transparent','#090704ed','#090909']))
 rect(0,0,1080,112,gradient(0,112,['#050505ed','transparent']))
 type('F L O O D L I G H T   X I',540,48,30,'white',418)
-type(fixture.bronze?'BRONZE MATCH':fixture.stage===6?'★ WORLD CUP FINAL ★':'★   MATCHDAY   ★',540,91,24,gold,325)
+type(fixture.bronze?'BRONZE MATCH':fixture.competition==='cl'&&fixture.stage===6?'★ EUROPEAN FINAL ★':fixture.stage===6?'★ WORLD CUP FINAL ★':'★   MATCHDAY   ★',540,91,24,gold,325)
 glow(540,299,247,'#ffb531c4')
 c.save();c.translate(540,133)
 let g=c.createLinearGradient(-105,0,105,0)
@@ -706,7 +813,7 @@ if(!sheetGoals.length){rect(340,870,400,50,'#090909');type('NO GOALS',540,905,28
 rect(0,base+36,1080,176,gradient(base+36,176,['#250e0a','#4c1911','#1b0a08']))
 if(!drawn)badge(winner,130,base+123,64)
 let wx=drawn?540:631
-type(drawn?'LEVEL AT FULL TIME':fixture.bronze?'★ BRONZE MEDALLISTS ★':fixture.stage===6?'★ WORLD CHAMPIONS ★':'★    MATCH WINNER    ★',wx,base+93,28,gold,720)
+type(drawn?'LEVEL AT FULL TIME':fixture.bronze?'★ BRONZE MEDALLISTS ★':fixture.competition==='cl'&&fixture.stage===6?'★ EUROPEAN CHAMPIONS ★':fixture.stage===6?'★ WORLD CHAMPIONS ★':'★    MATCH WINNER    ★',wx,base+93,28,gold,720)
 type(drawn?'DRAW':side[winner].toUpperCase(),wx,base+177,82,metal(base+110,82),796)
 let pct=Math.round(100*possession[0]/Math.max(1,possession[0]+possession[1]))
 ;[['SHOTS',shots],['HEADERS',headers],['SAVES',saves],['PASSES',passes],['POSSESSION',[pct+'%',100-pct+'%']],['YELLOW / RED',[bookings[0]+' / '+reds[0],bookings[1]+' / '+reds[1]]]].forEach(([k,v],i)=>{let x=188+352*(i%3),y=base+253+87*Math.floor(i/3);type(k,x,y,19,gold,280);type(v.join('   :   '),x,y+41,33,'white',294)})
