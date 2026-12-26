@@ -37,7 +37,7 @@
 #studio [hidden]{display:none!important}#adjustArt input{display:block;width:100%;margin:8px 0 18px;accent-color:#d5fa64}#studioFile{max-width:100%}#studio{max-height:94dvh;overflow:auto}</style>
 <main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button></header>
 <dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
-<div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Logo studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
+<div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Badge studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
 <div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><button class=go onclick="evolution()">✦ Card evolution · Eras</button><p id=hint></p><input id=search placeholder="Search 168 players or a country…" aria-label="Search players"><div class=tabs id=tabs></div><div id=pool class=pool></div><hr><small>ATT　ATTACK　　 DEF　DEFENSE　　 CTL　CONTROL</small><p id=note>Click a starter, then pick a card to replace them.</p></div></div></section>
 <section id=match hidden><small id=cupStage></small><div class=scoreboard><img hidden id=homeCrest alt=""><span id=home style="color:#72edff"></span><b id=score></b><span id=away style="color:#ff9a86"></span><img hidden id=awayCrest alt=""></div>
@@ -46,7 +46,7 @@
 <dialog id="studio">
 <form id="crestForm">
 <div class=row><small>FLOODLIGHT XI　 /　 CLUB IDENTITY</small><i></i><button type=button onclick="$('studio').close()" aria-label="Close">✕</button></div>
-<h2>Badge studio</h2><p id=earned style="color:#ffda74"></p><small>Main title = 1 full star · Minor title = 1 small star · 5 small = 1 full. Above 10 full stars, the badge shows ★ × total.</small><p><label>Upload badge <input type=file accept="image/png,image/jpeg,image/webp" id=studioFile></label></p>
+<h2>Badge studio · 2.1</h2><div role=status id=restoreStatus></div><p id=earned style="color:#ffda74"></p><small>Main title = 1 full star · Minor title = 1 small star · 5 small = 1 full. Above 10 full stars, the badge shows ★ × total.</small><p><label>Upload badge <input type=file accept="image/png,image/jpeg,image/webp" id=studioFile></label></p>
 <div class="studioGrid">
 <div class=board><canvas id=logoArt width=1024 height=1024></canvas><strong id=clubTitle></strong><button type=button id=randomize>Shuffle design</button></div>
 <div id=adjustArt hidden><h3>Position your upload</h3>
@@ -249,11 +249,11 @@ c.restore();return canvas
 function crestCanvas(v){let el=document.createElement('canvas');el.width=el.height=512;return paintBadge(el,v)}
 function refreshBadge(){
  let n=teamKey(),v=designs.get(n),el=$('little')
- paintBadge(el,v||defaultBadge(n))
- if(typeof honors==='undefined')return; badgesReady.then(async()=>{
+ if(!el.dataset.team||el.dataset.team!==n){el.dataset.team=n;el.getContext('2d').clearRect(0,0,el.width,el.height)}
+ let token=el._revision=(el._revision||0)+1;if(typeof honors==='undefined')return; badgesReady.then(async()=>{
  
  let {img}=await badgeFor({name:n,badge:designs.get(n)})
- if(n!==teamKey()||!img.width)return
+ if(token!==el._revision||n!==teamKey()||!img.width)return
  let c=el.getContext('2d'),k=Math.min(el.width/img.width,el.height/img.height)
  c.clearRect(0,0,el.width,el.height);c.drawImage(img,(el.width-img.width*k)/2,(el.height-img.height*k)/2,img.width*k,img.height*k)
  })
@@ -292,6 +292,16 @@ function crowned(img,name){
 }
 let uploadArt=null,artVersion=0
 const imageKey=name=>'studio/upload/'+name
+function storedUpload(name){
+ const key=imageKey(name)
+ if(crestOverrides.has(key))return crestOverrides.get(key)
+ try{return localStorage.getItem('xiBackup/'+key)}catch{return null}
+}
+function busyArt(msg){
+ $('restoreStatus').textContent=msg
+ for(let el of $('crestForm').querySelectorAll('input,select,button:not([aria-label="Close"])'))el.disabled=!!msg
+ $('founded').disabled=!!msg||!!uploadArt
+}
 function rawArt(){
  let c=document.createElement('canvas');c.width=c.height=1024
  if(!uploadArt)return paintBadge(c,values())
@@ -314,26 +324,32 @@ async function openStudio(){
  $('clubTitle').textContent=n
  $('earned').textContent=a.full+' full ★ · '+a.left+' small ★   /   '+a.big+' main wins · '+a.small+' minor wins'
  $('logoMsg').textContent='Saved by team name in this browser. Use an image without stars so they stay up to date.'
- loadArt(designs.get(n)||defaultBadge(n));setArt(null);$('studio').showModal()
+ $('logoArt').style.visibility='hidden';busyArt('Restoring saved badge…');$('studio').showModal()
  await badgesReady
- let src=crestOverrides.get(imageKey(n)),img=src&&await loadIcon(src)
- if(v===artVersion&&img)setArt(img)
+ let src=storedUpload(n),img=src&&await loadIcon(src)
+ if(v!==artVersion)return
+ loadArt(designs.get(n)||defaultBadge(n));setArt(img||null)
+ $('logoArt').style.visibility='';busyArt('')
+ if(src&&!img){$('restoreStatus').textContent='Saved image could not load. Close and retry or choose a replacement.';$('studio .go').disabled=true}
+ else if(img)$('restoreStatus').textContent='Saved upload restored'
+
 }
 $('studioFile').onchange=async e=>{
  let file=e.target.files[0];if(!file)return
- let v=++artVersion;e.target.value=''
+ let v=++artVersion;e.target.value='';busyArt('Reading image…')
  try{
  if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
  let img=await createImageBitmap(file)
  if(v===artVersion)setArt(img)
- }catch{$('logoMsg').textContent='Could not read image. Try PNG, JPG or WebP.'}
+ }catch{$('logoMsg').textContent='Could not read image. Try PNG, JPG or WebP.'}finally{if(v===artVersion)busyArt('')}
 }
-$('drawInstead').onclick=()=>{artVersion++;setArt(null)}
+$('drawInstead').onclick=()=>{artVersion++;setArt(null);busyArt('')}
 async function applyArt(v){
  let name=teamKey(),key=imageKey(name),src=v&&uploadArt?rawArt().toDataURL():null
  try{
  await badgesReady
- if(src||crestOverrides.has(key)){
+ if(src||storedUpload(name)){
+ busyArt('Saving badge…')
  if(!logoDB)throw Error()
  await new Promise((ok,no)=>{
  let tx=logoDB.transaction('badges','readwrite'),store=tx.objectStore('badges')
@@ -341,9 +357,18 @@ async function applyArt(v){
  if(src)store.put({name:key,src});else store.delete(key)
  })
  if(src)crestOverrides.set(key,src);else crestOverrides.delete(key)
+ try{
+ localStorage.removeItem('xiBackup/'+key)
+ if(src){
+ let copy=document.createElement('canvas');copy.width=copy.height=256
+ copy.getContext('2d').drawImage(rawArt(),0,0,256,256)
+ localStorage.setItem('xiBackup/'+key,copy.toDataURL())
  }
- crestTasks.delete(name);commitArt(src?null:v)
- }catch{$('logoMsg').textContent='Could not save image in browser storage. Save PNG to keep a copy.'}
+ }catch{}
+ busyArt('')
+ }
+ crestTasks.delete(name);save();commitArt(src?null:v)
+ }catch{busyArt('');$('logoMsg').textContent='Could not save image in browser storage. Save PNG to keep a copy.'}
 }
 function loadArt(v){fields.forEach((id,i)=>$(id).value=v[i]);previewArt()}
 
@@ -387,7 +412,7 @@ function loadIcon(url){
 }
 async function badgeFor(t){
  await badgesReady
- let src=crestOverrides.get(imageKey(t.name)),img=src&&await loadIcon(src)
+ let src=storedUpload(t.name),img=src&&await loadIcon(src)
  let out=img?{img,label:'Uploaded badge'}:await plainBadge(t)
  return {...out,img:crowned(out.img,t.name)}
 }
