@@ -60,7 +60,33 @@
 <dialog class=x30 id=hub30><button class=close30 onclick="this.parentNode.close()">✕</button><div id=page30></div></dialog>
 <dialog class=x30 id=file30><button class=close30 onclick="this.parentNode.close()">✕</button><div id=profile30></div></dialog>
 
-<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志</button></header><style>
+<style>body[data-fest]{background:radial-gradient(ellipse at 70% 0,var(--sky),transparent 70%),var(--night);background-attachment:fixed}
+[data-fest] header{border-color:var(--edge);margin-bottom:14px}
+[data-fest] header em,[data-fest] #rivalTitle,[data-fest] .x30 h3,[data-fest] #cupStage{color:var(--glow)}
+[data-fest] :is(.box,.pick,.x30,#xiLog,#world,#roomPanel,.scoreboard){background:linear-gradient(135deg,var(--panel),var(--night));border:1px solid var(--edge)}
+[data-fest] #xiLog section{background:var(--panel)}
+[data-fest] :is(button.go,.tabs .active){background:var(--glow);color:#17151c;border-color:var(--glow)}
+[data-fest] .cupBtn{background:var(--trim);color:white;border:1px solid #ffffff45}
+[data-fest] input[type=checkbox],[data-fest] input[type=range]{accent-color:var(--glow)}
+[data-fest] #pitch,[data-fest] #pitchWrap{border:1px solid var(--edge);box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--edge)}
+[data-fest] #pitch{background:repeating-linear-gradient(#ffffff05 0 10%,transparent 10% 20%),radial-gradient(ellipse,var(--grass),var(--panel))}
+[data-fest] #pool .card:hover{filter:brightness(1.12);outline:2px solid var(--glow)}
+#fest33{display:flex;position:relative;align-items:center;justify-content:space-between;isolation:isolate;overflow:hidden;min-height:101px;padding:16px 24px;background:linear-gradient(106deg,var(--panel),var(--sky));border:1px solid var(--edge);border-radius:16px;margin:0 0 18px}
+#fest33[hidden]{display:none}
+#fest33 small{font:700 10px monospace;letter-spacing:2px;color:var(--glow)}
+#fest33 h2{font:italic 1000 clamp(23px,3vw,37px)/1 Arial,sans-serif;letter-spacing:-1.4px;margin-top:6px;color:#fffaf0}
+#fest33 svg{position:absolute;right:0;bottom:0;height:100%;width:auto;z-index:-1}
+#fest33 button{background:#061318e6;border:1px solid var(--edge);font-size:13px;color:white;backdrop-filter:blur(6px)}
+#fest33 .dust{animation:drift33 7s linear infinite}
+#fest33 .light{animation:blink33 2s ease-in-out infinite alternate}
+@keyframes drift33{to{transform:translate(-16px,52px)}}
+@keyframes blink33{to{opacity:.36}}
+body[data-fest=christmas] header>strong{position:relative;margin-left:8px}
+body[data-fest=christmas] header>strong:after{content:"";position:absolute;top:-10px;left:-13px;width:32px;height:23px;transform:rotate(-22deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 23'%3E%3Cpath d='M2 18Q13 -9 30 9L23 8L29 18' fill='%23e5444e'/%3E%3Cg fill='white'%3E%3Crect y='16' width='31' height='7' rx='3'/%3E%3Ccircle cx='29' cy='9' r='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:820px){#fest33{min-height:114px;padding:14px;align-items:flex-start;flex-direction:column;gap:10px}#fest33 svg{right:-108px;height:85%;mask-image:linear-gradient(90deg,transparent 35%,black 70%)}#fest33 h2{font-size:22px;letter-spacing:-.8px;text-shadow:0 2px 7px #000}#fest33 small{font-size:9px;letter-spacing:1px}#fest33 button{font-size:11px;padding:7px 10px}body[data-fest] header{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){#fest33 .dust,#fest33 .light{animation:none}}
+#fest33.still *{animation:none!important}
+</style><main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志</button></header><style>
 header{height:auto;min-height:68px;padding:10px 0}
 #xiOpen{color:#ffdc83;border:1px solid #ffdc8366}
 #xiLog{background:#101b21;color:#f4f7f8;border:1px solid #40525a;border-radius:18px;padding:0;width:min(610px,94vw);max-height:85dvh;overflow:auto}
@@ -121,6 +147,7 @@ function release(type,date,title,...items){
 }
 release('minor','2026-12-26','语义化版本 · Semantic Versioning','新增彩色版本说明和下次升级示例','保留已发布版本号和更新序号，兼容性决定后续版本号')
 release('patch','2026-12-26','更新日志排版','搜索框下方直接显示更新记录。')
+release('minor','2026-12-26','节日主题 · Festival themes','按本地日期切换七种主题','设置中可手动选择、关闭装饰动画或恢复经典外观')
 const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
 const current=window.xiVersion=releases[0].number
 const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
@@ -138,7 +165,7 @@ get('xiOpen').onclick=()=>{search.value='';get('xiLog').showModal();show()}
 })()
 </script>
 
-<dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
+<dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build><div id=fest33 hidden></div>
 <div id=suite30 class=row><button class=go onclick="careerPage()">Career · 生涯</button><button onclick="stats30()">Player stats</button><button onclick="cabinet30()">🏆 荣誉室</button><i></i><button onclick="settings30()">⚙ Settings</button></div><div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Badge studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
 <div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button id=roomButton onclick="roomOpen()">好友对战 · Online World Cup</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><button class=go onclick="evolution()">✦ Card evolution · Eras</button><details id=funBox style="margin:12px 0;padding:12px;border:1px solid #927743;border-radius:12px;background:#201e1a"><summary style="color:#ffdc83;cursor:pointer;font-weight:bold">🎭 Chaos XI · 趣味卡池 (33)</summary>
@@ -316,6 +343,7 @@ function apply30(){
 }
 function settings30(){
  let d=hub('Settings · 游戏设置'),opts=ui(d,'div','','opts30')
+ picker33(opts)
  const sound=control30(opts,'opt_sound','球场声音与解说音效',!muted&&volume>0)
  sound.onchange=()=>{muted=!sound.checked;if(!muted&&!volume)volume=.48;if(muted)silence();audioPanel()}
  for(const [k,t] of Object.entries({chaos:'Chaos XI · 趣味球员',messi:'Messi Mode · 虚构偏哨玩笑',friends:'好友挑战与在线世界杯',replays:'比赛回放与回放链接',slow:'1× 时进球慢动作回放',speed:'允许 3× / 5× / 15×',shootout:'淘汰赛点球大战'})){
@@ -2399,6 +2427,97 @@ let acc=0;function frame(now){
  }
  if(clip&&!over){last=now;runFilm(now);raf=requestAnimationFrame(frame);return}
  let time=Math.min(.15,(now-last)/1000)*+$('speed').value;last=now;if(!paused){acc+=time;while(acc>=1/40&&!over&&!clip){step(1/40);acc-=1/40}draw();capture30()}if(!over)raf=requestAnimationFrame(frame)}
+const seasons33={
+ christmas:['Merry Christmas!','圣诞节','#081918','#10362f','#226150','#ffd785','#b72a43','#22684c','❄'],
+ newyear:['Happy New Year!','新年','#0b1028','#181e42','#393478','#ffdb80','#7247b0','#294d69','✦'],
+ lunar:['Happy Lunar New Year!','农历新年','#210c14','#4e151f','#9c2b22','#ffe098','#ad2539','#65432e','🏮'],
+ love:['Happy Valentine’s Day!','情人节','#210f23','#401a35','#823157','#ffb9cd','#af285b','#613854','♥'],
+ easter:['Happy Easter!','复活节','#101c27','#183941','#386765','#d9f2a1','#7056a3','#387059','🥚'],
+ eid:['Eid Mubarak!','开斋节','#091525','#132a43','#15546c','#ffde96','#176a68','#236064','☾'],
+ halloween:['Happy Halloween!','万圣节','#120c1c','#261936','#513167','#ffb063','#994117','#4c3860','🎃']
+}
+function seasonDate33(d){
+ const m=d.getMonth()+1,n=d.getDate(),y=d.getFullYear()
+ if(m===12&&n<=26)return 'christmas'
+ if(m===12&&n>=27||m===1&&n<=3)return 'newyear'
+ if(m===10&&n>=20)return 'halloween'
+ if(m===2&&n===14)return 'love'
+ function festival(cal,month,days,date=d){
+ try{
+ const parts=new Intl.DateTimeFormat('en-US-u-ca-'+cal,{month:'numeric',day:'numeric'}).formatToParts(date)
+ const value=k=>Number(parts.find(p=>p.type===k)?.value)
+ return value('month')===month&&value('day')<=days
+ }catch{return false}
+ }
+ if((m===1||m===2||m===3)&&(festival('chinese',1,7)||festival('chinese',1,1,new Date(y,m-1,n+1,12))))return 'lunar'
+ 
+ if(festival('islamic-umalqura',10,3))return 'eid'
+ const a=y%19,b=Math.floor(y/100),c=y%100,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3)
+ const h=(19*a+b-Math.floor(b/4)-g+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7
+ const p=h+l-7*Math.floor((a+11*h+22*l)/451)+114
+ if(m===Math.floor(p/31)&&n===p%31+1)return 'easter'
+ return 'off'
+}
+function scene33(key,icon){
+ let art='<svg aria-hidden="true" viewBox="0 0 680 110" xmlns="http://www.w3.org/2000/svg">'
+ const circle=(x,y,r,col)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'
+ for(let i=1;i<67;i++)art+=circle((i*233)%680,(i*59)%110,i%3*.45+.55,'#ffffff80')
+ art+='<path d="M0 110Q170 45 275 88T680 64V110" fill="#06101c55"/>'
+ if(key==='christmas'){
+ art+='<path d="M15 110Q210 63 354 96T680 81V110" fill="#d4ede6"/>'
+ for(const [x,y,z] of [[175,98,.56],[248,96,.87],[308,98,.48],[607,103,.85],[660,92,.55],[410,108,1.05]]){
+ art+='<g transform="translate('+x+' '+y+') scale('+z+')"><path fill="#103c32" d="M-4 0V-13H-35L-20 -33H-29L-14 -55H-20L0 -88L20 -55H14L29 -33H20L35 -13H4V0Z"/><path fill="#effff8" d="M-19 -55L0 -88L19 -55L5 -64L1 -58L-5 -65ZM-29 -33L-14 -55L-20 -40L-7 -43ZM35 -13L20 -33L22 -20L8 -24Z"/>'
+ for(let i=0;i<8;i++)art+=circle((i%2?1:-1)*(4+i*2),-62+i*6,2.5,['#ffc65d','#f25757','#ffffd1'][i%3])
+ art+='</g>'
+ }
+ art+='<path d="M410 3L413 10L421 11L415 16L416 24L410 20L403 24L405 16L399 11L407 10Z" fill="#ffde7b"/>'
+ for(const [x,y,c] of [[325,81,'#da354d'],[351,69,'#b42b3b'],[372,85,'#f1973b'],[446,79,'#be2343']])art+='<g transform="translate('+x+' '+y+')"><rect width="26" height="22" rx="2" fill="'+c+'"/><path stroke="#ffe6a2" stroke-width="4" d="M13 0V22M-1 6H27"/><path fill="none" stroke="#ffe6a2" stroke-width="2" d="M13 0Q0 -16 3 -3L13 0Q25 -15 23 -4Z"/></g>'
+ art+='<g class="dust">'
+ for(let i=0;i<90;i++)for(const j of [-1,0,1])art+=circle(i*137%710+16*j,i*41%52-52*j,1+i%2*.6,'#ffffffbd')
+ art+='</g><path d="M0 -2Q175 60 350 -2Q515 56 680 -2" fill="none" stroke="#042f27" stroke-width="2"/>'
+ for(let i=0;i<32;i++){let x=i*21+7,u=x<350?x/350:(x-350)/330;art+='<g class="light" style="animation-delay:-'+i%5*.4+'s">'+circle(x,118*u*(1-u)+3,3.5,['#ffc457','#ff7983','#80f5ff','#fff5ab'][i%4])+'</g>'}
+ }else{
+ const gold='var(--glow)'
+ if(key==='halloween'){
+ art+=circle(388,49,41,'#ffcf7c')+'<path fill="#150f24" d="M145 105L147 48L128 51L174 13L218 51L200 48V108ZM285 25q20 -6 24 6q6 -13 24 -8q-14 3 -20 17q-10 -13 -28 -15M404 48q16 -6 22 4q6 -10 19 -8q-16 6 -17 17q-12 -11 -24 -13"/><path stroke="#ffc465" stroke-width="11" d="M163 62v14M184 62v14"/>'
+ }
+ if(key==='newyear'||key==='eid')for(const [x,y] of [[204,54],[415,47],[638,60]])for(let i=0;i<16;i++)art+='<path transform="translate('+x+' '+y+') rotate('+i*22.5+')" class="light" stroke="'+(i%2?gold:'#fba2bd')+'" stroke-width="2" d="M0 13v17M0 37v4"/>'
+ for(let i=0;i<3;i++)art+='<text x="'+[241,303,371][i]+'" y="'+[96,78,106][i]+'" font-size="'+[38,62,36][i]+'" fill="var(--glow)">'+icon+'</text>'
+ }
+ return art+'</svg>'
+}
+function paint33(){
+ const bar=$('fest33'),body=document.body,key=pref30.theme&&pref30.theme!=='auto'?pref30.theme:seasonDate33(new Date()),theme=seasons33[key]
+ bar.hidden=!theme
+ if(!theme){delete body.dataset.fest;bar.replaceChildren();return}
+ body.dataset.fest=key
+ ;['night','panel','sky','glow','trim','grass'].forEach((v,i)=>body.style.setProperty('--'+v,theme[i+2]))
+ body.style.setProperty('--edge',theme[5]+'65')
+ bar.classList.toggle('still',pref30.motion===false)
+ bar.innerHTML=scene33(key,theme[8])+'<div><small>FLOODLIGHT XI　/　'+theme[1]+'</small><h2>'+theme[0]+'</h2></div>'
+ btn30(bar,'Themes · 主题',settings30)
+}
+function picker33(root){
+ const label=ui(root,'label','Festival theme · 节日主题'),sel=ui(label,'select')
+ sel.id='themes33';sel.style.setProperty('width','156px','important')
+ for(const [id,name] of [['auto','自动 · Auto'],['off','经典 · Off'],...Object.entries(seasons33).map(([id,t])=>[id,t[1]])])sel.add(new Option(name,id))
+ sel.value=pref30.theme||'auto'
+ const motion=control30(root,'motion33','装饰动画',pref30.motion!==false)
+ const note=ui(root,'small')
+ function preview(){
+ const id=sel.value==='auto'?seasonDate33(new Date()):sel.value
+ note.textContent=(sel.value==='auto'?'按设备当地日期自动切换 · ':'手动选择 · ')+(seasons33[id]?.[0]||'Classic')
+ }
+ sel.onchange=motion.onchange=()=>{pref30.theme=sel.value;pref30.motion=motion.checked;put30('xiOptions30',pref30);paint33();preview()}
+ preview()
+}
+function midnight33(){
+ const next=new Date();next.setHours(24,0,1,0)
+ setTimeout(()=>{paint33();midnight33()},next-Date.now())
+}
+paint33();midnight33()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!pref30.theme||pref30.theme==='auto'))paint33()})
+
 apply30()
 </script></html>
 
