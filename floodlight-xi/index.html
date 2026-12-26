@@ -35,7 +35,7 @@
 .card:is([data-tier="4"],[data-tier="5"]) .inside:before{content:'✦  ♛  ✦';position:absolute;top:15%;right:5%;font-size:10cqw;color:var(--rim)}
 .card[data-tier="5"] .inside{background:repeating-conic-gradient(at 60% 50%,#ffe183,#8c430c 12deg,#221038 18deg)}
 #studio [hidden]{display:none!important}#adjustArt input{display:block;width:100%;margin:8px 0 18px;accent-color:#d5fa64}#studioFile{max-width:100%}#studio{max-height:94dvh;overflow:auto}</style>
-<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志 · 27</button></header><style>
+<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志 · 28</button></header><style>
 header{height:auto;min-height:68px;padding:10px 0}
 #xiOpen{color:#ffdc83;border:1px solid #ffdc8366}
 #xiLog{background:#101b21;color:#f4f7f8;border:1px solid #40525a;border-radius:18px;padding:0;width:min(610px,94vw);max-height:85dvh;overflow:auto}
@@ -76,7 +76,8 @@ const notes=[
 ['队徽工坊 2.1','编辑前等待已存队徽恢复','显示恢复状态','在本机备份新上传的图片'],
 ['更新日志','按版本倒序浏览项目历史','按版本号、球员或功能搜索','实时统计匹配版本和改动条目'],
 ['球衣号码','收藏卡固定显示代表号码','拖入首发后评分最高的两名锋线或中场优先穿 7 和 10 号，其他球员仅在撞号时调整','比赛、名单和海报同步首发号码'],
-['Chaos XI · 趣味卡池','新增菜鸟、历史与原创虚构三支球队，共 33 张卡','支持整队上阵、当页撤销和单卡混搭','趣味球员拿球时可触发中英文彩蛋解说']
+['Chaos XI · 趣味卡池','新增菜鸟、历史与原创虚构三支球队，共 33 张卡','支持整队上阵、当页撤销和单卡混搭','趣味球员拿球时可触发中英文彩蛋解说'],
+['好友房间 · Live rooms','通过房间号或邀请链接加入对战','双方准备后自动开球，同步阵容、加成和比赛进度','支持中途观战，保留离线挑战和赛后回放']
 ].map(([title,...items],i)=>({title,items,version:'#'+String(i+1).padStart(2,'0'),date:'2026-12-'+(i===0?22:i<3?23:i<11?24:i<19?25:26)})).reverse()
 const get=id=>document.getElementById(id),search=get('xiSearch')
 function show(){
@@ -93,7 +94,7 @@ get('xiOpen').onclick=()=>{search.value='';get('xiLog').showModal();show()}
 
 <dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
 <div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Badge studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
-<div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
+<div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button id=roomButton onclick="roomOpen()">Challenge a friend · 房间</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><button class=go onclick="evolution()">✦ Card evolution · Eras</button><details id=funBox style="margin:12px 0;padding:12px;border:1px solid #927743;border-radius:12px;background:#201e1a"><summary style="color:#ffdc83;cursor:pointer;font-weight:bold">🎭 Chaos XI · 趣味卡池 (33)</summary>
 <div class=row style="margin:12px 0"><button onclick="funPick(0)">🧈 菜鸟</button><button onclick="funPick(1)">📜 历史</button><button onclick="funPick(2)">🌀 虚构</button></div>
 <div id=funInfo style="line-height:1.5;margin-bottom:10px" aria-live=polite></div>
@@ -129,7 +130,36 @@ get('xiOpen').onclick=()=>{search.value='';get('xiLog').showModal();show()}
 <dialog id=evolution><div class=row><h2>Card evolution</h2><i></i><button onclick="$('evolution').close()">Close</button></div>
 <select id=cardPick aria-label="Inspect player"></select><div id=bigCard></div><h2 id=evoTitle></h2><select id=eraPick aria-label="Active career era"></select><p id=evoStats></p><progress id=xpLine max=10></progress>
 <p>+1 appearance · +5 goal · +6 clean sheet (GK & DF) · +18 title</p>
-<small>Every 10 XP adds 1 OVR up to 120. Frames evolve at +1, +3, +6, +9 and 120 OVR. Select an era here, then pick the player in your collection.</small><p id=evoSave></p></dialog><dialog id=sharing><h2 id=shareTitle></h2><p id=shareText></p><input readonly id=urlBox onclick="this.select()"><button class=go onclick="copyURL()" id=copyBtn>Copy link</button> <button onclick="sharing.close()">Close</button></dialog><dialog id=guide><h2>Build your XI</h2><p>World Cup saves a 32-team tournament on this device. Knockout draws continue through two 15-minute halves, then a shootout. Choose English or Mandarin for voice calls and live captions. Home goals play a brass fanfare and away goals play a rock riff. Turn off Goal music to keep crowd and field sounds only. Edit the team name, then open Logo studio to design a crest. Apply logo saves it to that team name and includes it in challenges and replays. Click a player on the pitch, then choose a replacement. A green tick means the player already starts. Pick a checked card to swap positions. Choose a club or national XI to load its all-time squad, or mix countries. The 25 foil cards are featured stars.</p><p>Use a goalkeeper with high DEF. ATT helps shots, CTL helps passing and DEF wins challenges. Playing out of position costs 10 rating points. These are real footballers in handpicked, cross-era lineups. Ratings are fictional. OVR is a separate prestige rating. The moving dots are tactical markers. Challenge a friend sends your lineup for them to face asynchronously. They can send a matching replay after full time.</p><p>Kick off starts an automatic match. Blue attacks right. High press wins more tackles but leaves space behind. Counter uses longer passes. Each side has three reserves. The coach makes automatic changes around 57′, 71′ and 82′. Cards are rare. Two yellows or a direct red send a player off without replacement. Wide attacks can become headed shots. The referee can add 0–10 simulated minutes to each half. Goals, bookings and substitutions can increase the allowance. Watch for the lime stoppage board. A draw stands at the final whistle. Squads save in this browser when storage is available.</p><button class=go onclick="guide.close()">Got it</button></dialog>
+<small>Every 10 XP adds 1 OVR up to 120. Frames evolve at +1, +3, +6, +9 and 120 OVR. Select an era here, then pick the player in your collection.</small><p id=evoSave></p></dialog><style>
+#roomPanel{width:min(490px,94vw);border:1px solid #476461;border-radius:18px;background:#101e24;color:white;padding:22px}
+#roomPanel::backdrop{background:#061018cc}
+#roomPanel small{display:block;color:#bdd0d3;line-height:1.55;margin:12px 0}
+#roomPanel input{width:100%;margin:10px 0;padding:12px}
+#roomCode,#roomInput{font:bold 24px monospace;letter-spacing:3px;text-transform:uppercase;color:#dcff76}
+#roomSides{padding:14px;border-radius:10px;background:#071419;white-space:pre-line;line-height:1.8;overflow-wrap:anywhere;margin:14px 0}
+#roomStatus{color:#ffe29a;line-height:1.6}
+#roomPanel [hidden]{display:none!important}
+</style>
+<dialog id=roomPanel aria-labelledby=roomHeading>
+<small>FLOODLIGHT XI　/　LIVE ROOMS</small>
+<h2 id=roomHeading>好友对战 · Match room</h2>
+<div id=roomMenu>
+<button id=roomCreate class=go>Create room · 创建房间</button>
+<input id=roomInput placeholder="房间号" maxlength=12 aria-label="Room code" autocomplete=off>
+<div class=row><button id=roomJoin>Join · 加入</button><button id=roomWatch>Watch · 观战</button></div>
+<small>先在主页面选好阵容，也可以进房后再编辑。开赛前房主需保持在线。通过 PeerJS 直连，双方网络地址可能彼此可见。仅向信任的人分享房间号。</small>
+</div>
+<div id=roomLobby hidden>
+<div class=row><b id=roomCode></b><button id=roomCopy>复制邀请链接</button></div>
+<input id=roomURL readonly hidden onclick="this.select()" aria-label="Invitation URL">
+<div id=roomSides></div>
+<div class=row><button id=roomReady class=go>Ready · 准备</button><button id=roomEdit>编辑阵容</button></div>
+<small>双方准备后自动开球。房主选择时长，直播固定 1×。旁观者可中途进入。仅分享队名、阵容、战术、卡片加成和设计队徽。</small>
+</div>
+<p role=status id=roomStatus></p>
+<div class=row><button id=roomExit>关闭</button><button id=roomOffline>离线阵容链接</button></div>
+</dialog>
+<dialog id=sharing><h2 id=shareTitle></h2><p id=shareText></p><input readonly id=urlBox onclick="this.select()"><button class=go onclick="copyURL()" id=copyBtn>Copy link</button> <button onclick="sharing.close()">Close</button></dialog><dialog id=guide><h2>Build your XI</h2><p>World Cup saves a 32-team tournament on this device. Knockout draws continue through two 15-minute halves, then a shootout. Choose English or Mandarin for voice calls and live captions. Home goals play a brass fanfare and away goals play a rock riff. Turn off Goal music to keep crowd and field sounds only. Edit the team name, then open Logo studio to design a crest. Apply logo saves it to that team name and includes it in challenges and replays. Click a player on the pitch, then choose a replacement. A green tick means the player already starts. Pick a checked card to swap positions. Choose a club or national XI to load its all-time squad, or mix countries. The 25 foil cards are featured stars.</p><p>Use a goalkeeper with high DEF. ATT helps shots, CTL helps passing and DEF wins challenges. Playing out of position costs 10 rating points. These are real footballers in handpicked, cross-era lineups. Ratings are fictional. OVR is a separate prestige rating. The moving dots are tactical markers. Create a match room and share its code. Two ready teams kick off automatically. Others can watch. Keep the host tab open for late joins. Offline links and replays are also available.</p><p>Kick off starts an automatic match. Blue attacks right. High press wins more tackles but leaves space behind. Counter uses longer passes. Each side has three reserves. The coach makes automatic changes around 57′, 71′ and 82′. Cards are rare. Two yellows or a direct red send a player off without replacement. Wide attacks can become headed shots. The referee can add 0–10 simulated minutes to each half. Goals, bookings and substitutions can increase the allowance. Watch for the lime stoppage board. A draw stands at the final whistle. Squads save in this browser when storage is available.</p><button class=go onclick="guide.close()">Got it</button></dialog>
 <script>
 const $=id=>document.getElementById(id),rand=n=>(typeof matchRandom==="function"&&matchRandom.active?matchRandom():Math.random())*n,pick=a=>a[Math.floor(rand(a.length))],clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),roles=['GK','DF','MF','FW']
 let roster=[],xi=[],slot=10,filter='All',custom=[]
@@ -256,7 +286,7 @@ function powerSet(team){
  }
  return out
 }
-function liveCard(id,t){return boostCard(roster[id],fixture.ownerSide===t?(fixture.levels?.[id]||0):0)}
+function liveCard(id,t){return boostCard(roster[id],fixture.dual?(fixture[t?'b':'a'].levels?.[id]||0):fixture.ownerSide===t?(fixture.levels?.[id]||0):0)}
 function earnCard(p,g,c,t=0,e=album.pick[p.name]||0){
  let a=profile(p,e),s=a.s
  s.g+=g;s.c+=+c;s.t+=t;s.m+=1-t;album.book[a.key]=s
@@ -669,6 +699,206 @@ data.forEach(([n,flag],i)=>{if((i>=14&&i<22)===club)group.append(new Option(flag
 $('rival').value='14'
 $('teamPick').onchange=()=>{let i=$('teamPick').value;if(!i)return;xi=[...squads[+i]];$('club').value=data[+i][0];$('formation').value='4-3-3';filter='All';$('search').value='';render()}
 $('rival').onchange=preview
+let room=null,liveSync=null,peerLib
+const roomUI=$('roomPanel'),roomMsg=t=>$('roomStatus').textContent=t
+function roomOpen(){if(!roomUI.open)roomUI.showModal()}
+function roomEnd(msg=''){
+ const r=room;room=null
+ if(r){clearInterval(r.timer);clearTimeout(r.deadline);r.localEnd?.();r.peer?.destroy()}
+ if(location.hash.startsWith('#room='))history.replaceState(null,'',location.href.split('#')[0])
+ $('roomMenu').hidden=false;$('roomLobby').hidden=true;$('roomOffline').hidden=false
+ $('roomExit').textContent='关闭';$('roomButton').textContent='Challenge a friend · 房间'
+ roomMsg(msg)
+}
+function roomLibrary(){
+ if(window.Peer)return Promise.resolve()
+ return peerLib??=new Promise((resolve,reject)=>{
+ const tag=document.createElement('script')
+ tag.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
+ tag.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu'
+ tag.crossOrigin='anonymous';tag.onload=()=>resolve();tag.onerror=()=>{peerLib=null;reject()}
+ document.head.append(tag)
+ })
+}
+function roomTeam(t){
+ if(!valid(t)||!t.subs||t.subs.length!==3||new Set([...t.ids,...t.subs]).size!==14||t.subs.some(i=>i>=base))throw Error()
+ const levels={}
+ for(let i of [...t.ids,...t.subs]){
+ let v=t.levels?.[i]??0
+ if(!Number.isInteger(v)||v< -8||v>120-roster[i].o)throw Error()
+ levels[i]=v
+ }
+ return {name:t.name.replace(/[<>\x00-\x1f]/g,'').trim()||'XI',ids:t.ids,subs:t.subs,f:t.f,p:t.p,levels,...(goodBadge(t.badge)?{badge:t.badge,userDesign:true}:{})}
+}
+function lockXI(){
+ const t=squad(),taken=new Set(t.ids)
+ t.subs=reserveIds(t.ids).map((id,k)=>{
+ if(taken.has(id)||id>=base)id=roster.findIndex((p,i)=>i<realEnd&&p.r===['DF','MF','FW'][k]&&!taken.has(i))
+ taken.add(id);return id
+ })
+ return roomTeam({...t,levels:powerSet(t)})
+}
+function roomSend(c,m){if(c?.open)try{c.send(JSON.stringify(m))}catch{}}
+function roomPaint(r){
+ if(room!==r||r.started)return
+ clearTimeout(r.deadline)
+ $('roomMenu').hidden=true;$('roomLobby').hidden=false
+ $('roomCode').textContent=r.code
+ $('roomButton').textContent='● 房间 '+r.code
+ $('roomURL').value=location.href.split('#')[0]+'#room='+r.code
+ $('roomSides').textContent=r.teams.map((t,i)=>(i?'AWAY':'HOME')+(r.role===i?' · 你':'')+'   '+(t?'✓ '+t.name+' · '+t.f:i&&!r.paired?'等待加入':'未准备')).join('\n')+'\n'+r.seconds/60+' min   ·   '+r.viewers+' 观战'
+ $('roomReady').hidden=$('roomEdit').hidden=r.role===2
+ $('roomReady').textContent=r.teams[r.role]?'取消准备':'Ready · 准备'
+ roomMsg(r.role===2?'观战模式 · 等待自动开球':r.teams[r.role]?'阵容已锁定，等待对方准备。':'确认阵容后点击准备。')
+}
+function roomPacket(r,c){
+ if(r.game)return {type:'start',game:r.game,wait:Math.round(r.at-performance.now())}
+ return {type:'lobby',teams:r.teams,seconds:r.seconds,paired:!!r.guest,viewers:r.viewers,role:c===r.guest?1:2}
+}
+function roomUpdate(r){
+ r.paired=!!r.guest;r.viewers=r.clients.size-Number(r.paired)
+ if(!r.game&&r.teams.every(Boolean)){
+ r.game={a:r.teams[0],b:r.teams[1],seconds:r.seconds,seed:crypto.getRandomValues(new Uint32Array(1))[0],timing:1,dual:true}
+ r.at=performance.now()+3500
+ }
+ for(let c of r.clients)roomSend(c,roomPacket(r,c))
+ if(r.game&&!r.started)roomStart(r,r.game,r.at)
+ else roomPaint(r)
+}
+function roomStart(r,g,at){
+ if(r.started||![180,300,420].includes(g.seconds)||!Number.isInteger(g.seed)||!Number.isFinite(at))return
+ const game={a:roomTeam(g.a),b:roomTeam(g.b),seconds:g.seconds,seed:g.seed,timing:1,dual:true}
+ clearTimeout(r.deadline);r.started=true;r.at=at
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close())
+ liveSync={at,steps:0,speed:$('speed').value}
+ start(game);$('speed').value='1';$('speed').disabled=$('pause').disabled=true
+ $('cupStage').textContent='LIVE · '+r.code
+}
+function roomBind(r,c){
+ let last=Date.now(),joined=false
+ const drop=()=>{
+ if(room!==r)return
+ if(r.role===0){
+ if(!r.clients.delete(c))return
+ if(c===r.guest){r.guest=null;if(!r.game)r.teams[1]=null}
+ roomUpdate(r)
+ }else if(!r.started){roomEnd('连接中断，请重新加入房间。');roomOpen()}
+ else $('cupStage').textContent='本地续播 · '+r.code
+ }
+ c.on('close',drop);c.on('error',drop)
+ c.on('open',()=>{
+ if(room!==r)return c.close()
+ if(r.role!==0)roomSend(c,{type:'hello',watch:r.role===2})
+ else setTimeout(()=>{if(!joined)c.close()},10000)
+ })
+ c.on('data',raw=>{
+ if(room!==r||typeof raw!=='string'||raw.length>12000)return
+ try{
+ const m=JSON.parse(raw)
+ if(r.role===0){
+ if(!joined){
+ if(m.type!=='hello'||r.clients.size>=9){roomSend(c,{type:'full'});return}
+ joined=true;r.clients.add(c)
+ if(!r.game&&!m.watch&&!r.guest)r.guest=c
+ roomUpdate(r)
+ }else if(m.type==='ready'&&c===r.guest&&!r.game){r.teams[1]=m.team?roomTeam(m.team):null;roomUpdate(r)}
+ else if(m.type==='ping')roomSend(c,{type:'pong',sent:m.sent,wait:r.game?r.at-performance.now():null})
+ }else{
+ last=Date.now()
+ if(m.type==='full'){roomEnd('房间已满。');return}
+ if(m.type==='lobby'&&!r.started){
+ r.role=m.role===1?1:2;r.teams=m.teams.map(t=>t?roomTeam(t):null);r.seconds=m.seconds;r.paired=m.paired;r.viewers=m.viewers;roomPaint(r)
+ }else if(m.type==='start'&&!r.started){
+ if(!Number.isFinite(m.wait)||m.wait>5000||m.wait< -3600000)throw Error()
+ roomStart(r,m.game,performance.now()+m.wait);roomSend(c,{type:'ping',sent:performance.now()})
+ }else if(m.type==='pong'&&liveSync&&Number.isFinite(m.wait)){
+ const now=performance.now(),lag=now-m.sent,at=now+m.wait-lag/2
+ if(lag>=0&&lag<1500&&Math.abs(at-liveSync.at)<2000)liveSync.at=at
+ }
+ }
+ }catch{c.close();drop()}
+ })
+ if(r.role!==0)r.timer=setInterval(()=>{
+ if(Date.now()-last>18000&&!r.started){drop();return}
+ roomSend(c,{type:'ping',sent:performance.now()})
+ },3000)
+}
+function localRooms(r){
+ if(!window.BroadcastChannel||!crypto.randomUUID)return false
+ const bus=r.bus=new BroadcastChannel('floodxi28-'+r.code),id=crypto.randomUUID(),links=new Map()
+ function link(other){
+ const callbacks={}
+ const emit=(k,v)=>callbacks[k]?.(v)
+ const c={open:true,on:(k,f)=>callbacks[k]=f,send:data=>bus.postMessage({from:id,to:other,data}),close:()=>{
+ if(!c.open)return
+ c.open=false;links.delete(other);bus.postMessage({from:id,to:other,bye:true});emit('close')
+ }}
+ links.set(other,{c,emit});roomBind(r,c)
+ if(r.role!==0)r.peerLink=c
+ emit('open')
+ }
+ bus.onmessage=({data:m})=>{
+ if(room!==r||!m)return
+ if(m.find&&r.role===0&&r.open)bus.postMessage({from:id,to:m.from,found:true})
+ if(m.to!==id)return
+ if(m.found&&r.role!==0&&!r.peer&&!r.peerLink){link(m.from);return}
+ if(!links.has(m.from)&&r.role===0&&m.data)link(m.from)
+ const l=links.get(m.from)
+ if(m.bye)l?.c.close()
+ else if(m.data)l?.emit('data',m.data)
+ }
+ r.localEnd=()=>{for(const {c} of links.values())c.close();bus.close()}
+ if(r.role!==0)bus.postMessage({find:true,from:id})
+ return true
+}
+async function enterRoom(role){
+ if(room)return
+ const code=role===0?Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join(''):$('roomInput').value.trim().toUpperCase()
+ if(!/^[A-Z2-9]{8}$/.test(code))return roomMsg('请输入 8 位房间号。')
+ const r=room={role,code,clients:new Set(),teams:[null,null],seconds:+$('lengthPick').value}
+ $('roomExit').textContent='退出房间';$('roomOffline').hidden=true;$('roomMenu').hidden=true
+ $('roomURL').hidden=true;$('roomCopy').textContent='复制邀请链接'
+ roomMsg('正在连接 '+code+' …')
+ const fail=()=>{if(room===r&&!r.started)roomEnd('连接失败。请核对房间号、房主是否在线，或更换网络后重试。')}
+ r.deadline=setTimeout(fail,20000)
+ try{
+ if(localRooms(r)&&role!==0)await new Promise(resolve=>r.localWait=setTimeout(resolve,350))
+ if(room!==r||r.peerLink)return
+ await roomLibrary();if(room!==r||r.peerLink)return
+ const id='floodxi28-'+code
+ const peer=r.peer=new Peer(role===0?id:undefined,{debug:0})
+ peer.on('error',e=>{if(role===0&&peer.open&&e.type!=='network')return;fail()})
+ peer.on('disconnected',()=>{if(room===r&&!peer.destroyed)try{peer.reconnect()}catch{fail()}})
+ peer.on('connection',c=>{if(role===0&&room===r)roomBind(r,c);else c.close()})
+ peer.on('open',()=>{
+ if(room!==r||r.open)return
+ r.open=true
+ if(role===0)roomUpdate(r)
+ else roomBind(r,r.peerLink=peer.connect(id,{reliable:true,serialization:'json'}))
+ })
+ }catch{fail()}
+}
+$('roomCreate').onclick=()=>enterRoom(0)
+$('roomJoin').onclick=()=>enterRoom(1)
+$('roomWatch').onclick=()=>enterRoom(2)
+$('roomCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('roomURL').value);$('roomCopy').textContent='已复制 ✓'}catch{$('roomURL').hidden=false;$('roomURL').select()}}
+function roomReady(edit=false){
+ const r=room;if(!r||r.started||r.role===2)return
+ let team=null
+ if(!edit&&!r.teams[r.role])try{team=lockXI()}catch{roomMsg('阵容数据异常，请重新选择阵容。');return}
+ if(!r.role){r.teams[0]=team;r.seconds=+$('lengthPick').value;roomUpdate(r)}
+ else roomSend(r.peerLink,{type:'ready',team})
+}
+$('roomReady').onclick=()=>roomReady()
+$('roomEdit').onclick=()=>{roomReady(true);roomUI.close()}
+$('roomExit').onclick=()=>{roomEnd();roomUI.close()}
+$('roomOffline').onclick=()=>{roomUI.close();share(false)}
+roomUI.oncancel=e=>{if(room){e.preventDefault();if(!room.started){roomReady(true);roomUI.close()}}}
+if(location.hash.startsWith('#room=')){
+ $('roomInput').value=location.hash.slice(6);roomOpen()
+ roomMsg('已填入房间号。选择加入对战或仅观战。')
+}
+
 function share(replay){
 let obj=replay?{...fixture,rematch:false}:{guest:squad()},u=new URL(location.href)
 u.hash='xi='+encodeURIComponent(JSON.stringify(obj))
@@ -1473,7 +1703,7 @@ function showFixtures(root,item){
  archive.reverse().forEach((q,i)=>listing(q,i,true))
  }
 }
-function openCup(){
+function openCup(){if(room){roomOpen();return}
  restoreNames(cup);filterInput.value='';searchEvents()
  badgeChoices();if($('crestBox').open)previewCrest();teamMenu();$('modePick').value=mode
  $('fast').hidden=!cup||cup.round===endRound()
@@ -1539,6 +1769,8 @@ function openCup(){
 }
 
 function start(replay=null,inCup=false){
+ if(room&&!liveSync){roomOpen();return}
+
  fromCup=false;$('backFromMatch').textContent='Squad builder';currentCup=inCup;extra=turns=0;pens=null;voiceAt=-10;$('air').textContent='';$('cupNext').hidden=true
  $('cupStage').textContent=Number.isInteger(replay?.stage)?(titles[replay.competition]||'World Cup')+'   /   '+rounds[replay.stage]:''
 
@@ -1552,7 +1784,7 @@ if(!playingReplay){
 if(replay?.rematch)fixture.timing=1;let {a,b}=fixture;matchBadge(a,'homeCrest');matchBadge(b,'awayCrest');seed=fixture.seed;matchRandom.active=true;acc=0
 teams=[matchSide(a,0),matchSide(b,1)];all=teams.flat();setupMatch();tactics=[a.p,b.p]
 $('home').textContent=a.name;$('away').textContent=b.name;$('replayBtn').hidden=true
-$('build').hidden=true;$('match').hidden=false;$('again').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';$('summary').textContent='';$('feed').replaceChildren();goals=[0,0];shots=[0,0];passes=[0,0];possession=[0,0];elapsed=0;duration=fixture.seconds;added=[null,null];breaks=[0,0];$('addedBoard').hidden=true;paused=over=half=false;events=[];sheetGoals=[];liveTable();reset(0);report((playingReplay?'Replay':'Kickoff')+' · '+tactics[1]);talk(0,fixture.a.name+' kick off against '+fixture.b.name+'!',fixture.a.name+' 对阵 '+fixture.b.name+'，比赛开始！');last=performance.now();raf=requestAnimationFrame(frame);scrollTo(0,0)}
+$('build').hidden=true;$('match').hidden=false;$('again').hidden=true;$('pause').disabled=false;$('pause').textContent='Pause';$('summary').textContent='';$('feed').replaceChildren();goals=[0,0];shots=[0,0];passes=[0,0];possession=[0,0];elapsed=0;duration=fixture.seconds;added=[null,null];breaks=[0,0];$('addedBoard').hidden=true;paused=over=half=false;events=[];sheetGoals=[];liveTable();reset(0);report((liveSync?'Live':playingReplay?'Replay':'Kickoff')+' · '+tactics[1]);talk(0,fixture.a.name+' kick off against '+fixture.b.name+'!',fixture.a.name+' 对阵 '+fixture.b.name+'，比赛开始！');last=performance.now();raf=requestAnimationFrame(frame);scrollTo(0,0)}
 function reset(t){all.forEach(p=>{p.x=attack(p.i?12+(p.bx-20)*.67:4,p.t);p.y=p.by});owner=teams[t].at(-1);owner.x=50;owner.y=50;ball={x:50,y:50,z:0};decision=.6;flight=null;delay=0}
 let added,breaks
 function boundary(){return extra===1?105:extra?120:half?90:45}
@@ -1657,7 +1889,7 @@ function finish(){over=true;cue('whistle',.45);cue('whistle',.4,'final',.85);tic
  talk(final?9:8,final?winName+' win the World Cup!':victor<0?'Full time. All square.':winName+' win! '+goals.join('–'),final?winName+' 赢得世界杯冠军！':victor<0?'全场结束，双方战平。':winName+' 获胜！'+goals.join('–'))
  if(!playingReplay&&fixture.ownerSide>=0)grow(historyXI.filter(p=>p.t===fixture.ownerSide),goals[1-fixture.ownerSide],currentCup)
  recordCup();makePoster();let best=[...historyXI].sort((a,b)=>b.scored-a.scored)[0];report((final?'🏆 World champions · ':'Full time · ')+(victor<0?'Draw':winName)+(pens?' • pens '+pens.join('–'):extra?' • AET':''));$('summary').textContent=(fixture.timing?'Stoppage time   •   1st half +'+added[0]+'′   /   2nd half +'+added[1]+'′\n':'')+(best.scored?'Top scorer: '+best.name+' ('+best.scored+')\n'+events.join('　'):'Goalless draw. Try a different formation.');if(lvMsg.length)$('summary').textContent+='\nLevel up · '+lvMsg.join('  /  ')}
-function leave(){if(!over&&!confirm(fromCup?'Leave this match? Unfinished games can be restarted from kickoff.':'End this match and return to the squad?'))return;silence();$('burst').replaceChildren();matchRandom.active=false;cancelAnimationFrame(raf);$('match').hidden=true;syncSound();$('build').hidden=false;render();currentCup=false;if(fromCup){fromCup=false;openCup()}}
+function leave(){if(!over&&!confirm(fromCup?'Leave this match? Unfinished games can be restarted from kickoff.':'End this match and return to the squad?'))return;if(liveSync){$('speed').value=liveSync.speed;$('speed').disabled=false;liveSync=null;roomEnd()}silence();$('burst').replaceChildren();matchRandom.active=false;cancelAnimationFrame(raf);$('match').hidden=true;syncSound();$('build').hidden=false;render();currentCup=false;if(fromCup){fromCup=false;openCup()}}
 const turf=document.createElement('canvas');turf.width=1200;turf.height=720
 function grass(){let c=turf.getContext('2d');c.fillStyle='#0e3029';c.fillRect(0,0,1200,720)
 for(let j=0;j<12;j++){c.fillStyle=j%2?'#247951':'#298257';c.fillRect(54+j*91,30,91,660)}
@@ -1817,7 +2049,18 @@ for(let p of all){let x=54+p.x*10.92,y=30+p.y*6.6;dot(x+3,y+5,15,'#0004');if(p==
 drawLabels(c);let x=54+ball.x*10.92,y=30+ball.y*6.6;dot(x,y+4,8,'#0006');dot(x,y-ball.z,10,'#102023');dot(x,y-ball.z,8,'white');dot(x,y-ball.z,4,'#16222b')
 if(delay>0||over||pens){c.fillStyle='#05191cce';c.fillRect(0,307,1200,106);c.font='italic 900 52px Arial';c.fillStyle='#d5fa64';c.fillText(pens?'PENALTIES  '+pens.join(' – '):over?'FULL TIME':('GOAL!  '+owner.name),600,378,1100)}
 $('score').textContent=goals.join(' – ');tickClock();let pct=Math.round(100*possession[0]/(possession[0]+possession[1]||1));$('stat').textContent='Shots  '+shots.join(' – ')+'　 •　 Passes  '+passes.join(' – ')+'　 •　 Possession  '+pct+'% – '+(100-pct)+'%'}
-let acc=0;function frame(now){let time=Math.min(.15,(now-last)/1000)*+$('speed').value;last=now;if(!paused){acc+=time;while(acc>=1/40&&!over){step(1/40);acc-=1/40}draw()}if(!over)raf=requestAnimationFrame(frame)}
+let acc=0;function frame(now){
+ if(liveSync){
+ const target=Math.floor((now-liveSync.at)/25)
+ $('cupStage').textContent='● '+room.code+' · '+(target<0?'开球倒计时 '+Math.ceil(-target/40):over?'FT':'LIVE')
+ const limit=Math.min(target,liveSync.steps+800)
+ while(liveSync.steps<limit&&!over){step(1/40);liveSync.steps++}
+ draw()
+ if(!over)raf=requestAnimationFrame(frame)
+ else{$('again').hidden=true;$('cupStage').textContent=room.code+' · FT'}
+ return
+ }
+ let time=Math.min(.15,(now-last)/1000)*+$('speed').value;last=now;if(!paused){acc+=time;while(acc>=1/40&&!over){step(1/40);acc-=1/40}draw()}if(!over)raf=requestAnimationFrame(frame)}
 refreshBadge()
 </script></html>
 
