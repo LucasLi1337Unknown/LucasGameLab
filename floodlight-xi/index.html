@@ -60,18 +60,24 @@
 <dialog class=x30 id=hub30><button class=close30 onclick="this.parentNode.close()">✕</button><div id=page30></div></dialog>
 <dialog class=x30 id=file30><button class=close30 onclick="this.parentNode.close()">✕</button><div id=profile30></div></dialog>
 
-<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志 · 1.0.0</button></header><style>
+<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志</button></header><style>
 header{height:auto;min-height:68px;padding:10px 0}
 #xiOpen{color:#ffdc83;border:1px solid #ffdc8366}
 #xiLog{background:#101b21;color:#f4f7f8;border:1px solid #40525a;border-radius:18px;padding:0;width:min(610px,94vw);max-height:85dvh;overflow:auto}
 #xiLog::backdrop{background:#03080dba}
 #xiLog section{position:sticky;top:0;background:#14232b;padding:18px;border-bottom:1px solid #42545b}
 #xiLog input{width:100%;margin-top:12px;padding:10px}
+#semGuide{margin:14px;padding:15px 6px;border:1px solid #ffffff21;border-radius:15px;background:#ffffff05;text-align:center}
+#semParts{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;color:#d5e0e5}
+#semParts strong{display:block;margin:9px 0 4px;font:700 14px monospace}
+#semParts span{display:block;font:13px monospace;color:#bcccd2;margin-top:6px}
+#semNow{font:700 29px monospace;letter-spacing:3px;color:white}
+.v0{color:#ffad46}.v1{color:#52db90}.v2{color:#70aeff}
 #xiLog article{padding:15px 20px;border-bottom:1px solid #ffffff17;line-height:1.65}
 #xiLog b,#xiLog small{color:#ffda74}
 #xiLog p{margin:4px 0;color:#c5d6de;font-size:14px}
 </style>
-<dialog id="xiLog" aria-labelledby="xiHeading"><section><button style="float:right" onclick="this.closest('dialog').close()" aria-label="关闭">✕</button><small>FLOODLIGHT XI  /  CHANGELOG</small><h2 id="xiHeading" style="margin:6px 0">更新日志</h2><div id="xiCount" aria-live="polite"></div><input type="search" id="xiSearch" placeholder="搜索版本或功能，如 世界杯、队徽、Ronaldo" aria-label="搜索更新"></section><div id="xiEntries"></div></dialog>
+<dialog id="xiLog" aria-labelledby="xiHeading"><section><button style="float:right" onclick="this.closest('dialog').close()" aria-label="关闭">✕</button><small>FLOODLIGHT XI  /  CHANGELOG</small><h2 id="xiHeading" style="margin:6px 0">更新日志</h2><div id="xiCount" aria-live="polite"></div><input type="search" id="xiSearch" placeholder="搜索版本或功能，如 世界杯、队徽、Ronaldo" aria-label="搜索更新"></section><div id="semGuide"><div id="semNow"></div><div id="semParts"></div></div><div id="xiEntries"></div></dialog>
 <script>
 (()=>{
 const notes=[
@@ -105,12 +111,32 @@ const notes=[
 ['好友房间 · Live rooms','通过房间号或邀请链接加入对战','双方准备后自动开球，同步阵容、加成和比赛进度','支持中途观战，保留离线挑战和赛后回放'],
 ['云端房间','服务器保存准备状态，双方无需直连','统一开球时间，支持原标签页刷新重连和中途观战'],
 ['1.0 · Career & World Cup','生涯联赛、球员自主续约和金球奖','在线世界杯支持 2–8 人与电脑补位','72 名新球员、档案、数据和文字奖杯柜','1× 进球回放及可选加时、娱乐偏哨与房间权限']
-].map(([title,...items],i)=>({title,items,version:(i===29?'1.0.0':'0.'+[1,2,4,9,12,16,22,27,28].filter(x=>x<=i+1).length+'.'+(i+1-[1,2,4,9,12,16,22,27,28].filter(x=>x<=i+1).at(-1)))+' · #'+String(i+1).padStart(2,'0'),date:'2026-12-'+(i===0?22:i<3?23:i<11?24:i<19?25:26)})).reverse()
+]
+// Published historical labels are immutable.
+const legacy=['0.1.0','0.2.0','0.2.1','0.3.0','0.3.1','0.3.2','0.3.3','0.3.4','0.4.0','0.4.1','0.4.2','0.5.0','0.5.1','0.5.2','0.5.3','0.6.0','0.6.1','0.6.2','0.6.3','0.6.4','0.6.5','0.7.0','0.7.1','0.7.2','0.7.3','0.7.4','0.8.0','0.9.0','0.9.1','1.0.0']
+const history=notes.map(([title,...items],i)=>({title,items,number:legacy[i],date:'2026-12-'+(i===0?22:i<3?23:i<11?24:i<19?25:26)}))
+function bump(v,type){
+ const k=['major','minor','patch'].indexOf(type)
+ if(k<0)throw Error('Unknown release type')
+ return v.split('.').map((n,i)=>i<k?n:i===k?Number(n)+1:0).join('.')
+}
+// Append one release per update. Use the highest applicable change type.
+function release(type,date,title,...items){
+ history.push({number:bump(history.at(-1).number,type),date,title,items})
+}
+release('minor','2026-12-26','语义化版本 · Semantic Versioning','新增彩色版本说明和下次升级示例','保留已发布版本号和更新序号，兼容性决定后续版本号')
+const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
+const current=window.xiVersion=releases[0].number
+const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
 const get=id=>document.getElementById(id),search=get('xiSearch')
+get('xiOpen').innerHTML='更新日志 · '+colored(current)
+get('semNow').innerHTML=colored(current)
+get('semParts').innerHTML=['major','minor','patch'].map((type,i)=>'<div><strong class="v'+i+'">'+type.toUpperCase()+'</strong>'+['不兼容改动','兼容的新功能','兼容的修复'][i]+'<span>→ '+bump(current,type)+'</span></div>').join('')
 function show(){
-const filtered=notes.filter(n=>[n.version,n.date,n.title,...n.items].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+get('semGuide').hidden=!!search.value.trim()
+const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 get('xiCount').textContent=filtered.length+' 个版本 · '+filtered.reduce((a,n)=>a+n.items.length,0)+' 条改动'
-get('xiEntries').innerHTML=filtered.map(n=>'<article><small>'+n.version+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
+get('xiEntries').innerHTML=filtered.map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
 get('xiLog').scrollTop=0
 }
 search.oninput=show
@@ -274,7 +300,7 @@ function ui(parent,tag,text='',cls=''){
 }
 function btn30(root,text,cb,cls=''){const b=ui(root,'button',text,cls);b.onclick=cb;return b}
 function hub(title){
- const d=$('page30');d.replaceChildren();ui(d,'small','FLOODLIGHT XI   /   1.0.0');ui(d,'h2',title)
+ const d=$('page30');d.replaceChildren();ui(d,'small','FLOODLIGHT XI   /   '+window.xiVersion);ui(d,'h2',title)
  if(!$('hub30').open)$('hub30').showModal()
  $('hub30').scrollTop=0;return d
 }
