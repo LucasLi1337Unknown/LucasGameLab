@@ -67,17 +67,12 @@ header{height:auto;min-height:68px;padding:10px 0}
 #xiLog::backdrop{background:#03080dba}
 #xiLog section{position:sticky;top:0;background:#14232b;padding:18px;border-bottom:1px solid #42545b}
 #xiLog input{width:100%;margin-top:12px;padding:10px}
-#semGuide{margin:14px;padding:15px 6px;border:1px solid #ffffff21;border-radius:15px;background:#ffffff05;text-align:center}
-#semParts{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;color:#d5e0e5}
-#semParts strong{display:block;margin:9px 0 4px;font:700 14px monospace}
-#semParts span{display:block;font:13px monospace;color:#bcccd2;margin-top:6px}
-#semNow{font:700 29px monospace;letter-spacing:3px;color:white}
 .v0{color:#ffad46}.v1{color:#52db90}.v2{color:#70aeff}
 #xiLog article{padding:15px 20px;border-bottom:1px solid #ffffff17;line-height:1.65}
 #xiLog b,#xiLog small{color:#ffda74}
 #xiLog p{margin:4px 0;color:#c5d6de;font-size:14px}
 </style>
-<dialog id="xiLog" aria-labelledby="xiHeading"><section><button style="float:right" onclick="this.closest('dialog').close()" aria-label="关闭">✕</button><small>FLOODLIGHT XI  /  CHANGELOG</small><h2 id="xiHeading" style="margin:6px 0">更新日志</h2><div id="xiCount" aria-live="polite"></div><input type="search" id="xiSearch" placeholder="搜索版本或功能，如 世界杯、队徽、Ronaldo" aria-label="搜索更新"></section><div id="semGuide"><div id="semNow"></div><div id="semParts"></div></div><div id="xiEntries"></div></dialog>
+<dialog id="xiLog" aria-labelledby="xiHeading"><section><button style="float:right" onclick="this.closest('dialog').close()" aria-label="关闭">✕</button><small>FLOODLIGHT XI  /  CHANGELOG</small><h2 id="xiHeading" style="margin:6px 0">更新日志</h2><div id="xiCount" aria-live="polite"></div><input type="search" id="xiSearch" placeholder="搜索版本或功能，如 世界杯、队徽、Ronaldo" aria-label="搜索更新"></section><div id="xiEntries"></div></dialog>
 <script>
 (()=>{
 const notes=[
@@ -125,15 +120,13 @@ function release(type,date,title,...items){
  history.push({number:bump(history.at(-1).number,type),date,title,items})
 }
 release('minor','2026-12-26','语义化版本 · Semantic Versioning','新增彩色版本说明和下次升级示例','保留已发布版本号和更新序号，兼容性决定后续版本号')
+release('patch','2026-12-26','更新日志排版','搜索框下方直接显示更新记录。')
 const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
 const current=window.xiVersion=releases[0].number
 const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
 const get=id=>document.getElementById(id),search=get('xiSearch')
 get('xiOpen').innerHTML='更新日志 · '+colored(current)
-get('semNow').innerHTML=colored(current)
-get('semParts').innerHTML=['major','minor','patch'].map((type,i)=>'<div><strong class="v'+i+'">'+type.toUpperCase()+'</strong>'+['不兼容改动','兼容的新功能','兼容的修复'][i]+'<span>→ '+bump(current,type)+'</span></div>').join('')
 function show(){
-get('semGuide').hidden=!!search.value.trim()
 const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 get('xiCount').textContent=filtered.length+' 个版本 · '+filtered.reduce((a,n)=>a+n.items.length,0)+' 条改动'
 get('xiEntries').innerHTML=filtered.map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
