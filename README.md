@@ -2,7 +2,7 @@
 
 **Lucas Game Lab** is my home for browser games, AI experiments, chess variants, and projects where normal game rules tend to go slightly wrong.
 
-🌐 **Website:** [LucasGameLab.is-great.net](https://lucasgamelab.is-great.net/?utm_source=chatgpt.com)
+🌐 **Website:** (See the actual website in the description —— Fix by the original developer)
 
 ## 🎮 About
 
