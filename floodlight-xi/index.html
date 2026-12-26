@@ -35,7 +35,60 @@
 .card:is([data-tier="4"],[data-tier="5"]) .inside:before{content:'✦  ♛  ✦';position:absolute;top:15%;right:5%;font-size:10cqw;color:var(--rim)}
 .card[data-tier="5"] .inside{background:repeating-conic-gradient(at 60% 50%,#ffe183,#8c430c 12deg,#221038 18deg)}
 #studio [hidden]{display:none!important}#adjustArt input{display:block;width:100%;margin:8px 0 18px;accent-color:#d5fa64}#studioFile{max-width:100%}#studio{max-height:94dvh;overflow:auto}</style>
-<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button></header>
+<main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button><button id="xiOpen">更新日志 · 25</button></header><style>
+header{height:auto;min-height:68px;padding:10px 0}
+#xiOpen{color:#ffdc83;border:1px solid #ffdc8366}
+#xiLog{background:#101b21;color:#f4f7f8;border:1px solid #40525a;border-radius:18px;padding:0;width:min(610px,94vw);max-height:85dvh;overflow:auto}
+#xiLog::backdrop{background:#03080dba}
+#xiLog section{position:sticky;top:0;background:#14232b;padding:18px;border-bottom:1px solid #42545b}
+#xiLog input{width:100%;margin-top:12px;padding:10px}
+#xiLog article{padding:15px 20px;border-bottom:1px solid #ffffff17;line-height:1.65}
+#xiLog b,#xiLog small{color:#ffda74}
+#xiLog p{margin:4px 0;color:#c5d6de;font-size:14px}
+</style>
+<dialog id="xiLog" aria-labelledby="xiHeading"><section><button style="float:right" onclick="this.closest('dialog').close()" aria-label="关闭">✕</button><small>FLOODLIGHT XI  /  CHANGELOG</small><h2 id="xiHeading" style="margin:6px 0">更新日志</h2><div id="xiCount" aria-live="polite"></div><input type="search" id="xiSearch" placeholder="搜索版本或功能，如 世界杯、队徽、Ronaldo" aria-label="搜索更新"></section><div id="xiEntries"></div></dialog>
+<script>
+(()=>{
+const notes=[
+['首场比赛','组建首发十一人','自动模拟 11 对 11 比赛'],
+['国家队与球员卡','从球员库挑选真实球星','自动搭配阵容','复制对战链接'],
+['球员查找','筛选后回到列表顶部','分批加载并显示剩余球员数量'],
+['俱乐部登场','增加俱乐部对手','扩充替补名单','生成赛后海报'],
+['比赛海报','加入球员照片','记录进球者和破门时间'],
+['队徽工作室','自定义球队标志','将队徽用于战报'],
+['伤停补时','增加半场补时','显示补时阶段的比赛时间'],
+['球场声音','加入观众助威与哨声','调节球场音量','单独开关进球音乐'],
+['世界杯 · World Cup','32 支球队分组比赛','从小组赛晋级淘汰赛','加入季军争夺战'],
+['现场观战','观看其他球队的对决','保存已完成的赛果','模拟本轮剩余场次'],
+['世界杯总排名','汇总全部 32 队的最终名次','标出冠亚季军'],
+['欧洲赛场','新增欧冠淘汰赛','加入德甲联赛','分别保存赛事进度'],
+['英超 · Premier League','开放英超赛季','加入水晶宫等英格兰俱乐部'],
+['赛事选择器','按类别浏览赛事','为不同赛事配置参赛球队'],
+['更多赛场','扩展国内杯赛和国际赛事','加入女子足球赛事'],
+['全球赛事库','扩充各地联赛与杯赛','修正意大利杯赛制','调整国家联赛参赛名单'],
+['经典阵容','补充上海海港与上海申花球员','加入中国和英格兰女足球员'],
+['球员名单扩充','加载独立的球队名单库','用星号标识客串球员'],
+['战报排版','加深海报顶部渐变','调整赛事标题与品牌标识的位置'],
+['球队徽章','在比赛和海报中匹配队徽','允许在本机保存队徽修正'],
+['透明队徽','移除图标白底','保留队徽原始轮廓'],
+['球星年代卡','加入 Cristiano Ronaldo 和 Lionel Messi 的不同生涯版本','按年代展示不同评分与球衣号码'],
+['冠军星与队徽工坊','支持上传自定义队徽','按赛事级别累计大小冠军星','五颗小星折算为一颗大星'],
+['队徽工坊 2.1','编辑前等待已存队徽恢复','显示恢复状态','在本机备份新上传的图片'],
+['更新日志','按版本倒序浏览项目历史','按版本号、球员或功能搜索','实时统计匹配版本和改动条目']
+].map(([title,...items],i)=>({title,items,version:'#'+String(i+1).padStart(2,'0'),date:'2026-12-'+(i===0?22:i<3?23:i<11?24:i<19?25:26)})).reverse()
+const get=id=>document.getElementById(id),search=get('xiSearch')
+function show(){
+const filtered=notes.filter(n=>[n.version,n.date,n.title,...n.items].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+get('xiCount').textContent=filtered.length+' 个版本 · '+filtered.reduce((a,n)=>a+n.items.length,0)+' 条改动'
+get('xiEntries').innerHTML=filtered.map(n=>'<article><small>'+n.version+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
+get('xiLog').scrollTop=0
+}
+search.oninput=show
+get('xiLog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();get('xiLog').close()}})
+get('xiOpen').onclick=()=>{search.value='';get('xiLog').showModal();show()}
+})()
+</script>
+
 <dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
 <div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Badge studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
 <div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button onclick="share(false)">Challenge a friend</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
