@@ -2,7 +2,9 @@
 
 **Lucas Game Lab** is my home for browser games, AI experiments, chess variants, and projects where normal game rules tend to go slightly wrong.
 
-🌐 **Website:** (See the actual website in the description —— Fix by the original developer)
+⚽ **[Play Floodlight XI](https://lucasli1337unknown.github.io/LucasGameLab/floodlight-xi/)** · [Browse all Lucas Game Lab projects](https://lucasli1337unknown.github.io/LucasGameLab/#projects)
+
+Build your starting XI, manage a club across seasons, or invite friends to an online World Cup. Open **好友对战 · Online World Cup** in the game to create or join a room.
 
 ## 🎮 About
 
@@ -10,6 +12,7 @@ Lucas Game Lab collects my web projects in one place. Most of them start with a 
 
 Projects include things like:
 
+* ⚽ [Floodlight XI](https://lucasli1337unknown.github.io/LucasGameLab/floodlight-xi/) — football simulator and club management
 * ♟️ Chess variants and experiments
 * 🤖 AI vs. AI games
 * 🎲 Board-game crossovers
