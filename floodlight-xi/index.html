@@ -34,7 +34,7 @@
 .card:is([data-tier="3"],[data-tier="4"],[data-tier="5"]){background:conic-gradient(#fff,#82fffa,#946cff,var(--rim),#ff6fbc,#fff,#6adfff,#fff)}
 .card:is([data-tier="4"],[data-tier="5"]) .inside:before{content:'✦  ♛  ✦';position:absolute;top:15%;right:5%;font-size:10cqw;color:var(--rim)}
 .card[data-tier="5"] .inside{background:repeating-conic-gradient(at 60% 50%,#ffe183,#8c430c 12deg,#221038 18deg)}
-</style>
+#studio [hidden]{display:none!important}#adjustArt input{display:block;width:100%;margin:8px 0 18px;accent-color:#d5fa64}#studioFile{max-width:100%}#studio{max-height:94dvh;overflow:auto}</style>
 <main><header><strong><em>///</em> FLOODLIGHT <em>XI</em></strong><i></i><div class=row id=mix><button id=mute aria-label="Toggle sound"></button><input aria-label="Stadium volume" id=volume type=range min=0 max=100><label><input type=checkbox id=tunes> Goal music</label></div><button onclick="guide.showModal()">How to play</button></header>
 <dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build>
 <div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Logo studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
@@ -46,14 +46,20 @@
 <dialog id="studio">
 <form id="crestForm">
 <div class=row><small>FLOODLIGHT XI　 /　 CLUB IDENTITY</small><i></i><button type=button onclick="$('studio').close()" aria-label="Close">✕</button></div>
-<h2>Logo studio</h2>
+<h2>Badge studio</h2><p id=earned style="color:#ffda74"></p><small>Main title = 1 full star · Minor title = 1 small star · 5 small = 1 full. Above 10 full stars, the badge shows ★ × total.</small><p><label>Upload badge <input type=file accept="image/png,image/jpeg,image/webp" id=studioFile></label></p>
 <div class="studioGrid">
 <div class=board><canvas id=logoArt width=1024 height=1024></canvas><strong id=clubTitle></strong><button type=button id=randomize>Shuffle design</button></div>
-<div class=inputs>
-<label>SHAPE<select id=outline><option>Shield</option><option>Circle</option><option>Diamond</option><option>Hexagon</option></select></label>
-<label>PATTERN<select id=motif><option>Stripes</option><option>Sash</option><option>Halves</option><option>Hoops</option><option>Chevrons</option><option>Solid</option></select></label>
-<label>SYMBOL<select id=mark><option>Bolt</option><option>Crown</option><option>Star</option><option>Ball</option><option>Mountain</option><option>Wings</option><option>None</option></select></label>
-<label>STARS<select id=stars><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<div id=adjustArt hidden><h3>Position your upload</h3>
+<label>Zoom<input type=range id=zoomArt min=25 max=200 value=100></label>
+<label>Horizontal<input type=range id=moveX min=-500 max=500 value=0></label>
+<label>Vertical<input type=range id=moveY min=-500 max=500 value=0></label>
+<label>Rotate<input type=range id=angleArt min=-180 max=180 value=0></label>
+<button type=button id=drawInstead>Use design tools</button></div>
+<div class=inputs id=vectorArt>
+<label>SHAPE<select id=outline><option>Shield</option><option>Circle</option><option>Diamond</option><option>Hexagon</option><option>Pennant</option><option>Octagon</option></select></label>
+<label>PATTERN<select id=motif><option>Stripes</option><option>Sash</option><option>Halves</option><option>Hoops</option><option>Chevrons</option><option>Solid</option><option>Checkers</option><option>Rays</option><option>Cross</option></select></label>
+<label>SYMBOL<select id=mark><option>Bolt</option><option>Crown</option><option hidden>Star</option><option>Anchor</option><option>Flame</option><option>Trophy</option><option>Ball</option><option>Mountain</option><option>Wings</option><option>None</option></select></label>
+<label hidden>STARS<select id=stars><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
 <label>INITIALS<input id=letters maxlength=5 autocomplete=off></label><label>YEAR<input id=founded maxlength=4 inputmode=numeric pattern="[0-9]{4}" placeholder="Optional"></label>
 <div class=palette><label>BASE<input type=color id=baseInk></label><label>SECOND<input type=color id=secondInk></label><label>TRIM<input type=color id=trimInk></label></div>
 <div class=row id=swatches></div>
@@ -211,13 +217,16 @@ const designs=new Map(),fields=['outline','motif','mark','stars','letters','foun
 const teamKey=()=>$('club').value.trim()||'Home XI'
 function goodBadge(v){return Array.isArray(v)&&v.length===9&&v.every((x,i)=>typeof x==='string'&&(i<4?[...$(fields[i]).options].some(o=>o.value===x):i===4?x.length<=5:i===5?/^(?:\d{4})?$/.test(x):/^#[0-9a-f]{6}$/i.test(x)))}
 try{for(let [k,v] of JSON.parse(localStorage.xiBadges||'[]'))if(goodBadge(v))designs.set(k,v)}catch{}
-function defaultBadge(name){return ['Shield','Stripes','Bolt','3',name.split(/\s+/).map(w=>w[0]).join('').slice(0,4).toUpperCase(),'2026','#10234f','#1c58ac','#ffd66a']}
+function defaultBadge(name){return ['Shield','Stripes','Bolt','0',name.split(/\s+/).map(w=>w[0]).join('').slice(0,4).toUpperCase(),'2026','#10234f','#1c58ac','#ffd66a']}
 function paintBadge(canvas,[shape,pattern,symbol,count,abbr,year,a,b,g]){
 const c=canvas.getContext('2d');c.save();c.scale(canvas.width/512,canvas.height/512);c.clearRect(0,0,512,512)
 function path(d,fill,stroke,w=0){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(w){c.lineJoin='round';c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}return p}
-let d={Shield:'M44 55Q256 -8 468 55V236Q468 408 256 494Q44 408 44 236Z',Circle:'M256 22A234 234 0 1 0 256 490A234 234 0 1 0 256 22Z',Diamond:'M256 12L494 244L256 500L18 244Z',Hexagon:'M256 15L465 113V372L256 497L47 372V113Z'}[shape]
+let d={Pennant:'M46 32H466V363L256 486L46 363Z',Octagon:'M140 29H372L477 134V376L372 481H140L35 376V134Z',Shield:'M44 55Q256 -8 468 55V236Q468 408 256 494Q44 408 44 236Z',Circle:'M256 22A234 234 0 1 0 256 490A234 234 0 1 0 256 22Z',Diamond:'M256 12L494 244L256 500L18 244Z',Hexagon:'M256 15L465 113V372L256 497L47 372V113Z'}[shape]
 let p=path(d,a,a,13);c.save();c.clip(p);c.fillStyle=b
 for(let i=-1;i<=6;i++){if(pattern==='Stripes')c.fillRect(228+i*104,0,56,512);if(pattern==='Hoops')c.fillRect(0,i*94,512,48);if(pattern==='Chevrons'){c.save();c.translate(0,i*102);path('M0 94L256 0L512 94V150L256 56L0 150Z',b);c.restore()}}
+if(pattern==='Checkers')for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i+j)%2)c.fillRect(i*64,j*64,64,64)
+if(pattern==='Rays'){c.save();c.translate(256,250);for(let i=0;i<12;i++){path('M0 0L-54 -440H54Z',b);c.rotate(Math.PI/6)}c.restore()}
+if(pattern==='Cross'){c.fillRect(212,0,88,512);c.fillRect(0,190,512,88)}
 if(pattern==='Sash')path('M0 388L512 -64V123L0 575Z',b)
 if(pattern==='Halves')c.fillRect(256,0,256,512)
 c.strokeStyle=g;c.lineWidth=32;c.stroke(p);c.lineWidth=10;c.strokeStyle=a;c.stroke(p);c.restore()
@@ -225,11 +234,11 @@ let dark=Number.parseInt(g.slice(1,3),16)*.299+Number.parseInt(g.slice(3,5),16)*
 let ink=dark?'#ffffff':'#091425'
 function star(x,y,r){let s='';for(let i=0;i<10;i++){let v=i*Math.PI/5,z=i%2?r*.44:r;s+=(i?'L':'M')+(x+z*Math.sin(v))+' '+(y-z*Math.cos(v))}path(s+'Z',g,ink,2)}
 let diamond=shape==='Diamond'
-for(let i=0;i<+count;i++)star(256+(i-(count-1)/2)*(diamond?41:57),diamond?112:92,diamond?17:22)
+
 c.save();c.translate(256,diamond?198:187);if(diamond)c.scale(.82,.82)
-let symbols={Bolt:'M-6 -65H57L8 -10H45L-45 75L-13 13H-50Z',Crown:'M-86 -42L-39 -9L0 -62L39 -9L86 -42L60 33H-60ZM-60 42H60V58H-60Z',Mountain:'M-110 56L-42 -49L-18 -12L16 -64L108 56ZM-22 11L16 -38L48 9L16 -6Z',Wings:'M-129 -40H-29L0 0L29 -40H129L106 -12H49L35 4H92L68 26H21L0 55L-21 26H-68L-92 4H-35L-49 -12H-106Z'}
+let symbols={Trophy:'M-58 -65H58V-54H94Q96 12 44 10Q32 32 10 32V51H47V66H-47V51H-10V32Q-32 32-44 10Q-96 12-94 -54H-58ZM-58 -40H-78Q-75 -12-53 -7ZM58 -40H78Q75 -12 53 -7Z',Flame:'M-36 -40Q-41 -8-19 -4Q8 -32-4 -75Q68 -14 46 35Q0 98-50 38Q-68 7-36 -40Z',Anchor:'M0 -70A22 22 0 0 1 9 -28V-17H40V-3H9V43Q37 38 52 13L37 9L79 -8L74 33L65 24Q45 63 0 72Q-45 63-65 24L-74 33L-79 -8L-37 9L-52 13Q-37 38-9 43V-3H-40V-17H-9V-28A22 22 0 0 1 0 -70Z',Bolt:'M-6 -65H57L8 -10H45L-45 75L-13 13H-50Z',Crown:'M-86 -42L-39 -9L0 -62L39 -9L86 -42L60 33H-60ZM-60 42H60V58H-60Z',Mountain:'M-110 56L-42 -49L-18 -12L16 -64L108 56ZM-22 11L16 -38L48 9L16 -6Z',Wings:'M-129 -40H-29L0 0L29 -40H129L106 -12H49L35 4H92L68 26H21L0 55L-21 26H-68L-92 4H-35L-49 -12H-106Z'}
 if(symbols[symbol])path(symbols[symbol],g,ink,5)
-if(symbol==='Star')star(0,0,72)
+
 if(symbol==='Ball'){c.beginPath();c.arc(0,0,61,0,7);c.fillStyle=g;c.fill();c.strokeStyle=ink;c.lineWidth=5;c.stroke();path('M0 -26L26 -8L16 22H-16L-26 -8Z',ink);for(let j=0;j<5;j++){path('M0 -22V-52M-18 -57L0 -44L18 -57Z',ink,ink,4);c.rotate(2*Math.PI/5)}}
 c.restore()
 c.textAlign='center';c.textBaseline='middle'
@@ -241,26 +250,111 @@ function crestCanvas(v){let el=document.createElement('canvas');el.width=el.heig
 function refreshBadge(){
  let n=teamKey(),v=designs.get(n),el=$('little')
  paintBadge(el,v||defaultBadge(n))
- if(!v)badgesReady.then(async()=>{
- if(!extraBadges[n]&&!clubIds[n]&&!crestOverrides.has(n))return
- let {img}=await badgeFor({name:n})
- if(n!==teamKey()||designs.has(n)||!img.width)return
+ if(typeof honors==='undefined')return; badgesReady.then(async()=>{
+ 
+ let {img}=await badgeFor({name:n,badge:designs.get(n)})
+ if(n!==teamKey()||!img.width)return
  let c=el.getContext('2d'),k=Math.min(el.width/img.width,el.height/img.height)
  c.clearRect(0,0,el.width,el.height);c.drawImage(img,(el.width-img.width*k)/2,(el.height-img.height*k)/2,img.width*k,img.height*k)
  })
 }
 function values(){return fields.map(id=>$(id).value)}
-function previewArt(){paintBadge($('logoArt'),values())}
+function major(id){
+ if(['wc','cl','pl','de'].includes(id))return true
+ let d=catalog[id],title=titles[id]||''
+ if(!d||/qualif|super cup|shield|friendly|youth|u-?\d\d\b|league (one|two|2)|liga portugal 2|lower division|2\. bundesliga|3\. liga|serie [bc]\b|ligue 2|championship league/i.test(title)||d.section==='07')return false
+ return /^(FIFA (Club |Women.s )?World Cup|UEFA Euro$|Copa América|AFC Asian Cup|Africa Cup of Nations|Copa Libertadores|UEFA Women.s Champions League|Olympic Football Tournament)/i.test(title)||d.names.length>=12&&['league','groups'].includes(d.kind)
+}
+function medals(name){
+ let points=0,big=0,small=0
+ for(let h of honors())if(h.winner===name){
+ let n=h.reward|| (major(h.mode)?5:1);points+=n;if(n===5)big++;else small++
+ }
+ return {big,small,full:Math.floor(points/5),left:points%5}
+}
+function crowned(img,name){
+ let {full,left}=medals(name)
+ if(!full&&!left)return img
+ let out=document.createElement('canvas');out.width=out.height=img.width===1024?1024:512
+ let ctx=out.getContext('2d'),s=out.width/512
+ ctx.scale(s,s)
+ let k=408/Math.max(img.width,img.height)
+ ctx.drawImage(img,256-img.width*k/2,102+(408-img.height*k)/2,img.width*k,img.height*k)
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round'
+ function draw(x,y,size,label,small){
+ ctx.font='900 '+size+'px Arial';ctx.lineWidth=5;ctx.strokeStyle='#38220c';ctx.strokeText(label,x,y);ctx.fillStyle=small?'#ffe8a6':'#ffd34c';ctx.fillText(label,x,y)
+ }
+ let many=full>10,w=many?260:full*Math.min(86,470/Math.max(full,1)),step=w/Math.max(full,1)
+ if(many)draw(256,40,68,'★ ×'+full,false)
+ else for(let i=0;i<full;i++)draw(256+(i-(full-1)/2)*step,left?36:54,Math.min(74,step), '★',false)
+ for(let i=0;i<left;i++)draw(256+(i-(left-1)/2)*40,full?84:65,32,'★',true)
+ return out
+}
+let uploadArt=null,artVersion=0
+const imageKey=name=>'studio/upload/'+name
+function rawArt(){
+ let c=document.createElement('canvas');c.width=c.height=1024
+ if(!uploadArt)return paintBadge(c,values())
+ let ctx=c.getContext('2d'),m=1024/Math.max(uploadArt.width,uploadArt.height)*$('zoomArt').value/100
+ ctx.translate(512+Number($('moveX').value),512+Number($('moveY').value))
+ ctx.rotate($('angleArt').value*Math.PI/180)
+ ctx.drawImage(uploadArt,-uploadArt.width*m/2,-uploadArt.height*m/2,uploadArt.width*m,uploadArt.height*m)
+ return c
+}
+function previewArt(){
+ let c=$('logoArt'),ctx=c.getContext('2d');ctx.clearRect(0,0,1024,1024);ctx.drawImage(crowned(rawArt(),teamKey()),0,0,1024,1024)
+}
+function setArt(img){
+ uploadArt=img;$('adjustArt').hidden=!img;$('vectorArt').hidden=!!img;$('randomize').hidden=!!img
+ for(let id of ['zoomArt','moveX','moveY','angleArt'])$(id).value=id==='zoomArt'?100:0
+ $('founded').disabled=!!img;previewArt()
+}
+async function openStudio(){
+ let v=++artVersion,n=teamKey(),a=medals(n)
+ $('clubTitle').textContent=n
+ $('earned').textContent=a.full+' full ★ · '+a.left+' small ★   /   '+a.big+' main wins · '+a.small+' minor wins'
+ $('logoMsg').textContent='Saved by team name in this browser. Use an image without stars so they stay up to date.'
+ loadArt(designs.get(n)||defaultBadge(n));setArt(null);$('studio').showModal()
+ await badgesReady
+ let src=crestOverrides.get(imageKey(n)),img=src&&await loadIcon(src)
+ if(v===artVersion&&img)setArt(img)
+}
+$('studioFile').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return
+ let v=++artVersion;e.target.value=''
+ try{
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
+ let img=await createImageBitmap(file)
+ if(v===artVersion)setArt(img)
+ }catch{$('logoMsg').textContent='Could not read image. Try PNG, JPG or WebP.'}
+}
+$('drawInstead').onclick=()=>{artVersion++;setArt(null)}
+async function applyArt(v){
+ let name=teamKey(),key=imageKey(name),src=v&&uploadArt?rawArt().toDataURL():null
+ try{
+ await badgesReady
+ if(src||crestOverrides.has(key)){
+ if(!logoDB)throw Error()
+ await new Promise((ok,no)=>{
+ let tx=logoDB.transaction('badges','readwrite'),store=tx.objectStore('badges')
+ tx.oncomplete=ok;tx.onabort=no
+ if(src)store.put({name:key,src});else store.delete(key)
+ })
+ if(src)crestOverrides.set(key,src);else crestOverrides.delete(key)
+ }
+ crestTasks.delete(name);commitArt(src?null:v)
+ }catch{$('logoMsg').textContent='Could not save image in browser storage. Save PNG to keep a copy.'}
+}
 function loadArt(v){fields.forEach((id,i)=>$(id).value=v[i]);previewArt()}
-function openStudio(){$('clubTitle').textContent=teamKey();loadArt(designs.get(teamKey())||defaultBadge(teamKey()));$('studio').showModal()}
+
 function commitArt(v){if(v)designs.set(teamKey(),v);else designs.delete(teamKey());refreshBadge();try{localStorage.xiBadges=JSON.stringify([...designs]);$('studio').close()}catch{$('logoMsg').textContent='Saved for this session only. Download a PNG to keep a copy.'}}
 $('crestForm').oninput=previewArt
-$('crestForm').onsubmit=e=>{e.preventDefault();let v=values();if(goodBadge(v))commitArt(v)}
-$('clearBadge').onclick=()=>commitArt(null)
+$('crestForm').onsubmit=e=>{e.preventDefault();let v=values();if(goodBadge(v))applyArt(v)}
+$('clearBadge').onclick=()=>applyArt(null)
 $('pngBadge').onclick=()=>{let a=document.createElement('a');a.href=$('logoArt').toDataURL();a.download='Floodlight-crest.png';a.click()}
 function colors(s){return s.split(' ').map(x=>'#'+x)}
 for(let [i,s] of palettes.entries()){let el=document.createElement('button');el.type='button';el.title='Palette '+(i+1);el.style.background='linear-gradient(120deg,'+colors(s).join(',')+')';el.onclick=()=>loadArt([...values().slice(0,6),...colors(s)]);$('swatches').append(el)}
-$('randomize').onclick=()=>loadArt([...fields.slice(0,4).map(id=>pick([...$(id).options]).value),...values().slice(4,6),...colors(pick(palettes))])
+$('randomize').onclick=()=>loadArt([...fields.slice(0,4).map(id=>pick([...$(id).options].filter(o=>!o.hidden)).value),...values().slice(4,6),...colors(pick(palettes))])
 const clubIds={"AFC Bournemouth":989,"Aston Villa":405,"Brentford":1148,"Brighton & Hove Albion":1237,"Chelsea":631,"Coventry City":990,"Everton":29,"Fulham":931,"Hull City":3008,"Ipswich Town":677,"Leeds United":399,"Newcastle United":762,"Nottingham Forest":703,"Sunderland":289,"Tottenham Hotspur":148,"Atlético Madrid":13,"Athletic Bilbao":621,"Sevilla":368,"Valencia":1049,"Villarreal":1050,"Real Betis":150,"Real Sociedad":681,"Celta Vigo":940,"Girona":12321,"Getafe":3709,"Osasuna":331,"Mallorca":237,"Espanyol":714,"Alavés":1108,"Rayo Vallecano":367,"Levante":3368,"Elche":1531,"Real Oviedo":2497,"Inter Milan":46,"AC Milan":5,"Juventus":506,"Napoli":6195,"Roma":12,"Lazio":398,"Atalanta":800,"Fiorentina":430,"Bologna":1025,"Torino":416,"Genoa":252,"Udinese":410,"Cagliari":1390,"Como":1047,"Parma":130,"Lecce":1005,"Verona":276,"Pisa":4172,"Cremonese":2239,"Sassuolo":6574,"Dortmund":16,"Leverkusen":15,"RB Leipzig":23826,"Frankfurt":24,"Stuttgart":79,"Freiburg":60,"Mainz":39,"Werder Bremen":86,"Wolfsburg":82,"Gladbach":18,"Augsburg":167,"Union Berlin":89,"Hoffenheim":533,"St. Pauli":35,"Heidenheim":2036,"Hamburg":41,"Köln":3,"Marseille":244,"Monaco":162,"Lyon":1041,"Lille":1082,"Nice":417,"Lens":826,"Rennes":273,"Strasbourg":667,"Brest":3911,"Nantes":995,"Toulouse":415,"Auxerre":290,"Le Havre":738,"Angers":1420,"Metz":347,"Lorient":1158,"Paris FC":10004,"Ajax":610,"PSV":383,"Feyenoord":234,"AZ Alkmaar":1090,"Twente":317,"Utrecht":200,"NEC Nijmegen":467,"Heerenveen":306,"Groningen":202,"Sparta Rotterdam":468,"Fortuna Sittard":385,"Go Ahead Eagles":1435,"PEC Zwolle":1269,"Heracles":1304,"Excelsior":798,"Volendam":724,"NAC Breda":132,"Telstar":1434,"Benfica":294,"Porto":720,"Sporting CP":336,"Braga":1075,"Vitória Guimarães":2420,"Famalicão":3329,"Rio Ave":2425,"Moreirense":979,"Arouca":8024,"Estoril":1465,"Santa Clara":2423,"Gil Vicente":2424,"Nacional":982,"Casa Pia":3268,"Estrela Amadora":2431,"Tondela":7179,"Alverca":2521,"Al Nassr":18544,"Al Hilal":1114,"Al Ittihad":8023,"Al Ahli":18487,"Al Shabab":9840,"Al Qadsiah":26069,"Al Ettifaq":7732,"Al Taawoun":28844,"Al Fateh":27221,"Al Fayha":50531,"Al Khaleej":6070,"Al Hazem":9131,"Damac":50532,"Al Riyadh":31008,"Al Kholood":91427,"Neom":34911,"Al Okhdood":71665,"Al Najma":32328,"Shanghai Port":27190,"Shanghai Shenhua":3183,"Beijing Guoan":3176,"Chengdu Rongcheng":65791,"Shandong Taishan":3182,"Zhejiang FC":17276,"Tianjin Jinmen Tiger":3187,"Wuhan Three Towns":70657,"Qingdao Hainiu":8536,"Qingdao West Coast":70662,"Henan FC":9982,"Dalian Yingbo":98080,"Yunnan Yukun":93753,"Shenzhen Peng City":51120,"Changchun Yatai":4768,"Meizhou Hakka":38929,"Inter Miami":69261,"LA Galaxy":1061,"LAFC":51828,"Atlanta United":51663,"Austin FC":72309,"Charlotte FC":78435,"Chicago Fire":432,"FC Cincinnati":51772,"Colorado Rapids":1247,"Columbus Crew":813,"FC Dallas":8816,"DC United":2440,"Houston Dynamo":9168,"Sporting Kansas City":4284,"Minnesota United":56089,"CF Montréal":4078,"Nashville SC":63966,"New England Revolution":626,"New York City FC":40058,"New York Red Bulls":623,"Orlando City":45604,"Philadelphia Union":25467,"Portland Timbers":4291,"Real Salt Lake":6643,"San Diego FC":114977,"San Jose Earthquakes":218,"Seattle Sounders":9636,"St. Louis City":82686,"Toronto FC":11141,"Vancouver Whitecaps":6321,"Kashima Antlers":2241,"Urawa Reds":828,"Vissel Kobe":3958,"Yokohama F. Marinos":3828,"Kawasaki Frontale":9598,"Gamba Osaka":596,"Cerezo Osaka":1022,"FC Tokyo":6631,"Tokyo Verdy":3734,"Machida Zelvia":23568,"Nagoya Grampus":1066,"Sanfrecce Hiroshima":2697,"Avispa Fukuoka":9597,"Kyoto Sanga":593,"Kashiwa Reysol":6632,"Shimizu S-Pulse":1062,"Albirex Niigata":8344,"Yokohama FC":943,"Shonan Bellmare":8457,"Fagiano Okayama":22171,"Ulsan HD":3535,"FC Seoul":6500,"Pohang Steelers":311,"Gimcheon Sangmu":6505,"Gwangju FC":30925,"Gangwon FC":21459,"Daejeon Hana Citizen":6499,"Jeju SK":19684,"Daegu FC":6504,"Suwon FC":31622,"FC Anyang":38898,"Fenerbahçe":36,"Rangers":124,"Salzburg":409,"Olympiacos":683,"Rapid Vienna":170,"Basel":26,"Gent":157,"Shamrock Rovers":3258,"Legia Warsaw":255,"AEK Athens":2441,"Hearts":43,"Anderlecht":58,"Copenhagen":190,"Hajduk Split":447,"Flamengo":614,"River Plate":209,"Boca Juniors":189,"Palmeiras":1023,"São Paulo":18862,"Botafogo":537,"Peñarol":861,"Colo-Colo":2433,"Olimpia":2720,"LDU Quito":9855,"Atlético Nacional":8172,"Bolívar":6878,"Racing Club":1444,"Fluminense":2462,"Alianza Lima":184,"Independiente":1234,"Lanús":333,"Corinthians":199,"Santos":221,"Cruzeiro":609,"Fortaleza":32041,"Defensa y Justicia":2402,"Emelec":4561,"América de Cali":2352,"Cerro Porteño":1214,"Caracas":531,"Danubio":1306,"Melgar":2734,"Always Ready":42208,"Unión Española":4321,"Buriram United":25449,"Johor Darul Ta’zim":15817,"Al Sadd":656,"Al Ain":2150,"Persepolis":6079,"Sydney FC":8054,"Al Ahly":7,"Zamalek":664,"Wydad Casablanca":6603,"Espérance":3342,"Mamelodi Sundowns":6356,"Orlando Pirates":2557,"TP Mazembe":8428,"Simba SC":14191,"Pyramids FC":44664,"USM Alger":6772,"Al Hilal Omdurman":8430,"Monterrey":2407,"Tigres":17915,"Pachuca":4035,"Cruz Azul":3711,"Saprissa":4720,"Alajuelense":6478,"Comunicaciones":15377,"Forge FC":68029,"Wrexham":1112,"Millwall":1028,"Auckland City":11391,"Vasco da Gama":978,"Atlético Mineiro":330,"Ceará":2029,"Vitória":32934,"Bragantino":8793,"Juventude":10492,"Mirassol":3876,"San Lorenzo":1775,"Huracán":34318,"Vélez Sarsfield":1029,"Rosario Central":1418,"Newell’s Old Boys":1286,"Banfield":830,"Argentinos Juniors":1030,"Toluca":1804,"Santos Laguna":1403,"Puebla":5662,"Necaxa":1146,"Querétaro":4961,"Tijuana":13353,"Mazatlán":82696,"Juárez":49283,"Atlético San Luis":40188,"Galatasaray":141,"Beşiktaş":114,"Trabzonspor":449,"Başakşehir":6890,"Antalyaspor":589,"Alanyaspor":11282,"Göztepe":1467,"Samsunspor":152,"Rizespor":126,"Gaziantep":2832,"Eyüpspor":7160,"Sivasspor":2381,"Club Brugge":2282,"Genk":1184,"Standard Liège":3057,"Cercle Brugge":520,"Charleroi":3901,"Westerlo":968,"Sint-Truiden":475,"Kortrijk":601,"Dender":9010,"Beerschot":566,"Porto B":10331,"Marítimo":1301,"Académico Viseu":7788,"Leixões":3345,"Feirense":3349,"Penafiel":3327,"Paços de Ferreira":2995,"Oliveirense":8827,"Chaves":3325,"Melbourne Victory":7006,"Melbourne City":25580,"Adelaide United":875,"Perth Glory":970,"Brisbane Roar":7831,"Western Sydney Wanderers":36100,"Macarthur FC":71085,"Wellington Phoenix":8445,"Auckland FC":118373,"Central Coast Mariners":6954,"Spartak Moscow":232,"CSKA Moscow":2410,"Dynamo Moscow":121,"Lokomotiv Moscow":932,"Krasnodar":16704,"Rubin Kazan":2698,"Rostov":1083,"Akhmat Grozny":3725,"Sochi":41231,"Orenburg":14589,"Shakhtar Donetsk":660,"Dynamo Kyiv":338,"Polissya":53646,"Oleksandriya":18303,"Kryvbas":3592,"Rukh Lviv":48726,"Vorskla":2740,"Veres Rivne":26459,"Abha":40039,"Al Tai":40079,"Al Raed":22381,"Al Batin":28597,"Al Wehda":17209,"Al Faisaly":28848,"Al Jabalain":68028,"Al Adalah":55544,"Al Orobah":39536,"Esteghlal":1076,"Tractor":12935,"Sepahan":4947,"Foolad":6076,"Mes Rafsanjan":28344,"Al Duhail":26091,"Al Rayyan":3229,"Al Gharafa":6297,"Al Wakrah":13509,"Qatar SC":965,"Umm Salal":10920,"Al Shamal":10775,"Al Khor":5381,"Shabab Al Ahli":60529,"Al Wasl":16214,"Al Jazira":2524,"Sharjah":13613,"Al Wahda":161,"Al Nasr":5432,"Baniyas":4785,"Ajman":24724,"Kalba":38040,"Khor Fakkan":26351,"Dibba":44289,"Ismaily":3595,"Smouha":23387,"ENPPI":9218,"Pharco":47058,"Kaizer Chiefs":568,"Stellenbosch":23287,"Cape Town City":2303,"AmaZulu":9370,"Chippa United":31283,"TS Galaxy":67074,"Young Boys":452,"Zürich":260,"Servette":61,"Lugano":2790,"Luzern":434,"St. Gallen":257,"Sion":321,"Lausanne-Sport":527,"Winterthur":242,"Thun":938,"Sturm Graz":122,"Austria Vienna":14,"LASK":413,"Wolfsberger AC":4441,"Hartberg":4467,"WSG Tirol":2446,"Grazer AK":316,"Ried":266,"Panathinaikos":265,"OFI Crete":653,"Atromitos":3060,"Asteras Tripolis":6676,"Volos":60949,"Panetolikos":6418,"Levadiakos":2672,"Midtjylland":865,"Randers":5724,"Silkeborg":1177,"Odense":173,"Fredericia":5776,"Bodø/Glimt":501,"Molde":687,"Rosenborg":195,"Viking":239,"Brann":1100,"Tromsø":1293,"Vålerenga":76,"Sarpsborg 08":10217,"Fredrikstad":3837,"Sandefjord":6399,"Kristiansund":21101,"Strømsgodset":2817,"Bryne":1057,"Haugesund":2761,"Malmö FF":496,"AIK":272,"Hammarby":1059,"Djurgården":1044,"Elfsborg":1101,"Häcken":1109,"Norrköping":2844,"Mjällby":2719,"GAIS":7009,"Sirius":7945,"Halmstad":1011,"Brommapojkarna":1092,"Värnamo":3622,"Degerfors":3641,"Lech Poznań":238,"Jagiellonia":2300,"Pogoń Szczecin":324,"Cracovia":5689,"Górnik Zabrze":428,"Piast Gliwice":6112,"Lechia Gdańsk":4000,"Motor Lublin":3527,"Celtic":371,"Hibernian":903,"Aberdeen":370,"Dundee":511,"Dundee United":1519,"Motherwell":987,"St Mirren":465,"Kilmarnock":2553,"Livingston":1241,"Falkirk":1191,"Mohun Bagan":83266,"East Bengal":14099,"Mumbai City":45274,"Kerala Blasters":45277,"Bengaluru":41030,"Goa":45321,"Chennaiyin":45299,"Odisha":45080,"NorthEast United":45276,"Punjab FC":85902,"Jamshedpur":60816,"Hyderabad":76364,"Kitchee":15979,"Lee Man":61336,"Eastern":15974,"Tai Po":34329,"Southern District":36670,"Kowloon City":36930,"Hong Kong FC":24896,"Sham Shui Po":34332,"Lion City Sailors":4131,"Tampines Rovers":6731,"Geylang International":1226,"Hougang United":11979,"Tanjong Pagar United":31525,"Persib Bandung":14105,"Persija Jakarta":14107,"Bali United":49425,"Arema":12971,"PSM Makassar":14104,"Madura United":41654,"Persik Kediri":14106,"Dewa United":72710,"PSIS Semarang":20646,"Bangkok United":25445,"Port FC":27092,"BG Pathum United":25444,"Muangthong United":21283,"Chiangrai United":6759,"Ratchaburi":35387,"Chonburi":12533,"Sukhothai":50658,"Lamphun Warriors":55227,"Rayong":48190,"Uthai Thani":55265,"Hanoi FC":24971,"Công An Hà Nội":81455,"Viettel":57443,"Hoàng Anh Gia Lai":6758,"Hải Phòng":20903,"Thanh Hóa":35327,"Sông Lam Nghệ An":32018,"Leicester City":1003,"Southampton":180,"Sheffield United":350,"Norwich City":1123,"West Brom":984,"Middlesbrough":641,"Watford":1010,"Blackburn Rovers":164,"Derby County":22,"Bristol City":698,"Birmingham City":337,"Preston North End":466,"Stoke City":512,"Swansea City":2288,"Oxford United":988,"Portsmouth":1020,"Sheffield Wednesday":1035,"Charlton Athletic":358,"Bolton Wanderers":355,"Huddersfield Town":1110,"Cardiff City":603,"Plymouth Argyle":2262,"Reading":1032,"Blackpool":1181,"Wigan Athletic":1071,"Barnsley":349,"Wycombe Wanderers":2805,"Lincoln City":1198,"Peterborough United":1072,"Stockport County":1098,"Notts County":1045,"Salford City":34888,"Grimsby Town":1034,"Chesterfield":1219,"Crawley Town":3537,"Gillingham":2814,"Swindon Town":352,"Crewe Alexandra":1042,"Walsall":899,"Cambridge United":986,"Bristol Rovers":2455,"Oldham Athletic":1078,"York City":1252,"Forest Green Rovers":3455,"Rochdale":1088,"Southend United":2793,"Carlisle United":1220,"Aldershot Town":3717,"Gateshead":3456,"Hartlepool United":2577,"Halifax Town":1127,"Woking":2796,"Eastleigh":10391,"Solihull Moors":12335,"Schalke 04":33,"Hannover 96":42,"Darmstadt":105,"Kaiserslautern":2,"Karlsruhe":48,"Bochum":80,"Fortuna Düsseldorf":38,"Holstein Kiel":269,"Dynamo Dresden":129,"Paderborn":127,"1860 Munich":72,"Rot-Weiss Essen":56,"Saarbrücken":1,"Osnabrück":81,"Ingolstadt":4795,"Hansa Rostock":30,"Alemannia Aachen":8,"Energie Cottbus":25,"Duisburg":52,"Viktoria Köln":1622,"Deportivo La Coruña":897,"Real Zaragoza":142,"Málaga":1084,"Las Palmas":472,"Cádiz":2687,"Granada":16795,"Almería":3302,"Sporting Gijón":2448,"Eibar":1533,"Racing Santander":630,"Leganés":1244,"Palermo":458,"Venezia":607,"Monza":2919,"Bari":332,"Empoli":749,"Spezia":3522,"Modena":1385,"Cesena":1429,"Frosinone":8970,"Pescara":2921,"Catanzaro":4097,"Catania":1627,"Vicenza":2655,"Benevento":4171,"Crotone":4083,"Perugia":839,"Ascoli":408,"Juventus Next Gen":41101,"Rimini":4111,"Triestina":4271,"Arezzo":4255,"Foggia":704,"Padova":3037,"Saint-Étienne":618,"Reims":1421,"Montpellier":969,"Guingamp":855,"Troyes":1095,"Pau":3166,"Dunkerque":9202,"Grenoble":1290,"Nancy":1159,"Rouen":1564,"Orléans":10868,"Dijon":2969,"Sochaux":750,"Versailles":13466,"Valenciennes":1423,"Concarneau":21688,"Aubagne":42609,"Châteauroux":1175,"Paris 13 Atletico":62382,"Selangor":15831,"Shan United":26645,"Svay Rieng":25383,"CS Constantine":30685,"ASEC Mimosas":3891,"AS Magenta":38812,"Motagua":9708,"Real Estelí":15758,"Herediano":2677,"Antigua GFC":19006,"Cibao":47345,"Harbour View":1178,"Kaya FC":15305,"Hong Kong":15977,"India":13957,"Kuwait":3432,"Chester":31367,"Chorley":13286,"Kidderminster Harriers":1195,"Hereford":46842,"Darlington":37486,"South Shields":34798,"Scarborough Athletic":971,"Spennymoor Town":45922,"Worthing":8123,"Torquay United":1218,"Chelmsford City":3698,"Maidstone United":7047,"Weston-super-Mare":3712,"Farnborough":4279,"Bath City":1099,"Inter Turku":8042,"Haka":1225,"Lahti":2925,"Ilves":3189,"Bohemians 1905":715,"Teplice":814,"Sigma Olomouc":2311,"Sparta Prague":197,"Slavia Prague":62,"Viktoria Plzeň":941,"Baník Ostrava":377,"Slovan Liberec":697,"Dinamo Zagreb":419,"Osijek":327,"Istra 1961":999,"Varaždin":599,"Lokomotiva Zagreb":11194,"Čukarički":6621,"Radnički Niš":7567,"Spartak Subotica":15276,"Novi Pazar":4633,"Red Star Belgrade":159,"Vojvodina":448,"Universitatea Cluj":6429,"FCSB":301,"CFR Cluj":7769,"Farul":29831,"UTA Arad":952,"Fehérvár":11107,"Diósgyőr":9241,"Ferencváros":279,"Újpest":708,"MTK Budapest":634,"Stjarnan":21875,"Víkingur":5849,"Valur":1033,"Shelbourne":3909,"Cork City":27774,"Dundalk":6066,"St Patrick’s Athletic":1189,"Sligo Rovers":8780,"Bohemians":9211,"Derry City":920,"Maccabi Netanya":5223,"Maccabi Haifa":1064,"Maccabi Tel Aviv":119,"Hapoel Tel Aviv":1017,"Beitar Jerusalem":3793,"Hapoel Haifa":810,"Ashdod":6105,"Hapoel Beer Sheva":2976,"JEF United":672,"Omiya Ardija":7452,"Montedio Yamagata":16190,"Vegalta Sendai":6395,"Júbilo Iwata":937,"V-Varen Nagasaki":23581,"Oita Trinita":3935,"Tokushima Vortis":17832,"Incheon United":2996,"Jeonnam Dragons":6503,"Seongnam":3610,"Chungnam Asan":78388,"Busan IPark":2582,"Seoul E-Land":46292,"Gyeongnam":16696,"South Melbourne":6981,"Sydney Olympic":3747,"Heidelberg United":3080,"Marconi Stallions":860,"Blacktown City":11375,"Sydney United 58":6045,"Al Quwa Al Jawiya":23805,"Erbil":13595,"Zakho":39637,"Duhok":13598,"Al Shorta":13593,"Kuala Lumpur City":36848,"Penang":27577,"Terengganu":15838,"Andijon":20099,"Pakhtakor":3718,"Al Wehdat":15796,"Kuwait SC":15482,"Al Arabi Kuwait":15481,"Qadsia":7733,"Al Nahda":28035,"United City":43556,"Stallion Laguna":38982,"Bashundhara Kings":65793,"Phoenix Rising":33414,"Tampa Bay Rowdies":23565,"Indy Eleven":39148,"Charleston Battery":4115,"Pittsburgh Riverhounds":4290,"Louisville City":46316,"Sacramento Republic":40835,"Detroit City":38647,"Pacific FC":68221,"Atlético Ottawa":79097,"Valour FC":67215,"HFX Wanderers":67001,"Vancouver FC":94560,"Cavalry FC":67000,"York United":67002,"Wanderers":39909,"Boston River":18074,"Defensor Sporting":2619,"Liverpool Montevideo":10663,"Palestino":6536,"Huachipato":6368,"Audax Italiano":6363,"Universidad de Chile":1037,"Deportes Tolima":10503,"Millonarios":2350,"Deportivo Cali":9961,"Junior":11854,"Once Caldas":6984,"Cienciano":2729,"Cusco FC":28999,"Sport Huancayo":21655,"Sport Boys":2730,"Universitario":18952,"Sporting Cristal":1450,"Barcelona SC":3523,"Independiente del Valle":19309,"Aucas":6362,"Delfín":19304,"El Nacional":1143,"Guaraní":11855,"Nacional Asunción":7098,"Sportivo Luqueño":7656,"Tacuary":6880,"Sol de América":14491,"Libertad":87068,"Wilstermann":4862,"Real Tomayapo":75558,"The Strongest":5570,"Oriente Petrolero":6985,"Aurora":12621,"Deportivo Táchira":13297,"Monagas":14596,"Carabobo":14682,"Estudiantes de Mérida":14555,"La Guaira":26468,"Puntarenas":9807,"Olancho":55746,"Real España":13293,"Marathón":4523,"Portmore United":4292,"Arnett Gardens":30968,"Plaza Amador":20960,"San Francisco":11698,"Sporting San Miguelito":1708,"Tauro":12371,"Árabe Unido":17522,"FUS Rabat":6371,"Paradou":30929,"CR Belouizdad":13365,"JS Kabylie":13366,"ES Sétif":18272,"MC Oran":8851,"CS Sfaxien":581,"Stade Tunisien":4812,"Club Africain":819,"Lobi Stars":6907,"Plateau United":5069,"Rangers International":2930,"Remo Stars":60222,"Kano Pillars":6799,"Rivers United":53321,"Asante Kotoko":502,"Medeama":31855,"Berekum Chelsea":35137,"Hearts of Oak":3601,"Génération Foot":30031,"Christchurch United":28545,"Wellington Olympic":26275,"Eastern Suburbs":31306,"Birkenhead United":18003,"Western United":71084,"Amicale":15295,"Lyn":175,"Brescia":19,"North Carolina":11228,"Young Lions":15367,"Internacional":6600,"Green Buffaloes":14570,"Falcons FC":88065,"Suwon Bluewings":3301,"East Riffa":14507,"CA Bizertin":12717,"Partizan":669,"HamKam":4309,"Persita":14112,"SC Villa":18778,"Lobos UPNFM":46019,"Benfica Macau":39885,"Gyeongju KHNP":32051,"Union SG":3948,"Sampdoria":1038,"Debrecen":84,"Golden Arrows":7011,"Oro":26527,"Davao Aguilas":59419,"Vipers":29757,"Western Springs":41673,"León":4941,"Konyaspor":2293,"Bahrain SC":46144,"Persebaya":31444,"Cartaginés":18577,"Kenya Police":93869,"Guanacasteca":25769,"OH Leuven":2727,"North District":62534,"Ka I":35638,"Young Africans":9052,"Zob Ahan":6081,"Maryland":516,"Santa Fe":42914,"Raków":9644,"Express":49524,"Navbahor":15310,"Shooting Stars":5739,"Raja Casablanca":2068,"Bastia":28904,"AFC Leopards":31145,"Adelaide City":11335,"Karpaty Lviv":2477,"Defence Force":8622,"Sogdiana":35157,"Waterhouse":13567,"Zamora":48338,"Dreams FC":37487,"Costa Rica":8497,"RS Berkane":37176,"Grasshoppers":504,"Gol Gohar":34744,"Richards Bay":12668,"Obolon Kyiv":2742,"Tigre":11831,"Portuguesa":10247,"KuPS":6251,"Canon Yaoundé":24296,"Rahmatganj":65795,"Mount Pleasant":68653,"Gimnasia":1106,"Villefranche":81451,"Sheikh Jamal":44988,"Real Madrid":418,"QPR":1039,"Aduana Stars":28374,"Great Olympics":11584,"Georgetown":9746,"Benfica B":10330,"Liverpool":31,"Paro FC":71982,"Pérez Zeledón":8601,"Oman Club":37396,"Golden Lion":40444,"Petrojet":10957,"VPS":1102,"Manila Digger":106490,"San Marino":10521,"US Monastir":9890,"Borneo FC":50276,"Argentina":3437,"Arsenal":11,"Crystal Palace":873,"Kayserispor":3205,"Aluminium Arak":42894,"Casa Sports":22419,"Sport Recife":8718,"AS Pirae":17782,"Torreense":2432,"Napsa Stars":51624,"Kabwe Warriors":12034,"Cebu":92045,"Barcelona":131,"Chivas":6711,"Malavan":17499,"Estudiantes":14312,"Union Douala":5070,"Coastal Union":14979,"Bayern Munich":27,"Grêmio":210,"Young Elephants":57623,"Atlas":8590,"TSC":34456,"Bunyodkor":19401,"Azerbaijan":8605,"Maldives":15456,"Honduras":3590,"Jordan":15737,"Chile":3700,"El Salvador":13951,"Switzerland":3384,"Norway":3440,"Panama":3577,"Bolivia":5233,"Jamaica":3671,"Peru":3584,"Kyrgyzstan":3956,"Egypt":3672,"Colombia":3816,"Austria":3383,"Poland":3442,"Guatemala":13342,"Iceland":3574,"Latvia":3555,"Haiti":14161,"Canada":3510,"DR Congo":3854,"Moldova":6090,"Venezuela":3504,"Andorra":10533,"China":5598,"Belgium":3382,"Ecuador":5750,"Gibraltar":37574,"Israel":5547,"Qatar":14162,"Cape Verde":4311,"Australia":3433,"Philippines":15234,"Denmark":3436,"Iraq":3560,"Wales":3864,"South Africa":3806,"Uganda":13497,"Sri Lanka":15358,"Vietnam":64231,"Lebanon":3586,"Cyprus":3668,"Paraguay":3581,"Senegal":3499,"Estonia":6133,"Greece":3378,"Nicaragua":15351,"Tunisia":3670,"Algeria":3614,"Cambodia":16038,"Indonesia":13958,"Ghana":3441,"Belize":15919,"Nigeria":3444,"New Zealand":9171,"Uruguay":3449,"Singapore":15357,"Kosovo":53982,"Ethiopia":13941,"Bhutan":15920,"Morocco":3575,"England":3299,"Iran":3582,"Malta":3587,"Slovakia":3503,"Portugal":3300,"Oman":14165,"Dominican Republic":15232,"Brazil":3439,"Myanmar":16423,"Romania":3447,"Lithuania":3851,"Tajikistan":13975,"Ireland":3509,"Finland":3443,"Sweden":3557,"Japan":3435,"Thailand":5676,"Bangladesh":15033,"Fiji":13955,"Croatia":3556,"Malaysia":15738,"Germany":3262,"Uzbekistan":3563,"France":3377,"Mexico":6303,"Manchester City":281,"Manchester United":985,"Paris Saint-Germain":583,"Spain":3375,"Italy":3376,"Netherlands":3379,"USA":3505,"South Korea":3589,"Türkiye":3381,"Saudi Arabia":3807,"Cameroon":3434,"Ivory Coast":3591,"Zenit":964,"Hertha Berlin":44,"Nürnberg":4,"PAOK":1091,"Club América":3631,"Brøndby":206,"Pumas UNAM":7633,"Al Ramtha":31180,"Guédiawaye":35070,"KCCA":18777,"SV Dakota":18368,"Blooming":8056,"Tusker":3125,"Al Seeb":34836,"Petro de Luanda":7084,"Azam":28970,"Sohar":34037,"Fortis":92225,"Teungueth":68479,"Naft Al Basra":34824,"Cavalier":39197,"Amiens":32762,"Khaitan":38189,"Al Talaba":21726,"Power Dynamos":14575,"Tivoli Gardens":9702,"Bình Dương":10756,"Shabab Al Ordon":15832,"Sitra":13514,"Mechelen":354,"Hà Tĩnh":77974,"Kazma":13959,"Al Hussein":15795,"APR":8658,"Dhofar":13948,"Monte Carlo":16636,"Moca":43571,"Nassaji":26013,"Al Khaldiya":86257,"Pikine":34895,"Manama":34996,"Perak":15826,"Al Fahaheel":38186,"Jeddah Club":58858,"ZESCO United":14579,"Muscat":34857,"Gor Mahia":12641,"Al Arabi":1230,"Sur":70154,"Vejle":443,"Red Arrows":9097,"Zanaco":14578,"Al Zawraa":23806,"Bahrain":4914,"ES Métlaoui":39801,"Coton Sport":4675,"Al Jahra":32704,"Gorée":11061,"Mali":3674,"Angola":3585,"Zambia":3703,"Trinidad and Tobago":7149,"Turkmenistan":14248,"Burkina Faso":5872,"Zimbabwe":3583,"Togo":3815,"Mozambique":5129,"Liechtenstein":5673,"Syria":13674,"Kenya":8987,"Rwanda":3855,"Benin":3955,"Cuba":3808,"Bermuda":15735,"Malawi":8988,"Mauritania":14238,"Tanzania":14666,"Burundi":13943,"Namibia":3573,"Gambia":6186,"Kasımpaşa":10484,"AVS":110302,"Antwerp":1096,"Jeonbuk Motors":6502,"Valladolid":366,"Viborg":1063,"Aarhus":678,"Rijeka":144,"Kedah":15818,"Paks":12163,"Al Masry":9094,"Jaraaf":3917,"Göteborg":801,"Riffa":12561,"Balestier Khalsa":24991,"Nordsjælland":2778,"Sønderjyske":5817,"Talleres":3938,"Al Shahaniya":34694,"Salmiya":12916,"Zorya Luhansk":10690,"Rapid București":455,"Widzew Łódź":88,"Zagłębie Lubin":168,"Öster":1236,"Đà Nẵng":14157,"Nam Định":13950,"Al Bukayriyah":68748,"Al Faisaly Amman":13592,"Al Ahli Doha":13503,"Larissa":4603,"Blau-Weiß Linz":2157,"Real Hope":55480,"Bangladesh Police":75925,"辽宁铁人":50973,"重庆铜梁龙":99249,"广东广州豹":107713,"石家庄功夫":85480,"南通支云":46487,"广西平果":71180,"延边龙鼎":73135,"苏州东吴":39268,"南京城市":72879,"陕西联合":108084,"上海嘉定汇龙":41626,"深圳青年人":108131,"佛山南狮":54134,"青岛红狮":53326,"大连鲲城":57778,"上海海港B队":27190,"山东泰山B队":3182,"成都蓉城B队":65791,"无锡吴钩":85923,"湖北青年星":56198,"江西庐山":36881,"广西恒宸":98029,"北京理工":27839,"泰安天贶":94345,"赣州瑞狮":94364,"大连英博B队":98080,"Bahia":10010},extraBadges={"Maziya": "https://upload.wikimedia.org/wikipedia/en/b/bf/Maziya_S%26RC.png", "Shepherds United": "https://upload.wikimedia.org/wikipedia/en/4/4a/Shepherds_United_FC.png"}
 const crestTasks=new Map(),crestOverrides=new Map(),crestWatch=new WeakMap()
 let logoDB=null
@@ -292,6 +386,12 @@ function loadIcon(url){
  })
 }
 async function badgeFor(t){
+ await badgesReady
+ let src=crestOverrides.get(imageKey(t.name)),img=src&&await loadIcon(src)
+ let out=img?{img,label:'Uploaded badge'}:await plainBadge(t)
+ return {...out,img:crowned(out.img,t.name)}
+}
+async function plainBadge(t){
  if(designed(t))return {img:crestCanvas(t.badge),label:'My XI design'}
  await badgesReady
  let n=t.name
@@ -340,7 +440,7 @@ async function previewCrest(){
  let n=$('crestTeam').value
  if(!n)return
  $('crestMessage').textContent='Checking badge…'
- let {img,label}=await badgeFor({name:n})
+ let {img,label}=await badgeFor({name:n,badge:designs.get(n)})
  if(n!==$('crestTeam').value)return
  $('crestThumb').src=img.src||img.toDataURL()
  $('crestMessage').textContent=label+' · '+n
@@ -567,7 +667,7 @@ function section(title){
 }
 function register(id,title,kind,teams,tag=''){
  let names=typeof teams==='string'?teams.split('|'):teams
- catalog[id]={names,kind}
+ catalog[id]={names,kind,section:category.label.slice(0,2)}
  titles[id]=title
  keys[id]??='xiSeason_'+id
  category.append(new Option(title+tag,id,false,id==='wc'))
@@ -965,7 +1065,7 @@ function archiveTitle(){
  if(winner===0&&!cup.xpTitle){cup.xpTitle=true;trophyXP()}
  let final=cup.games.find(g=>g.r===6&&!g.bronze),name=i=>cup.list[i].name
  let result=league()?leaderboard().slice(0,2).map(t=>t.team+' '+t.pts+' pts').join(' · '):name(final.a)+' '+final.score.join('–')+' '+name(final.b)+(final.pk?' (pens '+final.pk.join('–')+')':'')
- all.unshift({id,mode,winner:name(winner),result})
+ all.unshift({id,mode,reward:major(mode)?5:1,winner:name(winner),result})
  localStorage.xiHonors1=JSON.stringify(all)
  }catch{$('cupWarn').textContent='Could not save champion history. Check browser storage.'}
 }
@@ -1206,6 +1306,7 @@ function openCup(){
  if(mode==='wc')format+=' · bronze playoff'
  if(def.side)format+=' · '+def.side+'v'+def.side+' · '+labels[def.sectionId]+(def.side<11?' · adapted rules':'')
  $('cupInfo').textContent=size()+' teams · '+total()+' matches · '+format+' · '+(c?'Playing as '+c.list[0].name+'. Team selection applies to your next draw.':'Choose a team above or enter My XI.')
+ $('cupInfo').textContent+=major(mode)?'   ★ Main · 1 full star':'   ★ Minor · 1 small star'
  $('newCup').textContent=c?(league()?'New season':'New draw'):'Enter competition'
  if(!c){
  item(root,'h2',titles[mode])
@@ -1529,5 +1630,6 @@ drawLabels(c);let x=54+ball.x*10.92,y=30+ball.y*6.6;dot(x,y+4,8,'#0006');dot(x,y
 if(delay>0||over||pens){c.fillStyle='#05191cce';c.fillRect(0,307,1200,106);c.font='italic 900 52px Arial';c.fillStyle='#d5fa64';c.fillText(pens?'PENALTIES  '+pens.join(' – '):over?'FULL TIME':('GOAL!  '+owner.name),600,378,1100)}
 $('score').textContent=goals.join(' – ');tickClock();let pct=Math.round(100*possession[0]/(possession[0]+possession[1]||1));$('stat').textContent='Shots  '+shots.join(' – ')+'　 •　 Passes  '+passes.join(' – ')+'　 •　 Possession  '+pct+'% – '+(100-pct)+'%'}
 let acc=0;function frame(now){let time=Math.min(.15,(now-last)/1000)*+$('speed').value;last=now;if(!paused){acc+=time;while(acc>=1/40&&!over){step(1/40);acc-=1/40}draw()}if(!over)raf=requestAnimationFrame(frame)}
+refreshBadge()
 </script></html>
 
