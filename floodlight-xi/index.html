@@ -157,15 +157,17 @@ release('patch','2026-12-27','3D 专业版 2.1.1 · 门后视角','修正门后�
 const log211=['3D Pro 2.1.1 · Behind-goal camera','Aligned facing, dribbling, passing and aiming in the goal view. Faded the near net.','Off-ball runs vary by position. Individual strides follow distance travelled. Added turns, arm swings, knee flexion and kicking poses.','Improved uniforms, boots and body proportions. Keepers track the ball while shuffling and extend their arms to dive.']
 release('minor','2026-12-27','3D 专业版 2.2.0 · 自由镜头','四种视角均可滚轮缩放，范围为 65% 至 400%，以鼠标位置为中心。','拖动球场平移并固定镜头，双击或点击缩放百分比恢复默认视角。','每个视角独立保留本场缩放和位置，暂停时也可调整。')
 const log220=['3D Pro 2.2.0 · Free camera','Scroll over the pitch to zoom from 65% to 400% around the pointer in all four views.','Drag to pan and hold the camera. Double-click or click the zoom percentage to reset.','Each view remembers its framing during the match. Camera controls also work while paused.']
+release('minor','2026-12-27','赛事 3D 与专属球员卡','在本地赛事的比赛中心选择 3D 参赛或 3D 观战，完场后记录比分、统计和晋级结果。','淘汰赛平局进入加时，按规则模拟点球大战；提前退出不计赛果。','球员卡新增专属编号、球衣、金属边框与流光，同一球员不同年代有独立设计。')
+const log230=['3D competitions and signature cards','Play or watch local competition fixtures in 3D. Results count toward standings, player stats and progression.','Tied knockouts use extra time and simulated shootouts when enabled. Early exits leave the fixture unplayed.','Each player and era gets a unique card number, kit, foil frame and light effects.']
 const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
 const current=window.xiVersion=releases[0].number
 const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
 const get=id=>document.getElementById(id),search=get('xiSearch')
 get('xiOpen').innerHTML='更新日志 · '+colored(current)
 function show(){
-const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items,...(n.number==='1.7.0'?log220:n.number==='1.6.1'?log211:n.number==='1.6.0'?proLog:[]),...[n.title,...n.items].map(x=>window.xiEnglish(x))].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items,...(n.number==='1.8.0'?log230:n.number==='1.7.0'?log220:n.number==='1.6.1'?log211:n.number==='1.6.0'?proLog:[]),...[n.title,...n.items].map(x=>window.xiEnglish(x))].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 get('xiCount').textContent=filtered.length+' 个版本 · '+filtered.reduce((a,n)=>a+n.items.length,0)+' 条改动'
-get('xiEntries').innerHTML=filtered.map(n=>n.number==='1.7.0'&&document.documentElement.lang==='en'?{...n,title:log220[0],items:log220.slice(1)}:n.number==='1.6.1'&&document.documentElement.lang==='en'?{...n,title:log211[0],items:log211.slice(1)}:n.number==='1.6.0'&&document.documentElement.lang==='en'?{...n,title:proLog[0],items:proLog.slice(1)}:n).map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
+get('xiEntries').innerHTML=filtered.map(n=>n.number==='1.8.0'&&document.documentElement.lang==='en'?{...n,title:log230[0],items:log230.slice(1)}:n.number==='1.7.0'&&document.documentElement.lang==='en'?{...n,title:log220[0],items:log220.slice(1)}:n.number==='1.6.1'&&document.documentElement.lang==='en'?{...n,title:log211[0],items:log211.slice(1)}:n.number==='1.6.0'&&document.documentElement.lang==='en'?{...n,title:proLog[0],items:proLog.slice(1)}:n).map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
 get('xiLog').scrollTop=0
 }
 search.oninput=show
@@ -393,6 +395,8 @@ async function dossier(id,select){
  const p=roster[id],d=$('profile30'),v=log30[p.name]||{},s=profile(p)
  d.replaceChildren();ui(d,'small',p.flag+'  '+p.nation+'   /   '+p.r+'   /   #'+p.num)
  ui(d,'h2',p.name)
+ const display=card(id);display.onclick=null;display.draggable=false;display.tabIndex=-1;display.classList.remove('chosen')
+ display.style.cssText+=';width:min(196px,55vw);margin:12px auto 20px;cursor:default';d.append(display)
  if(select)btn30(d,select[0],()=>{$('file30').close();select[1]()},'go')
  const q=boostCard(p)
  ui(d,'div','OVR '+q.o+'   ·   ATT '+q.a+'   DEF '+q.d+'   CTL '+q.c+'\n'+s.xp+' XP   ·   '+s.s.t+' 🏆   ·   '+(s.era?.[0]||'Base card'),'metric30')
@@ -711,7 +715,7 @@ b.className='card'+(legend?' legend':'')+((loc<0?xi.includes(id):slot===loc)?' c
 b.title=p.name+' · '+p.nation+' · '+p.r+' · ATT '+p.a+' DEF '+p.d+' CTL '+p.c
 let initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('')
 b.innerHTML=`<div class="inside" style="--c:hsl(${h},80%,43%)"><svg viewBox="0 0 100 115"><path d="M40 18L26 22L6 44L22 58L30 51V98H84V51L92 58L103 42L86 23L70 18Q56 34 40 18Z" fill="hsl(${h},68%,29%)" stroke="#ffecb0" stroke-width="2"/><path d="M40 19Q55 43 70 19M27 23L43 31M86 24L70 31M38 86H78" fill="none" stroke="#ffebaa" stroke-width="3"/><text x="56" y="69" font-size="28" font-weight="1000" fill="white" text-anchor="middle">${initials}</text></svg><div class=rating>${p.o}<b>${p.r}</b><b>${p.flag}</b></div><div class=name></div><div class=stats>${p.a} · ${p.d} · ${p.c}</div></div>`
-decorate(b,roster[id],number);
+decorate(b,roster[id],number);if(typeof foil40==='function')foil40(b,id,p,number);
 if(p.en){
  b.title+=' · '+p.alias+' · '+p.en+' / '+p.zh
  b.querySelector('.stamp').textContent=['FAIL','PAST','RIFT'][p.group]
@@ -2053,6 +2057,7 @@ function showFixtures(root,item){
  line.append(crestIcon(cup.list[q.a]),name(q.a)+(replay?'  '+q.score.join('–')+'  ':'  vs  '),crestIcon(cup.list[q.b]),name(q.b)+(q.pk?' · pens '+q.pk.join('–'):''))
  let btn=item(row,'button',replay?'Replay':mine(q)?'Play':'▶ Watch','watchBtn')
  btn.disabled=replay&&!pref30.replays;btn.onclick=()=>watchMatch(q,replay)
+ if(!replay)fixtureButtons40(row,q,item)
  }
  let list
  if(cup.round<endRound()){
@@ -2060,9 +2065,15 @@ function showFixtures(root,item){
  let title=item(root,'div','','row')
  item(title,'h3','Match centre · '+pending.length+' left')
  item(title,'i','')
+ let own=pending.find(mine);if(own)fixtureButtons40(title,own,item)
  if(others.length&&pending.length>others.length)item(title,'button','Sim other games').onclick=simRest
  list=item(root,'div','','watchList')
  pending.slice().sort((a,b)=>Number(!!b.bronze)-Number(!!a.bronze)||a.a-b.a).forEach((q,i)=>listing(q,i,false))
+ }
+ let results=cup.games.filter(g=>g.threeD)
+ if(results.length){
+  let box=item(root,'details','','archive');item(box,'summary',trPro('3D results','3D 赛果')+' ('+results.length+')')
+  for(let g of results.reverse())item(box,'p',name(g.a)+' '+g.score.join('–')+' '+name(g.b)+(g.pk?trPro(' · Pens ',' · 点球 ')+g.pk.join('–'):g.et?trPro(' · AET',' · 加时'):''))
  }
  let archive=cup.games.filter(g=>g.seconds)
  if(archive.length){
@@ -2547,7 +2558,7 @@ apply30()
 </style>
 <dialog id="setup35">
 <button style="float:right;padding:5px 12px" onclick="$('setup35').close()" aria-label="Close">×</button>
-<b style="color:#d5fa64;letter-spacing:2px;font-size:11px">3D PRO · 2.2.0</b><p id="proTip" style="font-size:13px;color:#b7cdd8"></p>
+<b style="color:#d5fa64;letter-spacing:2px;font-size:11px">3D PRO · 2.3.0</b><p id="proTip" style="font-size:13px;color:#b7cdd8"></p>
 <h2 id="title35"></h2>
 <nav><button id="simple35">Simple<br><small>Quick setup</small></button><button id="complex35">Complex<br><small>Full match settings</small></button></nav>
 <label>AI difficulty<select id="level35"><option>Random</option><option>Beginner</option><option selected>Intermediate</option><option>Challenging</option><option>Expert</option><option>Unbeatable</option></select></label>
@@ -2567,12 +2578,12 @@ apply30()
 <button id="begin35">Play 3D →</button>
 </dialog>
 <script>
-function play34(){
- const d=$('setup35'),teams=[squad(),opposition()],on=id=>$(id+'35').checked
+function play34(game=null){
+ const d=$('setup35'),teams=game?.teams||[squad(),opposition()],on=id=>$(id+'35').checked
  let advanced=false,settings
  $('title35').textContent=teams.map(t=>t.name).join('  vs  ')
  function update(){
- const apex=advanced&&on('apex'),auto=advanced&&on('auto'),ctrl=auto?'Watch':advanced?$('controls35').value:'Normal'
+ const apex=!game&&advanced&&on('apex'),auto=game?game.watch:advanced&&on('auto'),ctrl=auto?'Watch':advanced?$('controls35').value:'Normal'
  $('simple35').setAttribute('aria-pressed',!advanced)
  $('complex35').setAttribute('aria-pressed',advanced)
  $('extra35').hidden=!advanced
@@ -2597,7 +2608,7 @@ function play34(){
  return {...team,lineup}
  })
  $('line35').textContent=sides.map(t=>t.name+'\n'+t.lineup.map(p=>p.r+'   '+p.name+' · '+p.o+(p.era?' / '+p.era:'')).join('\n')).join('\n\n')
- settings={sides,ctrl,help,auto,speeds,ref:on('ref'),head:on('head'),power:on('power'),messi:advanced&&on('ref')&&on('messi'),level:$('level35').selectedIndex}
+ settings={fixture:game,sides,ctrl,help,auto,speeds,ref:on('ref'),head:on('head'),power:on('power'),messi:advanced&&on('ref')&&on('messi'),level:$('level35').selectedIndex}
  }
  $('simple35').onclick=()=>{advanced=false;update()}
  $('complex35').onclick=()=>{advanced=true;update()}
@@ -2621,6 +2632,6 @@ function play34(){
 <div id="feed35"></div><section id="keys35"></section>
 </dialog>
 <dialog id="swapPro" style="margin:auto;padding:24px;background:#102333;color:white;border:1px solid #789;border-radius:16px"><button style="float:right" onclick="$('swapPro').close()">×</button><h3 id="titleSub"></h3><select id="outPro"></select> → <select id="inPro"></select><p><button class="go" id="confirmPro"></button></p></dialog>
-<script src="./pro220.js"></script>
+<script src="./pro230.js"></script>
 <script src="./locale36.js"></script></html>
 
