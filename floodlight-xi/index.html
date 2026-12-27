@@ -166,7 +166,7 @@ get('xiOpen').onclick=()=>{search.value='';get('xiLog').showModal();show()}
 </script>
 
 <dialog id=world><div class=row id=findEvent><input type=search aria-label="Search competitions or teams" id=eventSearch placeholder="Search 563 · 苏超, Historical, Futsal, Palace…"><small id=hitCount></small></div><div id=eventHits hidden></div><div class="topbar row"><select aria-label="Competition" id=modePick onchange="changeMode(this.value)"><option value=wc>🏆 World Cup</option><option value=cl>★ Champions League · 欧冠</option><option value=pl>Premier League · 英超</option><option value=de>Bundesliga · 德甲</option></select><button onclick="showHonors()">🏆 历届冠军</button><i></i><button id=rankBtn hidden></button><button id=newCup onclick="drawCup()">Enter World Cup</button><button id=cupPlay class=go onclick="playCup()"></button><button onclick="$('world').close()">Close</button></div><section id=entryPanel><div class=row><select id=entryType aria-label="Enter with"><option value=custom>My XI</option><option value=existing>Existing team</option></select><select id=englishClub aria-label="Existing team"></select><label><input type=checkbox id=assist checked> Scoring assist · my team</label></div><details><summary id=entryTitle></summary><p id=entryPreview></p></details><small>Assist improves shots and headers for your side in future games. ★ Guest player · All-time squads use guest footballers where team records are incomplete.</small></section><details id=crestBox><summary>Team badges · 队徽</summary><div class=row><img id=crestThumb alt="" width=64 height=64><select id=crestTeam aria-label="Team badge"></select><label>Upload badge <input id=crestFile type=file accept="image/png,image/jpeg,image/webp"></label><button id=clearCrest>Reset badge</button></div><p id=crestMessage></p><small>PNG, JPG or WebP · Saved on this browser for all competitions. Your own Logo Studio design takes priority.</small></details><p id=cupInfo></p><small id=writeStatus role=status></small><div id=cupWarn></div><button id=fast onclick="fastFinish()">Sim to finish</button><div id=draws></div></dialog><section id=build><div id=fest33 hidden></div>
-<div id=suite30 class=row><button class=go onclick="careerPage()">Career · 生涯</button><button onclick="stats30()">Player stats</button><button onclick="cabinet30()">🏆 荣誉室</button><i></i><button onclick="settings30()">⚙ Settings</button></div><div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Badge studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go onclick="start()">Kick off　▶</button></div>
+<div id=suite30 class=row><button class=go onclick="careerPage()">Career · 生涯</button><button onclick="stats30()">Player stats</button><button onclick="cabinet30()">🏆 荣誉室</button><i></i><button onclick="settings30()">⚙ Settings</button></div><div class=row><button class=designBtn onclick="openStudio()"><canvas width=128 height=128 id=little></canvas>Badge studio</button><input id=club maxlength=24 value="Shanghai Comets" title="Edit your team name" aria-label="Team name"><select id=formation aria-label=Formation><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>4-2-3-1</option></select><select id=plan aria-label=Tactics><option>Balanced</option><option>High press</option><option>Counter</option></select><i></i><small id=ovr></small><button class=go id=play34btn onclick="play34()">Play 3D</button><button class=go onclick="start()">Kick off　▶</button></div>
 <div class="row pick"><button class=cupBtn onclick="openCup()">🏆 Competitions · 563  /  赛事</button><select id=preLang aria-label="Match commentary"><option value=en>🎙 English</option><option value=zh>🎙 中文解说</option><option value=off>Commentary off</option></select><label for=teamPick>MY XI</label><select id=teamPick></select><i></i><label for=rival>OPPONENT</label><select id=rival></select><button id=roomButton onclick="roomOpen()">好友对战 · Online World Cup</button></div><details id=lineup><summary id=rivalTitle></summary><p id=names></p></details><div class=cols><div><div id=pitch></div><div class=row style="margin-top:12px"><button onclick="autoPick()">Best XI</button><button onclick="autoPick(true)">Shuffle</button><i></i><select id=lengthPick aria-label="Match duration"><option value=180>3 min match</option><option value=300>5 min match</option><option value=420>7 min match</option></select></div></div>
 <div class=box id=bench><div class=row><h2>Player collection</h2><i></i><button onclick="filter='Icons';$('search').value='';render();$('pool').scrollTop=0">★ Icons</button></div><button class=go onclick="evolution()">✦ Card evolution · Eras</button><details id=funBox style="margin:12px 0;padding:12px;border:1px solid #927743;border-radius:12px;background:#201e1a"><summary style="color:#ffdc83;cursor:pointer;font-weight:bold">🎭 Chaos XI · 趣味卡池 (33)</summary>
 <div class=row style="margin:12px 0"><button onclick="funPick(0)">🧈 菜鸟</button><button onclick="funPick(1)">📜 历史</button><button onclick="funPick(2)">🌀 虚构</button></div>
@@ -2519,5 +2519,174 @@ paint33();midnight33()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!pref30.theme||pref30.theme==='auto'))paint33()})
 
 apply30()
-</script></html>
+</script><style>
+#arena34{margin:auto;padding:0;background:#091624;color:white;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;font:600 14px system-ui}
+#arena34[open]{display:flex;flex-direction:column}
+#arena34 section{display:flex;justify-content:center;gap:16px;align-items:center;padding:10px;flex-wrap:wrap}
+#arena34 canvas{flex:1;min-height:0;width:100%;height:0;display:block}
+#arena34 b{color:#d5fa64}#arena34 button{background:#213748;color:white;padding:8px 14px;border:0;border-radius:6px}
+#arena34 strong{background:#d5fa64;color:#0d1920;padding:6px 15px;font-size:18px}
+</style>
+<dialog id="arena34">
+<section><b id="home34"></b><strong id="score34"></strong><span id="away34"></span><time id="clock34"></time><button id="pause34">Kick off</button><button id="exit34">Exit</button></section>
+<canvas id="view34"></canvas>
+<section><b>HOME →</b> WASD / Arrows · Move　 Shift · Sprint　 J · Pass　 K · Shoot　 L · Tackle　 Q · Nearest player　 Esc · Pause</section>
+</dialog>
+<script>
+function play34(){
+const box=$('arena34'),cv=$('view34'),g=cv.getContext('2d'),teams=[squad(),opposition()],key=new Set(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
+let players=[],me,owner,ball,lock,age,remain,score,paused=true,msg='Kick off',delay=0,previous=0,cam=0,frame,cool=0
+$('home34').textContent=teams[0].name
+$('away34').textContent=teams[1].name
+function reset(t){
+ players=[]
+ teams.forEach((team,i)=>shape(team.f||'4-3-3').forEach(({x,y},j)=>{
+ let a=(i?-1:1)*(x*.61-48),b=(y-50)*.66
+ players.push({x:a,y:b,a,b,i,j,name:roster[team.ids[j]]?.name||'Player '+(j+1),step:0,dir:i?-1:1})
+ }))
+ owner=players.filter(p=>p.i===t).sort((a,b)=>dist(a,{x:0,y:0})-dist(b,{x:0,y:0}))[0]
+ owner.x=t?1:-1;owner.y=0
+ ball={x:0,y:0,z:.33,vx:0,vy:0,vz:0}
+ me=t?nearest(0):owner;age=lock=cool=0
+}
+function fresh(){score=[0,0];remain=+$('lengthPick').value;delay=0;reset(0)}
+function nearest(i){return players.filter(p=>p.i===i&&p.j).sort((a,b)=>dist(a,ball)-dist(b,ball))[0]}
+function take(p){owner=p;age=0;if(!p.i)me=p}
+function kick(x,y,v,h){
+ let d=Math.hypot(x-ball.x,y-ball.y)||1
+ Object.assign(ball,{vx:v*(x-ball.x)/d,vy:v*(y-ball.y)/d,vz:h})
+ owner=null;lock=.15
+}
+function axis(a,b,c,d){return +(key.has(a)||key.has(b)) - +(key.has(c)||key.has(d))}
+const dx=()=>axis('KeyD','ArrowRight','KeyA','ArrowLeft'),dy=()=>axis('KeyS','ArrowDown','KeyW','ArrowUp')
+function pause(){if(!remain)fresh();paused=!paused;key.clear();$('pause34').textContent=paused?'Resume':'Pause';msg='Paused'}
+function input(e){
+ if(!box.open)return
+ let k=e.code
+ if(!/^(Key[WASDJKLQ]|Arrow.*|Shift.*|Escape|Space)$/.test(k))return
+ e.stopImmediatePropagation();e.preventDefault()
+ if(e.type==='keyup'){key.delete(k);return}
+ if(e.repeat)return
+ if(k==='Escape'||(paused&&k==='Space'))return pause()
+ if(paused||delay)return
+ key.add(k)
+ if(k==="KeyQ"&&owner!==me)me=nearest(0)
+ if(k==='KeyL'&&!cool){cool=.65;if(owner?.i===1&&dist(me,owner)<3.4)take(me)}
+ if(owner!==me)return
+ if(k==='KeyK'||k==='Space')kick(50,dy()*3.65+clamp(me.y*.04,-.45,.45),36,Math.min(6,2+(50-me.x)*.1))
+ if(k==='KeyJ'){
+ let rank=p=>{let d=dist(p,me)||1;return ((p.x-me.x)*(dx()||(!dy()?1:0))+(p.y-me.y)*dy())/d-d*.019}
+ let target=players.filter(p=>!p.i&&p!==me&&p.j).sort((a,b)=>rank(b)-rank(a))[0]
+ kick(target.x,target.y,26,1);me=target
+ }
+}
+function tick(dt){
+ if(paused)return
+ if(delay>0){delay=Math.max(0,delay-dt);return}
+ remain=Math.max(0,remain-dt)
+ if(!remain){paused=true;msg='Full time';$('pause34').textContent='Rematch';return}
+ age+=dt;lock-=dt;cool=Math.max(0,cool-dt)
+ let chase=[nearest(0),nearest(1)]
+ for(let p of players){
+ let sign=p.i?-1:1,x=p.a+ball.x*.53+sign*(owner?.i===p.i?16:4),y=p.b+ball.y*.26,v=6.1
+ if(p===me){
+ x=p.x+dx()*12;y=p.y+dy()*12;v=key.has('ShiftLeft')||key.has('ShiftRight')?12:8.8
+ }else if(p===owner){
+ x=sign*50;y=0;v=7
+ if(!p.j&&age>.48)kick(sign*4,Math.random()*20-10,27,6)
+ else if(p.i&&p.j&&p.x< -30&&age>.28)kick(-50,Math.random()*9-4.5,29,3.7)
+ }else if(!p.j){x=-sign*47;y=clamp(ball.y*.52,-4,4);v=5}
+ else if(p===chase[p.i]&&owner?.i!==p.i){x=ball.x;y=ball.y;v=7.8}
+ else {x=clamp(x,-43,43);y=clamp(y,-28,28)}
+ let u=x-p.x,w=y-p.y,d=Math.hypot(u,w),s=Math.min(1,v*dt/(d||1))
+ p.x=clamp(p.x+u*s,-49,49);p.y=clamp(p.y+w*s,-31,31)
+ if(d>.2){p.step+=d*s*1.7;if(Math.abs(u)>.2)p.dir=Math.sign(u)}
+ }
+ if(owner){
+ ball.x=clamp(owner.x+owner.dir*.85,-49.9,49.9);ball.y=owner.y;ball.z=.33
+ let thief=players.find(p=>p.i!==owner.i&&dist(p,ball)<(p.j?1.13:1.7))
+ if(thief&&age>.48)take(thief)
+ }else{
+ let b=ball
+ b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vz-=12*dt
+ if(b.z<.33){b.z=.33;b.vz*=-.42}
+ b.vx*=1-.35*dt;b.vy*=1-.35*dt
+ if(Math.abs(b.x)>=50&&Math.abs(b.y)<4.7&&b.z<3.3){
+ let t=+(b.x<0);score[t]++;msg='GOAL  ·  '+teams[t].name;delay=1.6;reset(1-t);return
+ }
+ if(Math.abs(b.x)>50){b.vx*=-.65;b.x=Math.sign(b.x)*49.99}
+ if(Math.abs(b.y)>32){b.vy*=-.65;b.y=Math.sign(b.y)*31.99}
+ if(lock<=0){
+ let p=players.find(p=>dist(p,b)<(p.j?1.15:1.85)&&b.z<(p.j?1.5:2.3))
+ if(p)take(p)
+ }
+ }
+}
+function draw(){
+ let W=cv.clientWidth,H=cv.clientHeight,r=Math.min(devicePixelRatio,2)
+ if(cv.width!==Math.round(W*r)||cv.height!==Math.round(H*r)){cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+ g.setTransform(r,0,0,r,0,0)
+ let scale=Math.min(W/70,H/51),white='#ffffffbb'
+ cam+=(clamp(ball.x,-33,33)-cam)*.12
+ function P(x,y,z=0){let s=scale*100/(100-.68*y-.73*z);return [W/2+(x-cam)*s,H*.405+(.73*y-.68*z)*s,s]}
+ function path(points,color,fill=false,width=1.5){
+ g.beginPath();for(let p of points){let [x,y]=P(...p);g.lineTo(x,y)}
+ g.lineWidth=width;g.strokeStyle=g.fillStyle=color;fill?g.fill():g.stroke()
+ }
+ function rect(x,y,w,h,c,f=true){path([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],c,f)}
+ function ring(x,y,d,c){path(Array.from({length:49},(_,i)=>[x+d*Math.cos(i*Math.PI/24),y+d*Math.sin(i*Math.PI/24)]),c)}
+ function dot(x,y,z,size,c,h=1){let [a,b,s]=P(x,y,z);g.fillStyle=c;g.beginPath();g.ellipse(a,b,s*size,s*size*h,0,0,7);g.fill()}
+ function label(txt,x,y,size,color='white'){g.textAlign='center';g.font='bold '+size+'px system-ui';g.fillStyle='#081523';g.fillText(txt,x+1,y+2);g.fillStyle=color;g.fillText(txt,x,y)}
+ g.fillStyle='#102135';g.fillRect(0,0,W,H)
+ for(let i=0;i<1600;i++){g.fillStyle=['#475767','#24374c','#9daaba','#568395'][i%4];g.fillRect((i*137.57)%W,(i*79.11)%(H*.36),3,4)}
+ rect(-110,-38,220,105,'#155445')
+ for(let x=-50;x<50;x+=5)rect(x,-32,5,64,x%10?'#23835c':'#288e62')
+ rect(-50,-32,100,64,white,false);path([[0,-32],[0,32]],white);ring(0,0,9,white);dot(0,0,0,.23,white)
+ for(let i=-10;i<=10;i++){let [x,y]=P(i*12,-35);label(i%2?'FLOODLIGHT  XI':'LGL   /   FOOTBALL',x,y,Math.max(9,scale*.8),i%2?'#d5fa64':'white')}
+ for(let t of [-1,1]){
+ rect(t*50,-19,-16*t,38,white,false);rect(t*50,-9,-6*t,18,white,false);dot(39*t,0,0,.24,white)
+ for(let j=-4.7;j<=4.71;j+=.47)path([[50*t,j,3.3],[52*t,j,3],[52*t,j]],'#ffffff66',false,.8)
+ for(let j=0;j<=3;j+=.5)path([[52*t,-4.7,j],[52*t,4.7,j]],white,false,.7)
+ path([[50*t,-4.7],[50*t,-4.7,3.3],[50*t,4.7,3.3],[50*t,4.7]],'white',false,3)
+ }
+ g.lineCap='round'
+ for(let p of [...players].sort((a,b)=>a.y-b.y)){
+ let {x,y,dir}=p,c=p.j?(p.i?'#ff5145':'#258cff'):'#ffcf37',skin=['#bd7950','#79452f','#edb68a'][p.j%3],s=P(x,y)[2],stride=Math.sin(p.step)*.46
+ dot(x+.18,y,0,.86,'#052c3477',.4)
+ if(p===me)ring(x,y,1.13,'#d5fa64')
+ for(let j of [-1,1]){
+ let a=x+j*(.16+stride),b=y+j*.22
+ path([[x,b,1.15],[a+.09*dir,b,.55],[a,b,.14]],p.i?'white':'#13274f',false,s*.29)
+ path([[a,b,.12],[a+.22*dir,b,.12]],'#101927',false,s*.22)
+ path([[x,b,1.83],[x-j*stride,b+j*.27,1.18]],skin,false,s*.24)
+ }
+ path([[x,y,1.18],[x,y,1.84]],c,false,s*.87)
+ dot(x,y,2.45,.39,skin,1.12);dot(x-.05*dir,y,2.72,.4,'#24222a',.6)
+ let [a,b]=P(x,y,1.38);label(String(p.j+1),a,b,Math.max(8,s*.65))
+ if(p===me){let [u,v]=P(x,y,3.6);label(p.name,clamp(u,80,W-80),v-8,14,'#ebff96');label('▼',u,v+5,11,'#d5fa64')}
+ }
+ dot(ball.x,ball.y,0,.57,'#06252588',.5);dot(ball.x,ball.y,ball.z,.49,'#142230');dot(ball.x,ball.y,ball.z,.41,'white');dot(ball.x,ball.y,ball.z,.17,'#162434')
+ g.fillStyle='#071d2dd9';g.fillRect(W-155,H-98,144,88)
+ g.strokeStyle='#ffffff88';g.lineWidth=1;g.strokeRect(W-148,H-94,130,80)
+ for(let p of [...players,ball]){g.fillStyle=p===ball?'white':p===me?'#d5fa64':p.i?'#ff6054':'#4caaff';g.fillRect(W-85+p.x*1.3,H-56+p.y*1.24,4,4)}
+ if(paused||delay){g.fillStyle='#071622b8';g.fillRect(0,H*.38,W,H*.24);label(msg,W/2,H*.49,28);label(paused?(remain?'Space to play  ·  Attack right →':'Space for rematch'):'Restarting play',W/2,H*.55,15,'#d5fa64')}
+ $('score34').textContent=score.join('  –  ')
+ $('clock34').textContent=Math.floor(Math.ceil(remain)/60)+':'+String(Math.ceil(remain)%60).padStart(2,'0')
+}
+function loop(now){
+ let dt=Math.min(.06,(now-previous)/1000);previous=now
+ while(dt>0){tick(Math.min(.012,dt));dt-=.012}
+ draw();frame=requestAnimationFrame(loop)
+}
+function blur(){key.clear();if(!paused)pause()}
+fresh();box.showModal();$('pause34').textContent='Kick off'
+$('pause34').onclick=pause;$('exit34').onclick=()=>box.close()
+box.oncancel=e=>{e.preventDefault();pause()}
+for(let k of ['keydown','keyup'])window.addEventListener(k,input,true)
+window.addEventListener('blur',blur)
+box.onclose=()=>{cancelAnimationFrame(frame);for(let k of ['keydown','keyup'])window.removeEventListener(k,input,true);window.removeEventListener('blur',blur)}
+loop(performance.now())
+}
+</script>
+</html>
 
