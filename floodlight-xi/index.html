@@ -153,15 +153,17 @@ release('minor','2026-12-27','3D 赛前设置 · Simple / Complex','简单模式
 release('minor','2026-12-27','界面语言','可切换简体中文和英文，浏览器记住偏好。','界面和解说使用同一种语言，解说可单独关闭。','更新日志可按中英文关键词搜索。')
 release('minor','2026-12-27','3D 专业版 2.1.0','按 C 切换转播、俯视、跟随和门后视角，新增守门员模式。','球星专属能力、蓄力射门、香蕉球、弹力球和乒乓球。','简单模式随机天气，复杂模式可选雨雪、冰雹和风向。','自动比赛加入彩虹过人，进球后有庆祝动画，裁判也会飞起来。','按 R 换人，加入球员交接和医疗推车动画。')
 const proLog=['3D Pro 2.1.0','C cycles broadcast, tactical, follow and behind-goal views. Added goalkeeper mode.','Signature skills, charged shots, banana curves, super bounce and ping-pong shots.','Simple mode randomizes weather. Complex mode adds rain, snow, hail and wind direction.','Watch rainbow flicks, goal celebrations and a flying referee.','R opens substitutions. Players walk on and medics bring a cart for injuries.']
+release('patch','2026-12-27','3D 专业版 2.1.1 · 门后视角','修正门后视角的朝向、带球、传球与射门方向，降低近端球网遮挡。','球员按实际移动距离迈步，按位置错开无球跑动，增加独立步频、转身、摆臂、屈膝和踢球动作。','改进球衣、球鞋与人物比例，门将侧移时面向球，扑救时伸臂。')
+const log211=['3D Pro 2.1.1 · Behind-goal camera','Aligned facing, dribbling, passing and aiming in the goal view. Faded the near net.','Off-ball runs vary by position. Individual strides follow distance travelled. Added turns, arm swings, knee flexion and kicking poses.','Improved uniforms, boots and body proportions. Keepers track the ball while shuffling and extend their arms to dive.']
 const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
 const current=window.xiVersion=releases[0].number
 const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
 const get=id=>document.getElementById(id),search=get('xiSearch')
 get('xiOpen').innerHTML='更新日志 · '+colored(current)
 function show(){
-const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items,...(n.number==='1.6.0'?proLog:[]),...[n.title,...n.items].map(x=>window.xiEnglish(x))].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items,...(n.number==='1.6.1'?log211:n.number==='1.6.0'?proLog:[]),...[n.title,...n.items].map(x=>window.xiEnglish(x))].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 get('xiCount').textContent=filtered.length+' 个版本 · '+filtered.reduce((a,n)=>a+n.items.length,0)+' 条改动'
-get('xiEntries').innerHTML=filtered.map(n=>n.number==='1.6.0'&&document.documentElement.lang==='en'?{...n,title:proLog[0],items:proLog.slice(1)}:n).map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
+get('xiEntries').innerHTML=filtered.map(n=>n.number==='1.6.1'&&document.documentElement.lang==='en'?{...n,title:log211[0],items:log211.slice(1)}:n.number==='1.6.0'&&document.documentElement.lang==='en'?{...n,title:proLog[0],items:proLog.slice(1)}:n).map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
 get('xiLog').scrollTop=0
 }
 search.oninput=show
@@ -2543,7 +2545,7 @@ apply30()
 </style>
 <dialog id="setup35">
 <button style="float:right;padding:5px 12px" onclick="$('setup35').close()" aria-label="Close">×</button>
-<b style="color:#d5fa64;letter-spacing:2px;font-size:11px">3D PRO · 2.1.0</b><p id="proTip" style="font-size:13px;color:#b7cdd8"></p>
+<b style="color:#d5fa64;letter-spacing:2px;font-size:11px">3D PRO · 2.1.1</b><p id="proTip" style="font-size:13px;color:#b7cdd8"></p>
 <h2 id="title35"></h2>
 <nav><button id="simple35">Simple<br><small>Quick setup</small></button><button id="complex35">Complex<br><small>Full match settings</small></button></nav>
 <label>AI difficulty<select id="level35"><option>Random</option><option>Beginner</option><option selected>Intermediate</option><option>Challenging</option><option>Expert</option><option>Unbeatable</option></select></label>
@@ -2617,6 +2619,6 @@ function play34(){
 <div id="feed35"></div><section id="keys35"></section>
 </dialog>
 <dialog id="swapPro" style="margin:auto;padding:24px;background:#102333;color:white;border:1px solid #789;border-radius:16px"><button style="float:right" onclick="$('swapPro').close()">×</button><h3 id="titleSub"></h3><select id="outPro"></select> → <select id="inPro"></select><p><button class="go" id="confirmPro"></button></p></dialog>
-<script src="./pro210.js"></script>
+<script src="./pro211.js"></script>
 <script src="./locale36.js"></script></html>
 
