@@ -2520,6 +2520,85 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!pref30.
 
 apply30()
 </script><style>
+#setup35{background:#0e1923;color:#f1f6fb;padding:24px;width:min(620px,94vw);max-height:94dvh;border:1px solid #385162;border-radius:20px;margin:auto;font:500 15px system-ui;box-sizing:border-box;overflow:auto}
+#setup35::backdrop{background:#030910cf;backdrop-filter:blur(6px)}
+#setup35 h2{font:800 27px system-ui;margin:6px 0 16px}
+#setup35 small,#setup35 summary{color:#b3c5ce;font:13px/1.5 system-ui}
+#setup35 nav{display:flex;gap:10px;margin-bottom:14px}
+#setup35 button{background:#192b39;color:white;border:1px solid #354754;padding:12px;border-radius:10px;flex:1;text-align:left;font:700 16px system-ui}
+#setup35 button[aria-pressed=true]{background:#22362e;border-color:#ccf66b;color:#d5fa64}
+#setup35 label{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #293945;gap:10px}
+#setup35 input{accent-color:#cbf76b;width:38%;margin:0}
+#setup35 input[type=checkbox]{width:20px;height:20px}
+#setup35 select{background:#203342;color:white;width:45%;padding:8px;border-radius:7px}
+#setup35 #begin35{position:sticky;bottom:0;box-shadow:0 12px 0 12px #0e1923;background:#d5fa64;color:#122012;width:100%;text-align:center;margin-top:15px}
+#setup35 [hidden]{display:none!important}
+#setup35 summary{cursor:pointer;margin:10px 0}
+#arena34 #feed35{font-size:13px;background:#122838;padding:6px;text-align:center;color:#d4e4ed}
+</style>
+<dialog id="setup35">
+<button style="float:right;padding:5px 12px" onclick="$('setup35').close()" aria-label="Close">×</button>
+<b style="color:#d5fa64;letter-spacing:2px;font-size:11px">3D FRIENDLY</b>
+<h2 id="title35"></h2>
+<nav><button id="simple35">Simple<br><small>Quick setup</small></button><button id="complex35">Complex<br><small>Full match settings</small></button></nav>
+<label>AI difficulty<select id="level35"><option>Random</option><option>Beginner</option><option selected>Intermediate</option><option>Challenging</option><option>Expert</option><option>Unbeatable</option></select></label>
+<label><span>Referee<br><small>Yellow cards, second yellows and straight reds</small></span><input type="checkbox" id="ref35" checked></label>
+<label><span>Headers<br><small>Automatic contact with high passes and crosses</small></span><input type="checkbox" id="head35" checked></label>
+<label><span>Personal powerups<br><small>Higher ratings boost pace and shot power</small></span><input type="checkbox" id="power35" checked></label>
+<div id="extra35" hidden>
+<label><span>Messi Mode<br><small>Fictional referee bias on Messi’s yellow cards</small></span><input type="checkbox" id="messi35"></label>
+<label>Automatic 3D · Watch both teams<input type="checkbox" id="auto35"></label>
+<label>Controls<select id="controls35"><option>Less</option><option selected>Normal</option><option>More</option></select></label>
+<label>Home speed <output id="hs35"></output><input id="homeSpeed35" type="range" min="50" max="180" step="5" value="100"></label>
+<label>Away speed <output id="as35"></output><input id="awaySpeed35" type="range" min="50" max="180" step="5" value="100"></label>
+<label><span>Apex Mode<br><small>Best XI and peak eras. Custom squads keep their XI. Enable powerups for rating boosts.</small></span><input type="checkbox" id="apex35"></label>
+</div>
+<small id="help35"></small>
+<details><summary>View starting lineups and ratings</summary><div id="line35" style="white-space:pre-line;line-height:1.6"></div></details>
+<button id="begin35">Play 3D →</button>
+</dialog>
+<script>
+function play34(){
+ const d=$('setup35'),teams=[squad(),opposition()],on=id=>$(id+'35').checked
+ let advanced=false,settings
+ $('title35').textContent=teams.map(t=>t.name).join('  vs  ')
+ function update(){
+ const apex=advanced&&on('apex'),auto=advanced&&on('auto'),ctrl=auto?'Watch':advanced?$('controls35').value:'Normal'
+ $('simple35').setAttribute('aria-pressed',!advanced)
+ $('complex35').setAttribute('aria-pressed',advanced)
+ $('extra35').hidden=!advanced
+ $('messi35').disabled=!on('ref')
+ $('controls35').disabled=auto
+ let speeds=['home','away'].map((k,i)=>{let value=advanced?+$(k+'Speed35').value:100;$(i?'as35':'hs35').textContent=value+'%';return value/100})
+ let help=auto?'AI vs AI · Esc to pause':ctrl==='Less'?'WASD / Arrows · Move   Space / K · Shoot   Auto switch & sprint':'WASD / Arrows · Move   Shift · Sprint   J · Pass   Space / K · Shoot   L · Tackle   Q · Switch'+(ctrl==='More'?'   U · Cross   I · Through ball   E · Finesse shot':'')
+ $('help35').textContent=help
+ $('begin35').textContent=auto?'Watch 3D →':'Play 3D →'
+ let sides=teams.map(team=>{
+ let idx=squads.findIndex(ids=>ids.length===team.ids.length&&ids.every(id=>team.ids.includes(id)))
+ let pool=[...new Set([...team.ids,...(apex&&idx>=0?reserves[idx]||[]:[])])].map(id=>{
+ let p=roster[id],o=boostCard(p).o,era=''
+ if(apex)(eras[p.name]||[]).forEach(([title],i)=>{let s=profile(p,i);if(s.start+s.up>=o){o=s.start+s.up;era=title}})
+ return {id,name:p.name,r:p.r,o,era}
+ })
+ let lineup=team.ids.map(id=>pool.find(p=>p.id===id))
+ if(apex&&idx>=0)for(let sub of pool.filter(p=>!team.ids.includes(p.id)).sort((a,b)=>b.o-a.o)){
+ let old=lineup.filter(p=>p.r===sub.r).sort((a,b)=>a.o-b.o)[0]
+ if(old&&sub.o>old.o&&!lineup.some(p=>p.name===sub.name))lineup[lineup.indexOf(old)]=sub
+ }
+ return {...team,lineup}
+ })
+ $('line35').textContent=sides.map(t=>t.name+'\n'+t.lineup.map(p=>p.r+'   '+p.name+' · '+p.o+(p.era?' / '+p.era:'')).join('\n')).join('\n\n')
+ settings={sides,ctrl,help,auto,speeds,ref:on('ref'),head:on('head'),power:on('power'),messi:advanced&&on('ref')&&on('messi'),level:$('level35').selectedIndex}
+ }
+ $('simple35').onclick=()=>{advanced=false;update()}
+ $('complex35').onclick=()=>{advanced=true;update()}
+ d.oninput=update
+ $('messi35').checked=!!pref30.messi
+ $('begin35').onclick=()=>{update();d.close();match35(settings)}
+ update();d.showModal();d.scrollTop=0
+}
+</script>
+<style>
 #arena34{margin:auto;padding:0;background:#091624;color:white;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;font:600 14px system-ui}
 #arena34[open]{display:flex;flex-direction:column}
 #arena34 section{display:flex;justify-content:center;gap:16px;align-items:center;padding:10px;flex-wrap:wrap}
@@ -2530,27 +2609,38 @@ apply30()
 <dialog id="arena34">
 <section><b id="home34"></b><strong id="score34"></strong><span id="away34"></span><time id="clock34"></time><button id="pause34">Kick off</button><button id="exit34">Exit</button></section>
 <canvas id="view34"></canvas>
-<section><b>HOME →</b> WASD / Arrows · Move　 Shift · Sprint　 J · Pass　 K · Shoot　 L · Tackle　 Q · Nearest player　 Esc · Pause</section>
+<div id="feed35"></div><section id="keys35"></section>
 </dialog>
 <script>
-function play34(){
-const box=$('arena34'),cv=$('view34'),g=cv.getContext('2d'),teams=[squad(),opposition()],key=new Set(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
+function match35(opt){
+const box=$('arena34'),cv=$('view34'),g=cv.getContext('2d'),teams=opt.sides,key=new Set(),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
 let players=[],me,owner,ball,lock,age,remain,score,paused=true,msg='Kick off',delay=0,previous=0,cam=0,frame,cool=0
 $('home34').textContent=teams[0].name
 $('away34').textContent=teams[1].name
 function reset(t){
  players=[]
  teams.forEach((team,i)=>shape(team.f||'4-3-3').forEach(({x,y},j)=>{
+ if(cards[i][j]===2)return
  let a=(i?-1:1)*(x*.61-48),b=(y-50)*.66
- players.push({x:a,y:b,a,b,i,j,name:roster[team.ids[j]]?.name||'Player '+(j+1),step:0,dir:i?-1:1})
+ players.push({x:a,y:b,a,b,i,j,name:team.lineup[j].name,rating:team.lineup[j].o,step:0,dir:i?-1:1})
  }))
- owner=players.filter(p=>p.i===t).sort((a,b)=>dist(a,{x:0,y:0})-dist(b,{x:0,y:0}))[0]
+ owner=players.filter(p=>p.i===t&&p.j).sort((a,b)=>dist(a,{x:0,y:0})-dist(b,{x:0,y:0}))[0]
+ owner??=players.find(p=>p.i===t)
  owner.x=t?1:-1;owner.y=0
  ball={x:0,y:0,z:.33,vx:0,vy:0,vz:0}
  me=t?nearest(0):owner;age=lock=cool=0
 }
-function fresh(){score=[0,0];remain=+$('lengthPick').value;delay=0;reset(0)}
-function nearest(i){return players.filter(p=>p.i===i&&p.j).sort((a,b)=>dist(a,ball)-dist(b,ball))[0]}
+const levels=['Random','Beginner','Intermediate','Challenging','Expert','Unbeatable']
+let difficulty,cards,notice='',ttl=0,contact=0
+const manual=p=>!opt.auto&&p===me
+const factor=p=>opt.power?clamp(1+(p.rating-85)*.006,.8,1.24):1
+function announce(s){notice=s;ttl=3}
+function fresh(){
+ difficulty=opt.level||1+Math.floor(Math.random()*5)
+ cards=teams.map(t=>t.lineup.map(()=>0))
+ score=[0,0];remain=+$('lengthPick').value;delay=ttl=contact=0;reset(0)
+}
+function nearest(i){return players.filter(p=>p.i===i&&p.j).sort((a,b)=>dist(a,ball)-dist(b,ball))[0]||players.find(p=>p.i===i)}
 function take(p){owner=p;age=0;if(!p.i)me=p}
 function kick(x,y,v,h){
  let d=Math.hypot(x-ball.x,y-ball.y)||1
@@ -2560,52 +2650,82 @@ function kick(x,y,v,h){
 function axis(a,b,c,d){return +(key.has(a)||key.has(b)) - +(key.has(c)||key.has(d))}
 const dx=()=>axis('KeyD','ArrowRight','KeyA','ArrowLeft'),dy=()=>axis('KeyS','ArrowDown','KeyW','ArrowUp')
 function pause(){if(!remain)fresh();paused=!paused;key.clear();$('pause34').textContent=paused?'Resume':'Pause';msg='Paused'}
+function challenge(p,hard=false){
+ if(!owner||p.i===owner.i||contact>0)return
+ contact=.5
+ if(opt.ref&&p.j&&Math.random()<(hard?.23:.045)){
+ let red=Math.random()<.09
+ if(!red&&opt.messi&&p.name==='Lionel Messi'&&Math.random()<.7){announce('Messi Mode · Yellow withdrawn');return}
+ let c=cards[p.i];c[p.j]=red?2:c[p.j]+1
+ announce((c[p.j]===2?(red?'🟥 Straight red':'🟨 🟥 Second yellow'):'🟨 Yellow card')+' · '+p.name)
+ if(c[p.j]===2){players=players.filter(q=>q!==p);if(p===me)me=nearest(0)}
+ age=0;contact=1.1;return
+ }
+ if(!p.j||hard||Math.random()<(manual(p)?.75:.36+.105*(p.i||opt.auto?difficulty:2)))take(p)
+}
+function pass(p,kind){
+ let sign=p.i?-1:1,human=manual(p)
+ let rank=q=>{let d=dist(p,q)||1;return ((q.x-p.x)*(human?(dx()||(!dy()?sign:0)):sign)+(q.y-p.y)*(human?dy():0))/d-d*.015}
+ let target=players.filter(q=>p.i===q.i&&q!==p&&q.j).sort((a,b)=>rank(b)-rank(a))[0]
+ if(!target)return
+ let cross=kind==='cross',lead=kind==='through'?6:0,d=dist(p,target),v=cross?clamp(d/.86,12,38):26
+ kick(clamp(target.x+sign*lead,-48,48),target.y,v,cross?7:1)
+ if(human)me=target
+}
 function input(e){
  if(!box.open)return
  let k=e.code
- if(!/^(Key[WASDJKLQ]|Arrow.*|Shift.*|Escape|Space)$/.test(k))return
+ if(!/^(Key[WASDJKLQUIE]|Arrow.*|Shift.*|Escape|Space)$/.test(k))return
  e.stopImmediatePropagation();e.preventDefault()
  if(e.type==='keyup'){key.delete(k);return}
  if(e.repeat)return
  if(k==='Escape'||(paused&&k==='Space'))return pause()
- if(paused||delay)return
+ if(paused||delay||opt.auto)return
  key.add(k)
- if(k==="KeyQ"&&owner!==me)me=nearest(0)
- if(k==='KeyL'&&!cool){cool=.65;if(owner?.i===1&&dist(me,owner)<3.4)take(me)}
+ let less=opt.ctrl==='Less',more=opt.ctrl==='More'
+ if(!less&&k==='KeyQ'&&owner!==me)me=nearest(0)
+ if(!less&&k==='KeyL'&&!cool){cool=.65;if(owner?.i===1&&dist(me,owner)<3.4)challenge(me,true)}
  if(owner!==me)return
- if(k==='KeyK'||k==='Space')kick(50,dy()*3.65+clamp(me.y*.04,-.45,.45),36,Math.min(6,2+(50-me.x)*.1))
- if(k==='KeyJ'){
- let rank=p=>{let d=dist(p,me)||1;return ((p.x-me.x)*(dx()||(!dy()?1:0))+(p.y-me.y)*dy())/d-d*.019}
- let target=players.filter(p=>!p.i&&p!==me&&p.j).sort((a,b)=>rank(b)-rank(a))[0]
- kick(target.x,target.y,26,1);me=target
+ if(k==='KeyK'||k==='Space'||(more&&k==='KeyE')){
+ let fine=k==='KeyE'
+ kick(50,fine?(dy()||-Math.sign(players.find(p=>p.i&&!p.j).y||1))*4.25:dy()*3.65+clamp(me.y*.04,-.45,.45),(fine?29:36)*factor(me),fine?2:Math.min(6,2+(50-me.x)*.1))
  }
+ if(!less&&k==='KeyJ')pass(me)
+ if(more&&(k==='KeyU'||k==='KeyI'))pass(me,k==='KeyU'?'cross':'through')
 }
 function tick(dt){
  if(paused)return
+ ttl-=dt;contact-=dt
  if(delay>0){delay=Math.max(0,delay-dt);return}
  remain=Math.max(0,remain-dt)
  if(!remain){paused=true;msg='Full time';$('pause34').textContent='Rematch';return}
  age+=dt;lock-=dt;cool=Math.max(0,cool-dt)
  let chase=[nearest(0),nearest(1)]
+ if(opt.ctrl==='Less'&&owner!==me)me=chase[0]
  for(let p of players){
  let sign=p.i?-1:1,x=p.a+ball.x*.53+sign*(owner?.i===p.i?16:4),y=p.b+ball.y*.26,v=6.1
- if(p===me){
- x=p.x+dx()*12;y=p.y+dy()*12;v=key.has('ShiftLeft')||key.has('ShiftRight')?12:8.8
+ let skill=p.i||opt.auto?difficulty:2
+ if(manual(p)){
+ x=p.x+dx()*12;y=p.y+dy()*12;v=opt.ctrl==='Less'||key.has('ShiftLeft')||key.has('ShiftRight')?12:8.8
  }else if(p===owner){
  x=sign*50;y=0;v=7
  if(!p.j&&age>.48)kick(sign*4,Math.random()*20-10,27,6)
- else if(p.i&&p.j&&p.x< -30&&age>.28)kick(-50,Math.random()*9-4.5,29,3.7)
+ else if(p.j&&p.x*sign>34-skill*2&&age>.52-.07*skill){
+ let aim=(Math.random()<.5?-1:1)*(3.6+(Math.random()-.5)*(6.5-skill*1.2))
+ kick(sign*50,aim,(24+skill*3)*factor(p),3.4)
+ }else if(p.j&&age>1.2&&Math.random()<dt*(.25+skill*.12)&&players.some(q=>q.i===p.i&&(q.x-p.x)*sign>4))pass(p,opt.head&&Math.random()<.32?'cross':'ground')
  }else if(!p.j){x=-sign*47;y=clamp(ball.y*.52,-4,4);v=5}
  else if(p===chase[p.i]&&owner?.i!==p.i){x=ball.x;y=ball.y;v=7.8}
  else {x=clamp(x,-43,43);y=clamp(y,-28,28)}
+ v*=opt.speeds[p.i]*factor(p)*(manual(p)?1:.72+skill*.14)
  let u=x-p.x,w=y-p.y,d=Math.hypot(u,w),s=Math.min(1,v*dt/(d||1))
  p.x=clamp(p.x+u*s,-49,49);p.y=clamp(p.y+w*s,-31,31)
  if(d>.2){p.step+=d*s*1.7;if(Math.abs(u)>.2)p.dir=Math.sign(u)}
  }
  if(owner){
  ball.x=clamp(owner.x+owner.dir*.85,-49.9,49.9);ball.y=owner.y;ball.z=.33
- let thief=players.find(p=>p.i!==owner.i&&dist(p,ball)<(p.j?1.13:1.7))
- if(thief&&age>.48)take(thief)
+ let thief=players.find(p=>p.i!==owner.i&&dist(p,ball)<(p.j?1.25:1.7))
+ if(thief&&age>.48)challenge(thief)
  }else{
  let b=ball
  b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.vz-=12*dt
@@ -2619,6 +2739,10 @@ function tick(dt){
  if(lock<=0){
  let p=players.find(p=>dist(p,b)<(p.j?1.15:1.85)&&b.z<(p.j?1.5:2.3))
  if(p)take(p)
+ else if(opt.head&&b.z>=1.5&&b.z<=3.1&&b.vz<0){
+ let h=players.find(q=>q.j&&dist(q,b)<1.8)
+ if(h){kick(h.i?-50:50,manual(h)?dy()*3.6:Math.random()*8-4,24*factor(h),1);announce('Header · '+h.name);h.jump=.34}
+ }
  }
  }
 }
@@ -2653,7 +2777,9 @@ function draw(){
  for(let p of [...players].sort((a,b)=>a.y-b.y)){
  let {x,y,dir}=p,c=p.j?(p.i?'#ff5145':'#258cff'):'#ffcf37',skin=['#bd7950','#79452f','#edb68a'][p.j%3],s=P(x,y)[2],stride=Math.sin(p.step)*.46
  dot(x+.18,y,0,.86,'#052c3477',.4)
- if(p===me)ring(x,y,1.13,'#d5fa64')
+ if(p.jump>0){y-=p.jump*2;p.jump-=.018}
+ if(cards[p.i][p.j])dot(x+.75,y,3,.29,"#ffe144",1.35)
+ if(opt.auto?p===owner:p===me)ring(x,y,1.13,'#d5fa64')
  for(let j of [-1,1]){
  let a=x+j*(.16+stride),b=y+j*.22
  path([[x,b,1.15],[a+.09*dir,b,.55],[a,b,.14]],p.i?'white':'#13274f',false,s*.29)
@@ -2663,13 +2789,16 @@ function draw(){
  path([[x,y,1.18],[x,y,1.84]],c,false,s*.87)
  dot(x,y,2.45,.39,skin,1.12);dot(x-.05*dir,y,2.72,.4,'#24222a',.6)
  let [a,b]=P(x,y,1.38);label(String(p.j+1),a,b,Math.max(8,s*.65))
- if(p===me){let [u,v]=P(x,y,3.6);label(p.name,clamp(u,80,W-80),v-8,14,'#ebff96');label('▼',u,v+5,11,'#d5fa64')}
+ if(opt.auto?p===owner:p===me){let [u,v]=P(x,y,3.6);label(p.name+" · "+p.rating,clamp(u,80,W-80),v-8,14,'#ebff96');label('▼',u,v+5,11,'#d5fa64')}
  }
  dot(ball.x,ball.y,0,.57,'#06252588',.5);dot(ball.x,ball.y,ball.z,.49,'#142230');dot(ball.x,ball.y,ball.z,.41,'white');dot(ball.x,ball.y,ball.z,.17,'#162434')
  g.fillStyle='#071d2dd9';g.fillRect(W-155,H-98,144,88)
  g.strokeStyle='#ffffff88';g.lineWidth=1;g.strokeRect(W-148,H-94,130,80)
- for(let p of [...players,ball]){g.fillStyle=p===ball?'white':p===me?'#d5fa64':p.i?'#ff6054':'#4caaff';g.fillRect(W-85+p.x*1.3,H-56+p.y*1.24,4,4)}
+ for(let p of [...players,ball]){g.fillStyle=p===ball?'white':(opt.auto?p===owner:p===me)?'#d5fa64':p.i?'#ff6054':'#4caaff';g.fillRect(W-85+p.x*1.3,H-56+p.y*1.24,4,4)}
  if(paused||delay){g.fillStyle='#071622b8';g.fillRect(0,H*.38,W,H*.24);label(msg,W/2,H*.49,28);label(paused?(remain?'Space to play  ·  Attack right →':'Space for rematch'):'Restarting play',W/2,H*.55,15,'#d5fa64')}
+ let status=levels[difficulty]+'  ·  '+opt.ctrl+'  /  '+cards.map(side=>side.filter(c=>c!==2).length).join(' v ')+(opt.ref?'   ·   '+cards.map(side=>'🟨 '+side.filter(c=>c===1).length+' 🟥 '+side.filter(c=>c===2).length).join('   |   '):'   ·   No referee')
+ let info=ttl>0?notice:status
+ if($('feed35').textContent!==info)$('feed35').textContent=info
  $('score34').textContent=score.join('  –  ')
  $('clock34').textContent=Math.floor(Math.ceil(remain)/60)+':'+String(Math.ceil(remain)%60).padStart(2,'0')
 }
@@ -2679,7 +2808,8 @@ function loop(now){
  draw();frame=requestAnimationFrame(loop)
 }
 function blur(){key.clear();if(!paused)pause()}
-fresh();box.showModal();$('pause34').textContent='Kick off'
+$('keys35').textContent=(opt.auto?'':'HOME →   ')+opt.help+(opt.auto?'':'   Esc · Pause')
+fresh();box.showModal();paused=false;$('pause34').textContent='Pause'
 $('pause34').onclick=pause;$('exit34').onclick=()=>box.close()
 box.oncancel=e=>{e.preventDefault();pause()}
 for(let k of ['keydown','keyup'])window.addEventListener(k,input,true)
