@@ -10,6 +10,9 @@ Build your starting XI, manage a club across seasons, or invite friends to an on
 
 Lucas Game Lab collects my web projects in one place. Most of them start with a normal idea and then gradually turn into something much more chaotic.
 
+Credits for this website: Neal.fun
+Thank you for giving me inspiration, Neal!
+
 Projects include things like:
 
 * ⚽ [Floodlight XI](https://lucasli1337unknown.github.io/LucasGameLab/floodlight-xi/) — football simulator and club management
