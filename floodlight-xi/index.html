@@ -148,6 +148,8 @@ function release(type,date,title,...items){
 release('minor','2026-12-26','语义化版本 · Semantic Versioning','新增彩色版本说明和下次升级示例','保留已发布版本号和更新序号，兼容性决定后续版本号')
 release('patch','2026-12-26','更新日志排版','搜索框下方直接显示更新记录。')
 release('minor','2026-12-26','节日主题 · Festival themes','按本地日期切换七种主题','设置中可手动选择、关闭装饰动画或恢复经典外观')
+release('minor','2026-12-27','3D 友谊赛 · Play 3D','沿用首发阵容、对手和比赛时长，进入 11 对 11 的 3D 球场。','用 WASD 或方向键移动，J 传球、K 射门、L 抢断，Q 切换到离球最近的外场球员。','新增跟随镜头、小地图、暂停和重赛，原有自动模拟仍可使用。')
+release('minor','2026-12-27','3D 赛前设置 · Simple / Complex','简单模式可开关裁判红黄牌、头球和个人能力加成，评分影响跑速和射门力量。','AI 可选随机或五档固定难度，从 Beginner 到 Unbeatable。','复杂模式支持自动观战、三档操作和双方独立速度调节（50%–180%）。','进阶操作新增 U 传中、I 直塞、E 搓射。开启裁判后可选 Messi Mode 趣味偏哨。','Apex Mode 按位置从现有阵容和替补中选人，采用球员巅峰评分，自定义球队保留首发。')
 const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
 const current=window.xiVersion=releases[0].number
 const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
