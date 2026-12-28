@@ -159,15 +159,17 @@ release('minor','2026-12-27','3D 专业版 2.2.0 · 自由镜头','四种视角�
 const log220=['3D Pro 2.2.0 · Free camera','Scroll over the pitch to zoom from 65% to 400% around the pointer in all four views.','Drag to pan and hold the camera. Double-click or click the zoom percentage to reset.','Each view remembers its framing during the match. Camera controls also work while paused.']
 release('minor','2026-12-27','赛事 3D 与专属球员卡','在本地赛事的比赛中心选择 3D 参赛或 3D 观战，完场后记录比分、统计和晋级结果。','淘汰赛平局进入加时，按规则模拟点球大战；提前退出不计赛果。','球员卡新增专属编号、球衣、金属边框与流光，同一球员不同年代有独立设计。')
 const log230=['3D competitions and signature cards','Play or watch local competition fixtures in 3D. Results count toward standings, player stats and progression.','Tied knockouts use extra time and simulated shootouts when enabled. Early exits leave the fixture unplayed.','Each player and era gets a unique card number, kit, foil frame and light effects.']
+release('minor','2026-12-28','球员卡 · 真人肖像','收藏与赛事球员卡按需加载真人照片，保留金属边框与专属编号。','移除截图中的金色偏色。暂无照片时保留插画，趣味卡继续使用原创形象。')
+const log190=['Player portraits','Collection and competition cards load player photos on demand with signature frames and serial numbers.','Removed gold-tinted screenshot crops. Illustrations remain for unavailable photos and Chaos XI.']
 const releases=history.map((n,i)=>({...n,version:n.number+' · #'+String(i+1).padStart(2,'0')})).reverse()
 const current=window.xiVersion=releases[0].number
 const colored=v=>v.split('.').map((n,i)=>'<span class="v'+i+'">'+n+'</span>').join('.')
 const get=id=>document.getElementById(id),search=get('xiSearch')
 get('xiOpen').innerHTML='更新日志 · '+colored(current)
 function show(){
-const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items,...(n.number==='1.8.0'?log230:n.number==='1.7.0'?log220:n.number==='1.6.1'?log211:n.number==='1.6.0'?proLog:[]),...[n.title,...n.items].map(x=>window.xiEnglish(x))].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+const filtered=releases.filter(n=>[n.version,n.date,n.title,...n.items,...(n.number==='1.9.0'?log190:n.number==='1.8.0'?log230:n.number==='1.7.0'?log220:n.number==='1.6.1'?log211:n.number==='1.6.0'?proLog:[]),...[n.title,...n.items].map(x=>window.xiEnglish(x))].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
 get('xiCount').textContent=filtered.length+' 个版本 · '+filtered.reduce((a,n)=>a+n.items.length,0)+' 条改动'
-get('xiEntries').innerHTML=filtered.map(n=>n.number==='1.8.0'&&document.documentElement.lang==='en'?{...n,title:log230[0],items:log230.slice(1)}:n.number==='1.7.0'&&document.documentElement.lang==='en'?{...n,title:log220[0],items:log220.slice(1)}:n.number==='1.6.1'&&document.documentElement.lang==='en'?{...n,title:log211[0],items:log211.slice(1)}:n.number==='1.6.0'&&document.documentElement.lang==='en'?{...n,title:proLog[0],items:proLog.slice(1)}:n).map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
+get('xiEntries').innerHTML=filtered.map(n=>n.number==='1.9.0'&&document.documentElement.lang==='en'?{...n,title:log190[0],items:log190.slice(1)}:n.number==='1.8.0'&&document.documentElement.lang==='en'?{...n,title:log230[0],items:log230.slice(1)}:n.number==='1.7.0'&&document.documentElement.lang==='en'?{...n,title:log220[0],items:log220.slice(1)}:n.number==='1.6.1'&&document.documentElement.lang==='en'?{...n,title:log211[0],items:log211.slice(1)}:n.number==='1.6.0'&&document.documentElement.lang==='en'?{...n,title:proLog[0],items:proLog.slice(1)}:n).map(n=>'<article><small>'+colored(n.number)+n.version.slice(n.number.length)+'　'+n.date+'</small><br><b>'+n.title+'</b>'+n.items.map(x=>'<p>• '+x+'</p>').join('')+'</article>').join('')||'<article>没有找到相关更新，试试其他关键词。</article>'
 get('xiLog').scrollTop=0
 }
 search.oninput=show
@@ -2632,6 +2634,6 @@ function play34(game=null){
 <div id="feed35"></div><section id="keys35"></section>
 </dialog>
 <dialog id="swapPro" style="margin:auto;padding:24px;background:#102333;color:white;border:1px solid #789;border-radius:16px"><button style="float:right" onclick="$('swapPro').close()">×</button><h3 id="titleSub"></h3><select id="outPro"></select> → <select id="inPro"></select><p><button class="go" id="confirmPro"></button></p></dialog>
-<script src="./pro230.js"></script>
+<script src="./portraits.js"></script><script src="./pro230.js?v=190"></script>
 <script src="./locale36.js"></script></html>
 
