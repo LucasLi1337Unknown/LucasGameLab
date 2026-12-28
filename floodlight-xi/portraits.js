@@ -72,8 +72,27 @@ const portraitObserver=new IntersectionObserver(entries=>{
    img.onload=()=>{
     // Coordinates are relative to the original photo. Face height is in image-width units.
     const [x,y,h]=portraitFocus.get(name)|| (tm?[.5,.49,.78]:[.5,.34,.5])
-    const width=Math.min(520,43/h)
-    img.style.cssText='position:absolute;max-width:none;height:auto;width:'+width+'%;left:59%;top:38%;transform:translate('+(-100*x)+'%,'+(-100*y)+'%);mask-image:radial-gradient(ellipse 63% 65% at 50% 48%,black 49%,transparent 94%)'
+    const width=Math.min(520,39/h)
+    const tight=tm || (1-y)*img.naturalHeight/img.naturalWidth*width<49
+    // Preserve the photo below the chin whenever the source includes a torso.
+    frame.style.maskImage=tight
+     ? 'radial-gradient(ellipse 24% 24% at 59% 31%,black 66%,transparent 100%)'
+     : 'radial-gradient(ellipse 47% 61% at 59% 51%,black 60%,transparent 96%)'
+    img.style.cssText='position:absolute;max-width:none;height:auto;width:'+width+'%;left:59%;top:31%;transform:translate('+(-100*x)+'%,'+(-100*y)+'%);mask-image:linear-gradient(90deg,transparent,black 14% 86%,transparent)'
+    if(tight){
+     // Reuse the card's own kit and number when the original stops at the chin.
+     const body=document.createElementNS(svg.namespaceURI,'svg')
+     body.setAttribute('viewBox','0 0 100 134')
+     body.setAttribute('preserveAspectRatio','none')
+     body.style.transform='translate(-1%,-2%)'
+     const parts=svg.querySelector('.drawing').children
+     for(const i of [0,1,2,parts.length-1])body.append(parts[i].cloneNode(true))
+     const collar=document.createElementNS(svg.namespaceURI,'path')
+     collar.setAttribute('d','M47 59L50 54H70L73 59L60 72Z')
+     collar.setAttribute('fill','#121b29')
+     body.append(collar)
+     svg.before(body)
+    }
     svg.before(frame)
     svg.querySelector('.drawing').style.display='none'
     for(const el of [...svg.children].slice(0,3))el.style.display='none'
